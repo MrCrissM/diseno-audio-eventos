@@ -138,6 +138,7 @@ function mount(root, D, opts = {}) {
     const acts = el("div", "t3-acts");
     const center = el("button", "b", "Centrar la cámara"); center.type = "button"; center.onclick = () => focusOn(key); acts.append(center);
     if (opts.onNavigate) { const go = el("button", "b", "Ver en la planta"); go.type = "button"; go.onclick = () => opts.onNavigate("planta", key); acts.append(go); }
+    if (opts.onEdit) { const ed = el("button", "b pri", "Editar datos"); ed.type = "button"; ed.onclick = () => opts.onEdit(key); acts.append(ed); }
     card.append(acts);
     card.hidden = false;
   }

@@ -18,3 +18,7 @@ proyectos/**/*.wav
 proyectos/**/*.mp4
 .pytest_cache/
 __pycache__/
+
+# editor local: copia de seguridad y temporales
+*.json.bak
+*.json.tmp

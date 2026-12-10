@@ -116,6 +116,32 @@ Necesita Node.js y `tools/video` instalado (`npm install`) para empaquetar three
 
 El JavaScript vive en `src/audiodesign/assets/` (`dashboard.js`, `tour3d.js` y `world3d.js`, la escena que comparten el visor y el video). La prueba en navegador real (Chromium con WebGL) es `tests/js/dashboard_e2e.mjs`; ver `tests/js/README.md`.
 
+## Editar los datos desde el dashboard (modo editor)
+
+```bash
+python -m audiodesign editar proyectos/amplificacion_rukakura/amplificacion_rukakura.json
+```
+
+Abre el mismo dashboard en tu navegador, con la edicion activada. **Solo funciona en tu equipo**: el servidor escucha unicamente en `127.0.0.1`, exige una clave que va en el enlace que muestra la terminal, y la web publicada no contiene nada de edicion, asi que quien reciba el enlace publico solo puede mirar. Se cierra con `Ctrl+C`.
+
+| Donde | Que se puede cambiar |
+|---|---|
+| Tablas > Input list y Patch list | fuente, microfono o DI (con sugerencias del catalogo), tipo, 48 V, stagebox, entrada y notas; **Agregar canal** y **Quitar** |
+| Tablas > Altavoces | id, funcion, modelo, cantidad, cadena THRU y **posicion X/Y**; **Agregar altavoz**, **Quitar** y **Mas datos** (modelo del catalogo, distancia, cable, notas, cifras si no hay catalogo) |
+| Tablas > Retardos y Cables | distancia de cada caja y longitud de cada cable (se guarda en el campo de donde sale esa longitud) |
+| Datos del proyecto | nombre, version, fecha, audiencia, medidas del local, posiciones del escenario, pulpito, consola y musicos, nombres de consola y stagebox, red y retornos, descripcion |
+| Pendientes | editar, **Agregar pendiente** y **Resuelto** |
+| Planta y recorrido 3D | la ficha de cada equipo tiene **Editar** / **Editar datos**; para consola, escenario o pulpito lleva a sus medidas |
+
+- Los cambios se acumulan y se guardan juntos con **Guardar** (`Ctrl S`); cada casilla cambiada se marca. **Descartar** vuelve a lo guardado.
+- Al guardar, el proyecto se valida (tipos, canales o ids duplicados, cadena THRU sin lazos, que los calculos sigan funcionando) y, si algo falla, se explica el motivo y no se guarda nada.
+- Se actualiza todo a la vez porque tablas, planos, informe, 3D y comprobaciones se calculan del mismo JSON. **Deshacer** revierte el ultimo cambio guardado (hasta 50 en la sesion).
+- Solo se escribe en el JSON lo que cambias: los datos del catalogo no se copian dentro y, por eso, las cifras de un modelo del catalogo (SPL, potencia) no se editan a mano; se cambia el modelo del catalogo. El formato del archivo (sangria y saltos de linea) se conserva y la primera vez se guarda una copia en `<proyecto>.json.bak`.
+- **Editando / Solo lectura** (barra superior) deja ver el dashboard tal como lo vera quien lo reciba.
+- **Publicar** regenera los documentos y el sitio y hace `git commit` y `git push` (hace falta que la carpeta sea un repositorio con `origin`); GitHub Pages actualiza la web en 1 o 2 minutos. Los videos MP4 no se regeneran solos: se vuelven a crear con `video` (el dialogo avisa si estan desactualizados).
+
+Opciones: `--puerto`, `--sitio` (carpeta del sitio, por defecto `docs_site`), `--sin-3d` y `--no-abrir`. Las cifras y los nombres que no estan en estas pantallas (amplificadores, UPS, enlaces manuales) se siguen editando en el JSON.
+
 ## Video explicativo (con narración)
 
 ```bash
@@ -204,6 +230,7 @@ Limites gratuitos: sitio de hasta 1 GB, unos 100 GB de trafico al mes, archivos 
 - `src/audiodesign/reports.py`: generacion de documentos.
 - `src/audiodesign/video3d.py`, `video3d_script.py`: guion y camara del recorrido 3D; `assets/world3d.js` (escena compartida), `scene3d.js` (video) y `tour3d.js` (visor interactivo del dashboard).
 - `src/audiodesign/dashboard.py`, `html_report.py`, `site.py`: dashboard, informe (por secciones reutilizables) y sitio publicable.
+- `src/audiodesign/editor.py`: modo editor local (operaciones validadas sobre el JSON, servidor en 127.0.0.1, deshacer y publicar).
 - `src/audiodesign/narration.py` y `tools/tts/`: narracion local (voces de Windows y Kokoro).
 - `docs/buenas_practicas.md`: base de conocimiento.
 - `ejemplo_salida_concierto/`: ejemplo generado.

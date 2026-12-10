@@ -1,11 +1,12 @@
 import json
 import shutil
 import subprocess
+import threading
 from pathlib import Path
 
 import pytest
 
-from audiodesign import dashboard, video3d
+from audiodesign import dashboard, editor, video3d
 from audiodesign.model import load_project
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -40,3 +41,22 @@ def test_templates_without_room_geometry_load_without_errors(tmp_path):
     assert res.returncode == 0, res.stderr
     out = json.loads(res.stdout.strip().splitlines()[-1])
     assert out["errs"] == [] and "recorrido" not in out["views"] and "informe" in out["views"]
+
+
+def test_local_editor_works_end_to_end_in_a_real_browser(tmp_path):
+    """Editar celdas, formularios, fichas de altavoz, canales, pendientes y cables; todo se refleja en tablas, informe, planta y 3D; deshacer y solo lectura."""
+    copy = tmp_path / "proyecto.json"
+    shutil.copyfile(PROJECT, copy)
+    session = editor.EditSession(copy, tour3d=True)
+    srv = editor.make_server(session, 0)
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    try:
+        url = f"http://127.0.0.1:{srv.server_address[1]}/?k={session.token}"
+        res = subprocess.run(["node", str(ROOT / "tests" / "js" / "editor_e2e.mjs"), url], capture_output=True, text=True, timeout=600,
+                             encoding="utf-8", errors="replace")
+    finally:
+        srv.shutdown()
+        srv.server_close()
+    assert res.returncode == 0 and "TODO OK" in res.stdout, res.stdout[-3500:] + res.stderr[-1500:]
+    final = json.loads(copy.read_text(encoding="utf-8"))
+    assert final["meta"]["nombre"] == "Rukakura Norte" and final["recinto"]["audiencia"] == 1200 and final["entradas"][0]["fuente"] == "Voz solista"

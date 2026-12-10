@@ -9,6 +9,12 @@ python -m audiodesign dashboard proyectos/amplificacion_rukakura/amplificacion_r
 node tests/js/dashboard_e2e.mjs salida/dashboard.html
 ```
 
+`editor_e2e.mjs` hace lo mismo con el **modo editor** (`python -m audiodesign editar copia.json --no-abrir`, copiando antes el proyecto: la prueba lo modifica): edita celdas, formularios, fichas, canales, pendientes y cables, comprueba que todo se actualiza y que deshacer y el modo solo lectura funcionan.
+
+```bash
+node tests/js/editor_e2e.mjs "http://127.0.0.1:8765/?k=CLAVE" [carpeta-de-capturas]
+```
+
 `pytest` lo ejecuta solo (`tests/test_dashboard_browser.py`) cuando `tools/video/node_modules` existe; si no, esas pruebas se omiten.
 
 Los textos esperados (26 canales, 10 cajas, EON510) corresponden a `proyectos/amplificacion_rukakura/amplificacion_rukakura.json`. Para otro proyecto, `tests/test_dashboard_browser.py::test_templates_without_room_geometry_load_without_errors` comprueba que una plantilla sin medidas del local (sin planta ni recorrido 3D) abre sin errores de JavaScript.

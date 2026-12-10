@@ -54,6 +54,17 @@ def _cmd_dashboard(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_editar(args: argparse.Namespace) -> int:
+    from . import editor
+
+    try:
+        editor.serve(args.proyecto, port=args.puerto, open_browser=not args.no_abrir, site_dir=args.sitio, tour3d=not args.sin_3d)
+    except (editor.EditError, ProjectError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_publicar(args: argparse.Namespace) -> int:
     from . import site
 
@@ -212,6 +223,14 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--abrir", action="store_true", help="abrir en el navegador")
     s.add_argument("--sin-3d", action="store_true", help="no incluir el recorrido 3D (no requiere Node.js; el archivo pesa mucho menos)")
     s.set_defaults(fn=_cmd_dashboard)
+
+    s = sub.add_parser("editar", help="abrir el dashboard en modo edicion (solo en este equipo): cambia datos y se actualiza todo el proyecto")
+    s.add_argument("proyecto")
+    s.add_argument("--puerto", type=int, default=8765, help="puerto local (por defecto 8765; si esta ocupado se prueba el siguiente)")
+    s.add_argument("--sitio", help="carpeta del sitio publicable (por defecto docs_site en la raiz del repositorio)")
+    s.add_argument("--sin-3d", action="store_true", help="no incluir el recorrido 3D (no requiere Node.js)")
+    s.add_argument("--no-abrir", action="store_true", help="no abrir el navegador automaticamente")
+    s.set_defaults(fn=_cmd_editar)
 
     s = sub.add_parser("publicar", help="generar un sitio estatico (index.html) para publicar online gratis")
     s.add_argument("proyecto")

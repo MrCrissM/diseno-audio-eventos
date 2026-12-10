@@ -14,17 +14,64 @@ ASSETS = Path(__file__).resolve().parent / "assets"
 TITLES = {"resumen": "Resumen", "recorrido": "Recorrido 3D", "hallazgos": "Hallazgos", "pendientes": "Pendientes",
           "planta": "Planta del local", "detalle": "Escenario (detalle)", "escenario": "Stage plot",
           "bloques": "Diagrama de bloques", "senal": "Conexionado de señal", "red": "Red de audio", "potencia": "Distribución eléctrica",
-          "tablas": "Tablas", "equipos": "Equipos y estado de datos", "informe": "Informe completo", "archivos": "Videos y descargas"}
+          "tablas": "Tablas", "equipos": "Equipos y estado de datos", "informe": "Informe completo", "archivos": "Videos y descargas",
+          "proyecto": "Datos del proyecto"}
 GROUPS: list[tuple[str | None, list[str]]] = [
     (None, ["resumen", "recorrido"]),
     ("Revisión", ["hallazgos", "pendientes"]),
     ("Planos", ["planta", "detalle", "escenario"]),
     ("Conexionado", ["bloques", "senal", "red", "potencia"]),
-    ("Datos", ["tablas", "equipos"]),
+    ("Datos", ["proyecto", "tablas", "equipos"]),
     ("Documentos", ["informe", "archivos"]),
 ]
 TABLE_TABS = [("t-inputs", "Input list", "input_list"), ("t-patch", "Patch list", "patch_list"), ("t-spk", "Altavoces", "altavoces"),
               ("t-delays", "Retardos", "retardos"), ("t-cables", "Cables", "lista_cables"), ("t-bom", "BOM", "bom")]
+# Columnas editables de cada tabla (modo editor). f: campo del JSON; t: tipo; cat: cifra del catalogo (solo si el altavoz no tiene ref);
+# from: valor inicial leido de src; special: escritura con logica propia; pt: indice dentro de un punto (x, y).
+EDIT_TABLES: dict[str, dict[str, Any]] = {
+    "inputs": {"array": "entradas", "add": "canal", "del": True, "cols": {
+        1: {"f": "fuente", "t": "text"}, 2: {"special": "equipo", "t": "text", "list": "equipos", "from": "eq"},
+        3: {"f": "tipo", "t": "select", "opts": "tiposEntrada"}, 4: {"f": "phantom", "t": "bool"}, 5: {"f": "stagebox", "t": "text", "list": "stageboxes"},
+        6: {"f": "stagebox_in", "t": "int"}, 7: {"f": "notas", "t": "text"}}},
+    "patch": {"array": "entradas", "cols": {1: {"f": "stagebox", "t": "text", "list": "stageboxes"}, 2: {"f": "stagebox_in", "t": "int"},
+                                          3: {"f": "fuente", "t": "text"}}},
+    "speakers": {"array": "altavoces", "add": "altavoz", "del": True, "cols": {
+        0: {"f": "id", "t": "text"}, 1: {"f": "rol", "t": "select", "opts": "roles"}, 2: {"f": "modelo", "t": "text"}, 3: {"f": "cantidad", "t": "int"},
+        4: {"f": "spl_max_db", "t": "num", "cat": True}, 5: {"f": "potencia_rms_w", "t": "num", "cat": True},
+        6: {"f": "alimentado_desde", "t": "select", "opts": "altIds", "from": "al"}, 8: {"f": "pos_m", "t": "point", "pt": 0},
+        9: {"f": "pos_m", "t": "point", "pt": 1}}},
+    "delays": {"array": "altavoces", "cols": {2: {"f": "distancia_a_principal_m", "t": "num"}}},
+    "cables": {"cols": {6: {"t": "num", "via": "edit"}}},
+}
+DERIVED_NOTES = {
+    "patch": "El patch se calcula del input list: se puede corregir aqui o en el input list.",
+    "delays": "Los retardos se calculan con la distancia de cada caja; cambia la distancia y se recalcula todo.",
+    "cables": "Solo se pueden cambiar las longitudes; el tipo de cable lo decide el diseno. Cada cambio de longitud actualiza BOM, diagramas e informe.",
+    "bom": "El BOM se calcula del resto del proyecto: cambia los canales, altavoces o cables y se actualiza solo.",
+}
+PROJECT_FIELDS: list[tuple[str, str, list[tuple[str, list[Any], str, Any]]]] = [
+    ("Proyecto", "Nombre y version que aparecen en todos los documentos.", [
+        ("Nombre", ["meta", "nombre"], "text", None), ("Tipo de evento", ["meta", "tipo"], "select", ["concierto", "conferencia"]),
+        ("Version", ["meta", "version"], "text", None), ("Fecha", ["meta", "fecha"], "text", None)]),
+    ("Local y audiencia", "Medidas del local y de la audiencia. Alimentan la planta, el 3D y las comprobaciones.", [
+        ("Audiencia (personas)", ["recinto", "audiencia"], "int", None), ("Ancho del local (m)", ["recinto", "ancho_m"], "num", None),
+        ("Fondo del local (m)", ["recinto", "fondo_m"], "num", None), ("Distancia minima del publico a los equipos (m)", ["recinto", "distancia_min_audiencia_m"], "num", None),
+        ("Distancia maxima del publico (m)", ["recinto", "distancia_max_audiencia_m"], "num", None),
+        ("Distancia de la consola al pulpito (m)", ["recinto", "foh_a_pulpito_m"], "num", None)]),
+    ("Posiciones en la planta", "Origen: la esquina de la pared del escenario; x de izquierda a derecha vista desde la consola, y hacia el fondo.", [
+        ("Escenario: x (m)", ["recinto", "escenario", "x_m"], "num", None), ("Escenario: ancho (m)", ["recinto", "escenario", "ancho_m"], "num", None),
+        ("Escenario: fondo (m)", ["recinto", "escenario", "fondo_m"], "num", None), ("Escenario: medidas estimadas", ["recinto", "escenario", "estimado"], "bool", None),
+        ("Zona de musicos: x (m)", ["recinto", "zona_musicos", "x_m"], "num", None), ("Zona de musicos: y (m)", ["recinto", "zona_musicos", "y_m"], "num", None),
+        ("Zona de musicos: ancho (m)", ["recinto", "zona_musicos", "ancho_m"], "num", None), ("Zona de musicos: fondo (m)", ["recinto", "zona_musicos", "fondo_m"], "num", None),
+        ("Zona de musicos: medidas estimadas", ["recinto", "zona_musicos", "estimado"], "bool", None),
+        ("Pulpito (x, y en m)", ["recinto", "pulpito_m"], "point", None), ("Consola FOH (x, y en m)", ["recinto", "foh_m"], "point", None)]),
+    ("Equipos y red", "Nombres que se ven en los diagramas.", [
+        ("Consola", ["consola", "modelo"], "text", None), ("Stagebox", ["stagebox", "nombre"], "text", None),
+        ("Longitud del enlace de red de audio (m)", ["red_audio", "longitud_m"], "num", None),
+        ("Mezclas de retorno (IEM)", ["iem", "mezclas"], "int", None), ("Cable de retornos (m)", ["iem", "cable_m"], "num", None)]),
+    ("Descripcion", "Texto libre que aparece en el resumen y en el informe.", [("Descripcion del local y el evento", ["recinto", "notas"], "textarea", None)]),
+]
+
 KNOWN_MEDIA = [("video_3d.mp4", "Recorrido 3D con narración", "video"), ("video.mp4", "Video explicativo con narración", "video"),
                ("informe.html", "Informe como documento independiente (HTML)", "archivo"), ("stage_plot.svg", "Stage plot (SVG)", "archivo"),
                ("bom.csv", "Lista de material (CSV)", "archivo")]
@@ -49,6 +96,10 @@ _I = {
     "search": '<circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/>',
     "tema": '<path d="M20 14.5A8 8 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/>',
     "print": '<path d="M7 8V3.5h10V8M7 17H4.5v-7h15v7H17"/><rect x="7" y="14" width="10" height="6.5"/>',
+    "edit": '<path d="M4 20l1-4.5L16.5 4a2 2 0 013 3L8 18.5 4 20z"/><path d="M14.5 6l3.5 3.5"/>',
+    "undo": '<path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 010 10h-3"/>',
+    "publish": '<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15v4.5h15V15"/>',
+    "proyecto": '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="8" cy="18" r="1.8"/>',
 }
 
 
@@ -86,32 +137,49 @@ def _speaker_info(p: dict[str, Any]) -> dict[str, dict[str, str]]:
     return out
 
 
-def _tables(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
+def _tables(p: dict[str, Any], edit: bool = False) -> dict[str, dict[str, Any]]:
     sb = p.get("stagebox", {}).get("nombre", "Stagebox")
-    ent = sorted(p.get("entradas", []), key=lambda x: x["ch"])
+    entradas = p.get("entradas", [])
+    order = sorted(range(len(entradas)), key=lambda i: entradas[i]["ch"])
+    ent = [entradas[i] for i in order]
     cons = p.get("consola", {}).get("modelo", "Consola")
     delays = rules.compute_delays(p)
-    return {
+    spk = p.get("altavoces", [])
+    sp_index = {s["id"]: i for i, s in enumerate(spk)}
+    cables = [c for c in cabling.connections(p) if c["fisico"]]
+    xy = lambda s, k: (f"{s['pos_m'][k]:g}" if s.get("pos_m") else "")
+    tables = {
         "inputs": {"head": ["CH", "Fuente", "Mic / DI", "Tipo", "48 V", "Stagebox", "Entrada", "Notas"],
                    "rows": [[e["ch"], e.get("fuente", ""), e.get("microfono") or e.get("di") or "-", e.get("tipo", ""),
                              "+48" if e.get("phantom") else "", e.get("stagebox") or sb, e.get("stagebox_in", e["ch"]), e.get("notas", "")]
                             for e in ent]},
         "patch": {"head": ["CH", "Stagebox", "Entrada", "Fuente", "Consola"],
                   "rows": [[e["ch"], e.get("stagebox") or sb, e.get("stagebox_in", e["ch"]), e.get("fuente", ""), f"{cons} CH{e['ch']}"] for e in ent]},
-        "speakers": {"head": ["ID", "Rol", "Modelo", "Cant.", "SPL max dB", "RMS W", "Alimentado desde", "Estado datos"],
+        "speakers": {"head": ["ID", "Rol", "Modelo", "Cant.", "SPL max dB", "RMS W", "Alimentado desde", "Estado datos", "X m", "Y m"],
                      "rows": [[s["id"], s["rol"], s.get("modelo", ""), s.get("cantidad", 1), s.get("spl_max_db", ""), s.get("potencia_rms_w", ""),
                                s.get("alimentado_desde") or s.get("amplificador") or "-",
-                               catalog.status(catalog.get("altavoces", s["ref"])) if s.get("ref") and catalog.get("altavoces", s["ref"]) else ""]
-                              for s in p.get("altavoces", [])]},
+                               catalog.status(catalog.get("altavoces", s["ref"])) if s.get("ref") and catalog.get("altavoces", s["ref"]) else "",
+                               xy(s, 0), xy(s, 1)]
+                              for s in spk]},
         "delays": {"head": ["ID", "Rol", "Dist. m", "Delay ms", "Nota"],
                    "rows": [[d["id"], d["rol"], d["distancia_m"], d["delay_ms"], d["nota"]] for d in delays]},
         "cables": {"head": ["Vista", "Origen", "Destino", "Cable", "Conector A", "Conector B", "Long. m", "Uds", "Notas"],
                    "rows": [[c["vista"], c["origen"], c["destino"], c["cable_modelo"], cabling._conn_label(c["conector_a"]),
                              cabling._conn_label(c["conector_b"]), c["longitud_m"], c["uds"], c["notas"]]
-                            for c in cabling.connections(p) if c["fisico"]]},
+                            for c in cables]},
         "bom": {"head": ["Categoria", "Descripcion", "Cantidad", "Unidad", "Notas"], "rows": cabling.bom_rows(p)},
         "catalog": {"head": ["Categoria", "Id", "Equipo", "Estado", "Fuente", "Fecha", "Campos verificados"], "rows": _catalog_rows(p)},
     }
+    if edit:
+        tables["inputs"]["src"] = [{"i": i, "eq": e.get("microfono") or e.get("di") or ""} for i, e in zip(order, ent)]
+        tables["patch"]["src"] = [{"i": i} for i in order]
+        keep = ("id", "ref", "rol", "modelo", "cantidad", "pos_m", "alimentado_desde", "distancia_a_principal_m", "cable_m", "notas", "sensibilidad_db",
+                "potencia_rms_w", "spl_max_db")
+        tables["speakers"]["src"] = [{"i": i, "ref": bool(s.get("ref")), "al": s.get("alimentado_desde") or "", "pos": s.get("pos_m") or [0, 0],
+                                      "s": {k: s[k] for k in keep if s.get(k) is not None}} for i, s in enumerate(spk)]
+        tables["delays"]["src"] = [{"i": sp_index.get(d["id"])} for d in delays]
+        tables["cables"]["src"] = [{"edit": c.get("edit")} for c in cables]
+    return tables
 
 
 def _catalog_rows(p: dict[str, Any]) -> list[list[Any]]:
@@ -169,16 +237,29 @@ def _states(p: dict[str, Any]) -> dict[str, int]:
     return st
 
 
-def _table_block(tid: str, title: str, name: str) -> str:
+TABLE_KEYS = {"t-inputs": "inputs", "t-patch": "patch", "t-spk": "speakers", "t-delays": "delays", "t-cables": "cables", "t-bom": "bom", "t-cat": "catalog"}
+ADD_LABELS = {"canal": "Agregar canal", "altavoz": "Agregar altavoz"}
+
+
+def _table_block(tid: str, title: str, name: str, edit: bool = False) -> str:
+    key = TABLE_KEYS.get(tid, "")
+    cfg = EDIT_TABLES.get(key, {})
+    add = (f'<button class="b pri ed-only" type="button" data-add="{cfg["add"]}">{ADD_LABELS[cfg["add"]]}</button>' if edit and cfg.get("add") else "")
+    if edit and key in DERIVED_NOTES:
+        note = f'<p class="hint-ed ed-only">{_e(DERIVED_NOTES[key])}</p>'
+    elif edit and key == "catalog":
+        note = '<p class="hint-ed ed-only">Estos datos vienen del catalogo y no se editan aqui: cambia el modelo de cada equipo en su tabla.</p>'
+    else:
+        note = ""
     return (f'<section class="panel"><div class="tbar"><h3>{_e(title)} <small id="{tid}-n" class="cnt2"></small></h3>'
             f'<input class="q" data-t="{tid}" type="search" placeholder="Buscar en {_e(title.lower())}" aria-label="Buscar en {_e(title.lower())}">'
-            f'<button class="b" type="button" data-csv="{tid}" data-name="{_e(name)}">Descargar CSV</button></div>'
+            f'{add}<button class="b" type="button" data-csv="{tid}" data-name="{_e(name)}">Descargar CSV</button></div>{note}'
             f'<div id="{tid}" class="tscroll"></div></section>')
 
 
-def _tabs_view() -> str:
+def _tabs_view(edit: bool = False) -> str:
     tabs = "".join(f'<button type="button" role="tab" data-tab="{t}" aria-selected="false">{_e(n)}</button>' for t, n, _ in TABLE_TABS)
-    panels = "".join(f'<div class="tabpanel" data-panel="{t}" hidden>{_table_block(t, n, f)}</div>' for t, n, f in TABLE_TABS)
+    panels = "".join(f'<div class="tabpanel" data-panel="{t}" hidden>{_table_block(t, n, f, edit)}</div>' for t, n, f in TABLE_TABS)
     return f'<div class="tabs" role="tablist" aria-label="Tablas del proyecto">{tabs}</div>{panels}'
 
 
@@ -340,7 +421,57 @@ def _doc_view(p: dict[str, Any]) -> str:
             f'<article class="doc">{html_report.report_head(p)}{body}</article></div>')
 
 
-def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str, str]] | None = None) -> str:
+def _get(p: dict[str, Any], path: list[Any]) -> Any:
+    cur: Any = p
+    for k in path:
+        cur = cur.get(k) if isinstance(cur, dict) else None
+    return cur
+
+
+def _attr(path: list[Any]) -> str:
+    return html.escape(json.dumps(path, separators=(",", ":")), quote=True)
+
+
+def _field(label: str, path: list[Any], kind: str, extra: Any, p: dict[str, Any]) -> str:
+    val = _get(p, path)
+    shown = "" if val is None else val
+    head = f'<label class="fld"><span>{_e(label)}</span>'
+    if kind == "select":
+        opts = "".join(f'<option value="{_e(o)}"{" selected" if o == shown else ""}>{_e(o)}</option>' for o in extra)
+        return f'{head}<select data-path="{_attr(path)}" data-t="text">{opts}</select></label>'
+    if kind == "bool":
+        return f'<label class="fld chk"><input type="checkbox" data-path="{_attr(path)}" data-t="bool"{" checked" if val else ""}><span>{_e(label)}</span></label>'
+    if kind == "textarea":
+        return f'{head}<textarea rows="4" data-path="{_attr(path)}" data-t="text">{_e(shown)}</textarea></label>'
+    if kind == "point":
+        x, y = (val if isinstance(val, list) and len(val) == 2 else ["", ""])
+        return (f'{head}<span class="pair"><input inputmode="decimal" aria-label="{_e(label)}: x" data-pt="{_attr(path)}" data-i="0" data-t="num" value="{_e(x)}">'
+                f'<input inputmode="decimal" aria-label="{_e(label)}: y" data-pt="{_attr(path)}" data-i="1" data-t="num" value="{_e(y)}"></span></label>')
+    mode = "decimal" if kind in ("num", "int") else "text"
+    return f'{head}<input inputmode="{mode}" data-path="{_attr(path)}" data-t="{kind}" value="{_e(shown)}"></label>'
+
+
+def _project_view(p: dict[str, Any]) -> str:
+    out = ['<p class="note">Aqui se editan los datos generales. Al guardar se actualizan la planta, el 3D, los diagramas, el informe y las tablas.</p>']
+    for title, hint, fields in PROJECT_FIELDS:
+        out.append(f'<section class="panel" id="pj-{_e(title.lower().split()[0])}"><h3>{_e(title)}</h3><p class="hint-ed">{_e(hint)}</p>'
+                   f'<div class="fgrid">{"".join(_field(l, path, k, e, p) for l, path, k, e in fields)}</div></section>')
+    return "".join(out)
+
+
+def _pending_view(p: dict[str, Any], edit: bool) -> str:
+    items = p.get("pendientes", [])
+    if not edit:
+        return '<section class="panel"><ul class="pend">' + "".join(f"<li>{_e(x)}</li>" for x in items) + "</ul></section>"
+    rows = "".join(f'<li class="pitem"><textarea rows="2" aria-label="Pendiente {i + 1}" data-path="{_attr(["pendientes", i])}" data-t="text">{_e(x)}</textarea>'
+                   f'<button class="b" type="button" data-del="{_attr(["pendientes", i])}" data-what="este pendiente">Resuelto</button></li>' for i, x in enumerate(items))
+    return ('<section class="panel"><p class="hint-ed ed-only">Cuando confirmes un dato, edita el texto o pulsa Resuelto para quitarlo de la lista.</p>'
+            f'<ul class="plist">{rows}</ul>'
+            '<div class="padd ed-only"><textarea rows="2" id="newpend" aria-label="Nuevo pendiente" placeholder="Nuevo dato por confirmar"></textarea>'
+            '<button class="b pri" type="button" data-add="pendiente">Agregar pendiente</button></div></section>')
+
+
+def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str, str]] | None = None, edit: dict[str, Any] | None = None) -> str:
     meta = p["meta"]
     findings = rules.analyze(p)
     counts = {lvl: sum(1 for f in findings if f.level == lvl) for lvl in (rules.OK, rules.WARN, rules.ERROR)}
@@ -381,12 +512,14 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
             f'<button type="button" class="chip{" on" if l == "TODOS" else ""}" data-l="{l}" aria-pressed="{"true" if l == "TODOS" else "false"}">{l.capitalize() if l == "TODOS" else l}</button>' for l in ("TODOS", "ERROR", "AVISO", "OK"))
             + '<small id="find-n" class="cnt2"></small>'
             + '<input class="q" data-t="t-find" type="search" placeholder="Buscar en hallazgos" aria-label="Buscar en hallazgos"></div><section class="panel"><div id="t-find" class="tscroll"></div></section>',
-        "tablas": _tabs_view(),
+        "tablas": _tabs_view(bool(edit)),
         "equipos": '<p class="note">Solo <b>verificado</b> indica cifras contrastadas con la pagina oficial del fabricante (fuente y fecha). '
-                   '<b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos.</p>' + _table_block("t-cat", "Equipos del proyecto", "equipos"),
-        "pendientes": '<section class="panel"><ul class="pend">' + "".join(f"<li>{_e(x)}</li>" for x in pend) + "</ul></section>",
-        "informe": _doc_view(p),
+                   '<b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos.</p>' + _table_block("t-cat", "Equipos del proyecto", "equipos", bool(edit)),
+        "pendientes": _pending_view(p, bool(edit)),
+        "informe": ('<p class="note ed-only">El informe se genera con los datos del proyecto: edita en Datos del proyecto o en las tablas y se actualiza solo.</p>' if edit else "") + _doc_view(p),
     }
+    if edit:
+        sections["proyecto"] = _project_view(p)
     if tour:
         payload, code = tour
         sections["recorrido"] = (
@@ -397,7 +530,7 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
         sections["archivos"] = _media_view(media)
     sections.update(views)
 
-    present = [k for _, keys in GROUPS for k in keys if k in sections and (k != "pendientes" or pend)]
+    present = [k for _, keys in GROUPS for k in keys if k in sections and (k != "pendientes" or pend or edit)]
     badges = {"hallazgos": counts[rules.WARN] + counts[rules.ERROR], "pendientes": len(pend)}
     nav_html = ""
     for title, keys in GROUPS:
@@ -411,19 +544,25 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
         nav_html += "</div>"
     body = "".join(f'<section class="view" id="s-{k}">{sections[k]}</section>' for k in present)
     data = {"titles": {k: TITLES[k] for k in present}, "findings": [{"level": f.level, "area": f.area, "message": f.message} for f in findings],
-            "tables": _tables(p), "speakers": _speaker_info(p), "has3d": bool(tour)}
+            "tables": _tables(p, bool(edit)), "speakers": _speaker_info(p), "has3d": bool(tour)}
+    if edit:
+        data["edit"] = {**edit, "tablas": EDIT_TABLES, "altIds": [s["id"] for s in p.get("altavoces", [])]}
     css = (ASSETS / "dashboard.css").read_text(encoding="utf-8")
     js = (ASSETS / "dashboard.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<meta name="color-scheme" content="light dark"><title>{_e(meta["nombre"])} - Dashboard</title><style>{css}</style></head><body>'
             f'<aside id="side" aria-label="Secciones"><div class="brand"><b>{_e(meta["nombre"])}</b><span>{_e(meta["tipo"])} &middot; v{_e(meta.get("version", "1.0"))}</span></div>'
-            f'<nav>{nav_html}</nav><div class="foot">Generado automáticamente</div></aside><div id="scrim"></div>'
+            f'<nav>{nav_html}</nav><div class="foot">{("Editor local: " + _e(edit["archivo"])) if edit else "Generado automáticamente"}</div></aside><div id="scrim"></div>'
             f'<main><header class="top"><button class="ib" type="button" id="menu" aria-label="Abrir el menú">{_icon("menu")}</button>'
             f'<h1 id="title"></h1>'
             f'<div class="gsbox"><label class="sr" for="gs">Buscar en el proyecto</label>{_icon("search")}'
             f'<input id="gs" type="search" placeholder="Buscar en el proyecto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gs-res"><kbd>Ctrl K</kbd>'
             f'<div id="gs-res" role="listbox" hidden></div></div>'
+            + ("" if not edit else f'<button class="b" type="button" id="edt" aria-pressed="true">{_icon("edit")}<span class="lbl">Editando</span></button>'
+                                  f'<button class="b ed-only" type="button" id="undo">{_icon("undo")}<span class="lbl">Deshacer</span></button>'
+                                  f'<button class="b pri ed-only" type="button" id="pub">{_icon("publish")}<span class="lbl">Publicar</span></button>') +
             f'<button class="b" type="button" id="dark" aria-pressed="false">{_icon("tema")}<span class="lbl">Modo oscuro</span></button>'
-            f'<button class="b" type="button" id="print">{_icon("print")}<span class="lbl">Imprimir</span></button></header>'
+            f'<button class="b" type="button" id="print" aria-label="Imprimir" title="Imprimir">{_icon("print")}<span class="lbl">Imprimir</span></button></header>'
             f'<div class="views">{body}</div></main>'
+            + ('<div id="edbar" role="region" aria-label="Cambios sin guardar" hidden></div><dialog id="dlg"></dialog><div id="toast" role="status" aria-live="polite"></div>' if edit else "") +
             f'<script type="application/json" id="data">{_json_for_html(data)}</script><script>{js}</script></body></html>')

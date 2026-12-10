@@ -37,13 +37,13 @@ def _conn_label(connector_id: str | None) -> str:
 
 
 def _link(view: str, src: str, dst: str, cable_id: str, length: float, note: str = "", uds: int = 1,
-          fisico: bool = True) -> dict[str, Any]:
+          fisico: bool = True, edit: list[Any] | None = None) -> dict[str, Any]:
     cab = _cable(cable_id)
     max_len = cab.get("longitud_max_recomendada_m")
     warn = f"supera {max_len} m recomendados" if max_len and length > max_len else ""
     return {"vista": view, "origen": src, "destino": dst, "cable": cab["id"], "cable_modelo": cab.get("modelo", cab["id"]),
             "conector_a": cab.get("conector_a"), "conector_b": cab.get("conector_b"), "longitud_m": length,
-            "uds": uds, "fisico": fisico, "notas": "; ".join(n for n in (note, warn) if n)}
+            "uds": uds, "fisico": fisico, "notas": "; ".join(n for n in (note, warn) if n), "edit": edit}
 
 
 def _speaker_cable(speaker: dict[str, Any]) -> tuple[str, int]:
@@ -65,24 +65,26 @@ def connections(p: dict[str, Any]) -> list[dict[str, Any]]:
     proto = (p.get("red_audio", {}).get("protocolo") or "analogico").lower()
     has_dsp = p.get("dsp", True)
     source = "Procesador / DSP" if has_dsp else f"{sb} (salidas)"
+    pos = {id(e): i for i, e in enumerate(p.get("entradas", []))}
     for e in sorted(p.get("entradas", []), key=lambda x: x["ch"]):
         src = f"CH{e['ch']} {e.get('fuente', '')}".strip()
         sb_in = f"{e.get('stagebox') or sb} IN {e.get('stagebox_in', e['ch'])}"
         if e.get("tipo") == "di":
             di = f"{e.get('di') or 'DI'} (CH{e['ch']})"
-            out.append(_link("senal", src, di, "instrumento-ts", e.get("cable_instrumento_m", DEFAULT_LEN["instrumento"])))
-            out.append(_link("senal", di, sb_in, "mic-xlr-balanceado", e.get("cable_m", DEFAULT_LEN["mic"])))
+            out.append(_link("senal", src, di, "instrumento-ts", e.get("cable_instrumento_m", DEFAULT_LEN["instrumento"]),
+                             edit=["entradas", pos[id(e)], "cable_instrumento_m"]))
+            out.append(_link("senal", di, sb_in, "mic-xlr-balanceado", e.get("cable_m", DEFAULT_LEN["mic"]), edit=["entradas", pos[id(e)], "cable_m"]))
         else:
             note = "+48 V" if e.get("phantom") else ""
-            out.append(_link("senal", src, sb_in, "mic-xlr-balanceado", e.get("cable_m", DEFAULT_LEN["mic"]), note))
+            out.append(_link("senal", src, sb_in, "mic-xlr-balanceado", e.get("cable_m", DEFAULT_LEN["mic"]), note, edit=["entradas", pos[id(e)], "cable_m"]))
     net_cable = PROTO_CABLE.get(proto, "cat6-ethercon")
     net_len = float(p.get("red_audio", {}).get("longitud_m", DEFAULT_LEN["red"]))
     if proto in SWITCHED:
         out.append(_link("senal", sb, cons, net_cable, net_len, f"{proto} via switch", fisico=False))
         out.append(_link("red", sb, "Switch de red", net_cable, 5.0))
-        out.append(_link("red", "Switch de red", cons, net_cable, net_len))
+        out.append(_link("red", "Switch de red", cons, net_cable, net_len, edit=["red_audio", "longitud_m"]))
     else:
-        out.append(_link("senal", sb, cons, net_cable, net_len, proto))
+        out.append(_link("senal", sb, cons, net_cable, net_len, proto, edit=["red_audio", "longitud_m"]))
         out.append(_link("red", sb, cons, net_cable, net_len, proto, fisico=False))
     if has_dsp:
         out.append(_link("senal", cons, "Procesador / DSP", "aes-ebu-xlr", DEFAULT_LEN["dsp"], "AES/EBU"))
@@ -91,7 +93,7 @@ def connections(p: dict[str, Any]) -> list[dict[str, Any]]:
         out.append(_link("senal", source, amp_label, "mic-xlr-balanceado", DEFAULT_LEN["ampli"],
                          f"{a.get('canales', 2)} canal(es)", uds=a.get("canales", 2)))
     labels = {s["id"]: f"{s['id']} ({s.get('modelo', s['rol'])})" for s in p.get("altavoces", [])}
-    for s in p.get("altavoces", []):
+    for si, s in enumerate(p.get("altavoces", [])):
         if s.get("autoamplificado") or s.get("rol") == "linea_70v":
             dst = labels[s["id"]]
             prev = s.get("alimentado_desde")
@@ -99,12 +101,12 @@ def connections(p: dict[str, Any]) -> list[dict[str, Any]]:
             note = "autoamplificado" if s.get("autoamplificado") else "linea 70/100 V"
             if prev:
                 note += "; XLR THRU en serie"
-            out.append(_link("senal", origin, dst, "mic-xlr-balanceado", s.get("cable_m", DEFAULT_LEN["mic"]), note))
+            out.append(_link("senal", origin, dst, "mic-xlr-balanceado", s.get("cable_m", DEFAULT_LEN["mic"]), note, edit=["altavoces", si, "cable_m"]))
             continue
         cable_id, runs = _speaker_cable(s)
         amp = s.get("amplificador") or "DSP"
         out.append(_link("senal", amp, f"{s['id']} ({s.get('modelo', s['rol'])})", cable_id,
-                         float(s.get("cable_m", 15)), f"{s.get('canales_usados', 1)} canal(es)", uds=runs))
+                         float(s.get("cable_m", 15)), f"{s.get('canales_usados', 1)} canal(es)", uds=runs, edit=["altavoces", si, "cable_m"]))
     e_ = p.get("energia")
     if e_:
         breaker = e_.get("breaker_a", 16)
@@ -124,13 +126,13 @@ def connections(p: dict[str, Any]) -> list[dict[str, Any]]:
         amp = iem.get("amplificador", "Amplificador de auriculares")
         cable_len = float(iem.get("cable_m", DEFAULT_LEN["mic"]))
         out.append(_link("senal", f"{sb} (salidas)", amp, "linea-trs-balanceado", cable_len,
-                         f"{main_mix} mezcla(s) de retorno", uds=main_mix))
+                         f"{main_mix} mezcla(s) de retorno", uds=main_mix, edit=["iem", "cable_m"]))
         if indiv:
             out.append(_link("senal", f"{sb} (salidas)", f"{indiv} amplificadores individuales", "linea-trs-balanceado", cable_len,
-                             "1 mezcla por amplificador", uds=indiv))
-    for x in p.get("enlaces", []):
+                             "1 mezcla por amplificador", uds=indiv, edit=["iem", "cable_m"]))
+    for xi, x in enumerate(p.get("enlaces", [])):
         out.append(_link(x.get("vista", "senal"), x["origen"], x["destino"], x["cable"], float(x.get("longitud_m", DEFAULT_LEN["mic"])),
-                         x.get("notas", ""), int(x.get("uds", 1)), x.get("fisico", True)))
+                         x.get("notas", ""), int(x.get("uds", 1)), x.get("fisico", True), edit=["enlaces", xi, "longitud_m"]))
     return out
 
 
