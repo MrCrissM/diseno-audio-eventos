@@ -9,7 +9,7 @@
   "genero": "voz",
   "audiencia": 1000,
   "distancia_min_audiencia_m": 2,
-  "notas": "audiencia a 2-3 m de musicos y altavoces; local rectangular aprox. 70 x 30 m; escenario al centro; musicos a la izquierda del pulpito vistos desde FOH; X32 FOH al centro, a ~20 m del pulpito hacia el fondo",
+  "notas": "Audiencia a 2-3 m de músicos y altavoces; local rectangular aprox. 32 x 18 m; escenario al centro; músicos a la izquierda del pulpito vistos desde FOH; X32 FOH al centro, a ~15 m del pulpito hacia el fondo",
   "ancho_m": 70,
   "fondo_m": 30,
   "distancia_max_audiencia_m": 30,
