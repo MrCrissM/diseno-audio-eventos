@@ -1,0 +1,28 @@
+{
+  "meta": {"nombre": "Sala de conferencias 120 pax", "tipo": "conferencia", "fecha": "2026-01-12", "version": "1.0"},
+  "recinto": {"temperatura_c": 21, "volumen_m3": 600, "absorcion_m2": 130},
+  "consola": {"modelo": "DSP de instalacion 8x8", "entradas": 8},
+  "stagebox": {"nombre": "Entradas DSP", "entradas": 8},
+  "entradas": [
+    {"ch": 1, "fuente": "Atril", "microfono": "Gooseneck cardioide", "tipo": "mic_condensador", "phantom": true},
+    {"ch": 2, "fuente": "Mesa presidencial 1", "microfono": "Gooseneck cardioide", "tipo": "mic_condensador", "phantom": true},
+    {"ch": 3, "fuente": "Mesa presidencial 2", "microfono": "Gooseneck cardioide", "tipo": "mic_condensador", "phantom": true},
+    {"ch": 4, "fuente": "Mic inalambrico mano", "microfono": "Handheld UHF", "tipo": "mic"},
+    {"ch": 5, "fuente": "Portatil presentacion", "di": "DI estereo", "tipo": "linea"}
+  ],
+  "microfonos": ["atril", "mesa1", "mesa2", "mano", "diadema"],
+  "amplificadores": [
+    {"id": "AMP-70V", "modelo": "Ampli 70V 500W", "canales": 2, "cantidad": 1, "potencia_total_w": 500, "impedancia_min_ohm": 4, "potencia_por_canal_w": {"8": 250, "4": 250}}
+  ],
+  "altavoces": [
+    {"id": "TECHO-1", "rol": "linea_70v", "modelo": "Altavoz techo 6'' (tap 10W)", "cantidad": 16, "sensibilidad_db": 88, "potencia_rms_w": 20, "impedancia_ohm": 8, "amplificador": "AMP-70V"}
+  ],
+  "conferencia": {
+    "d0_m": 15, "d1_m": 4, "d2_m": 3, "d3_m": 2, "d4_m": 0.3,
+    "nom": 2, "q_altavoz": 5, "automezclador": true,
+    "audioconferencia": true, "mix_minus": true, "aec": true,
+    "sti_objetivo": 0.65,
+    "linea_70v": {"voltaje_v": 70, "ampli_w": 250, "taps": [[16, 10]]}
+  },
+  "energia": {"voltaje_v": 230, "breaker_a": 16, "circuitos": 1, "otros_w": 500, "tierra_ohm": 2}
+}

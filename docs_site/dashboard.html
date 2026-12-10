@@ -1,0 +1,798 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard - Amplificacion Rukakura</title><style>*{box-sizing:border-box}
+:root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--side:#0f172a;--acc:#2563eb}
+body.dark{--bg:#0b1220;--panel:#111a2e;--ink:#e2e8f0;--mut:#94a3b8;--line:#223049;--side:#050912;--acc:#60a5fa}
+body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+aside{position:fixed;top:0;left:0;bottom:0;width:220px;background:var(--side);color:#cbd5e1;display:flex;flex-direction:column}
+aside h1{font-size:14px;color:#fff;margin:0;padding:16px 16px 4px}
+aside .ev{font-size:11px;padding:0 16px 12px;color:#94a3b8}
+aside button.nav{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:13px}
+aside button.nav:hover{background:#1e293b;color:#fff}
+aside button.nav.on{background:var(--acc);color:#fff}
+aside .cnt{background:#334155;border-radius:9px;padding:0 7px;font-size:11px}
+aside .foot{margin-top:auto;padding:12px 16px;font-size:11px;color:#64748b}
+main{margin-left:220px;padding:0 24px 40px}
+header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
+header.top h2{margin:0;font-size:20px;flex:1}
+input.q,select{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+button.b{cursor:pointer;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
+button.b:hover{border-color:var(--acc)}
+section.view{display:none;padding-top:16px}section.view.on{display:block}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--panel);border-radius:10px;padding:12px 16px;box-shadow:0 1px 3px #0002}
+.card b{display:block;font-size:26px}.card span{color:var(--mut);font-size:12px}
+.card.err b{color:#dc2626}.card.warn b{color:#d97706}.card.ok b{color:#16a34a}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
+.panel{background:var(--panel);border-radius:10px;box-shadow:0 1px 3px #0002;padding:14px 16px;margin-bottom:16px}
+.panel h3{margin:0 0 10px;font-size:15px}
+.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:4px 0 10px}
+.bar i{display:block;height:100%;background:#16a34a}.bar i.hi{background:#d97706}.bar i.full{background:#dc2626}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:#1e293b;color:#fff;text-align:left;padding:6px 9px;position:sticky;top:57px;cursor:pointer;white-space:nowrap}
+td{padding:5px 9px;border-top:1px solid var(--line);vertical-align:top}
+tr:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
+.b-OK,.b-verificado{background:#16a34a}.b-AVISO,.b-a_verificar{background:#d97706}.b-ERROR{background:#dc2626}.b-orientativo{background:#64748b}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{cursor:pointer;padding:3px 11px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:12px}
+.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
+.viewer{position:relative;background:var(--panel);border-radius:10px;box-shadow:0 1px 3px #0002;height:calc(100vh - 150px);min-height:380px;overflow:hidden;cursor:grab}
+.viewer.drag{cursor:grabbing}
+.viewer .inner{transform-origin:0 0;position:absolute;left:0;top:0}
+.tools{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
+.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mut);z-index:2}
+.info{position:absolute;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;max-width:300px;z-index:3;box-shadow:0 2px 8px #0003}
+.info[hidden]{display:none}
+.note{background:#fef3c7;color:#78350f;border-left:4px solid #d97706;padding:8px 12px;margin:0 0 12px;font-size:13px}
+ul.pend{margin:0;padding-left:20px}ul.pend li{margin:4px 0}
+.sp.hl polygon,.sp.hl rect{stroke:#2563eb;stroke-width:3}
+a{color:var(--acc)}
+@media print{aside,header.top,.tools{display:none}main{margin:0}section.view{display:block!important;page-break-after:always}.viewer{height:auto;overflow:visible}}
+</style></head><body><aside><h1>Amplificacion Rukakura</h1><div class="ev">concierto &middot; v0.1</div><button class="nav" data-v="resumen"><span>Resumen</span></button><button class="nav" data-v="hallazgos"><span>Hallazgos</span><span class="cnt">6</span></button><button class="nav" data-v="planta"><span>Planta del local</span></button><button class="nav" data-v="detalle"><span>Escenario (detalle)</span></button><button class="nav" data-v="bloques"><span>Diagrama de bloques</span></button><button class="nav" data-v="senal"><span>Conexionado de senal</span></button><button class="nav" data-v="red"><span>Red de audio</span></button><button class="nav" data-v="potencia"><span>Distribucion electrica</span></button><button class="nav" data-v="escenario"><span>Stage plot</span></button><button class="nav" data-v="tablas"><span>Tablas</span></button><button class="nav" data-v="equipos"><span>Equipos y estado de datos</span></button><button class="nav" data-v="pendientes"><span>Pendientes</span><span class="cnt">10</span></button><div class="foot">Generado automaticamente</div></aside><main><header class="top"><h2 id="title"></h2><button class="b" id="dark">Modo oscuro</button><button class="b" id="print">Imprimir</button></header><section class="view" id="s-resumen"><div class="cards"><div class="card "><b>26</b><span>canales de entrada</span></div><div class="card "><b>10</b><span>altavoces</span></div><div class="card "><b>10</b><span>mezclas de retorno</span></div><div class="card ok"><b>16</b><span>comprobaciones OK</span></div><div class="card warn"><b>6</b><span>avisos</span></div><div class="card err"><b>0</b><span>errores</span></div><div class="card ok"><b>11</b><span>equipos verificados</span></div><div class="card warn"><b>8</b><span>equipos sin verificar</span></div></div><div class="grid2"><div class="panel"><h3>Capacidad</h3><div><b>Salidas de S32</b>: 14 de 16 (88 %) - 2 cadenas de cajas, 2 a amplis, 10 mezclas IEM<div class="bar"><i class="hi" style="width:88%"></i></div></div><div><b>Mezclas de retorno (IEM)</b>: 10 de 10 (100 %)<div class="bar"><i class="hi" style="width:100%"></i></div></div><div><b>Canales AES50 en cascada</b>: 40 de 48 (83 %)<div class="bar"><i class="" style="width:83%"></i></div></div><div><b>Canales de la consola</b>: 26 de 40 (65 %)<div class="bar"><i class="" style="width:65%"></i></div></div></div><div class="panel"><h3>Lo mas importante</h3><ul class='pend'><li><span class='badge b-AVISO'>AVISO</span> energia: sin datos de distribucion electrica</li><li><span class='badge b-AVISO'>AVISO</span> retardo en cadena: EXT-L necesita ~112 ms de retardo (35 m de los main) pero recibe la senal sin retardo de MAIN-L por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo</li><li><span class='badge b-AVISO'>AVISO</span> retardo en cadena: EXT-R necesita ~112 ms de retardo (35 m de los main) pero recibe la senal sin retardo de MAIN-R por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo</li><li><span class='badge b-AVISO'>AVISO</span> audiencia cercana: a 2 m de MAIN-L: hasta 121 dB SPL pico (maximo del equipo, campo libre); limitar el nivel en el bus de salida y revisar la normativa local de niveles</li><li><span class='badge b-AVISO'>AVISO</span> subs: definir si arreglo es cardioide (recomendado si hay escenario con musicos cerca)</li><li><span class='badge b-AVISO'>AVISO</span> subs: faltan sub_a_main_horizontal_m / vertical_m para calcular alineacion</li></ul></div></div><div class="panel"><h3>Descripcion</h3><p>audiencia a 2-3 m de musicos y altavoces; local rectangular aprox. 70 x 30 m; escenario al centro; musicos a la izquierda del pulpito vistos desde FOH; X32 FOH al centro, a ~20 m del pulpito hacia el fondo</p></div></section><section class="view" id="s-hallazgos"><div class="chips" style="margin-bottom:10px"><span class="chip on" data-l="TODOS">Todos</span><span class="chip" data-l="ERROR">ERROR</span><span class="chip" data-l="AVISO">AVISO</span><span class="chip" data-l="OK">OK</span><small id="find-n" style="margin-left:8px;color:var(--mut)"></small></div><input class="q" data-t="t-find" placeholder="Buscar en hallazgos..." style="margin-bottom:8px;width:280px"><div class="panel" id="t-find" style="overflow:auto"></div></section><section class="view" id="s-planta"><div class="viewer" id="v-planta"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="info" id="plan-info" hidden></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="860" height="474" viewBox="0 0 860 474" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><clipPath id="plotpl"><rect x="60.0" y="60.0" width="770.0" height="330.0"/></clipPath><marker id="a2pl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g class="plotroom" clip-path="url(#plotpl)">
+<rect class="room" x="60.0" y="60.0" width="770.0" height="330.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+<rect class="aud" x="61.0" y="137.0" width="768.0" height="252.0" fill="#e0f2fe" opacity="0.5"/>
+<circle class="ring" cx="445.0" cy="87.5" r="110.0" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<circle class="ring" cx="445.0" cy="87.5" r="220.0" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+<circle class="ring" cx="445.0" cy="87.5" r="330.0" fill="none" stroke="#94a3b8" stroke-width="1" stroke-dasharray="4 4"/>
+</g>
+<text class="ringlbl" x="377.3" y="174.2" font-size="10" fill="#64748b" text-anchor="middle" style="paint-order:stroke;stroke:#e8f4fc;stroke-width:3px">10 m</text>
+<text class="ringlbl" x="309.6" y="260.9" font-size="10" fill="#64748b" text-anchor="middle" style="paint-order:stroke;stroke:#e8f4fc;stroke-width:3px">20 m</text>
+<text class="ringlbl" x="241.8" y="347.5" font-size="10" fill="#64748b" text-anchor="middle" style="paint-order:stroke;stroke:#e8f4fc;stroke-width:3px">30 m</text>
+<rect class="stage" x="368.0" y="60.0" width="154.0" height="55.0" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 3"/>
+<rect class="zone" x="368.0" y="60.0" width="60.5" height="55.0" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 3" opacity="0.95"/>
+<rect class="pulpit" x="438.0" y="80.5" width="14" height="14" fill="#7c2d12"/>
+<line class="chain" data-from="MAIN-L" data-to="PEG-L" x1="385.6" y1="126.0" x2="381.2" y2="126.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2pl)" clip-path="url(#plotpl)"/>
+<line class="chain" data-from="PEG-L" data-to="LAT-L" x1="359.2" y1="126.0" x2="302.0" y2="126.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2pl)" clip-path="url(#plotpl)"/>
+<line class="chain" data-from="LAT-L" data-to="EXT-L" x1="280.0" y1="126.0" x2="79.8" y2="126.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2pl)" clip-path="url(#plotpl)"/>
+<line class="chain" data-from="MAIN-R" data-to="PEG-R" x1="504.4" y1="126.0" x2="508.8" y2="126.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2pl)" clip-path="url(#plotpl)"/>
+<line class="chain" data-from="PEG-R" data-to="LAT-R" x1="530.8" y1="126.0" x2="588.0" y2="126.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2pl)" clip-path="url(#plotpl)"/>
+<line class="chain" data-from="LAT-R" data-to="EXT-R" x1="610.0" y1="126.0" x2="810.2" y2="126.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2pl)" clip-path="url(#plotpl)"/>
+<g class="sp" data-id="MAIN-L" style="cursor:pointer"><circle cx="396.6" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="387.6,134.0 405.6,134.0 396.6,117.0" fill="#dc2626" stroke="#fff"/>
+<text x="396.6" y="151.5" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">MAIN-L</text></g>
+<g class="sp" data-id="PEG-L" style="cursor:pointer"><circle cx="370.2" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="361.2,134.0 379.2,134.0 370.2,117.0" fill="#dc2626" stroke="#fff"/>
+<text x="357.2" y="129.3" font-size="9.5" text-anchor="end" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">PEG-L</text></g>
+<g class="sp" data-id="LAT-L" style="cursor:pointer"><circle cx="291.0" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="282.0,134.0 300.0,134.0 291.0,117.0" fill="#ea580c" stroke="#fff"/>
+<text x="291.0" y="151.5" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">LAT-L</text></g>
+<g class="sp" data-id="EXT-L" style="cursor:pointer"><circle cx="68.8" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="59.8,134.0 77.8,134.0 68.8,117.0" fill="#ea580c" stroke="#fff"/>
+<text x="81.8" y="129.3" font-size="9.5" text-anchor="start" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">EXT-L</text></g>
+<g class="sp" data-id="MAIN-R" style="cursor:pointer"><circle cx="493.4" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="484.4,134.0 502.4,134.0 493.4,117.0" fill="#dc2626" stroke="#fff"/>
+<text x="493.4" y="151.5" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">MAIN-R</text></g>
+<g class="sp" data-id="PEG-R" style="cursor:pointer"><circle cx="519.8" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="510.8,134.0 528.8,134.0 519.8,117.0" fill="#dc2626" stroke="#fff"/>
+<text x="532.8" y="129.3" font-size="9.5" text-anchor="start" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">PEG-R</text></g>
+<g class="sp" data-id="LAT-R" style="cursor:pointer"><circle cx="599.0" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="590.0,134.0 608.0,134.0 599.0,117.0" fill="#ea580c" stroke="#fff"/>
+<text x="599.0" y="151.5" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">LAT-R</text></g>
+<g class="sp" data-id="EXT-R" style="cursor:pointer"><circle cx="821.2" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<polygon points="812.2,134.0 830.2,134.0 821.2,117.0" fill="#ea580c" stroke="#fff"/>
+<text x="808.2" y="129.3" font-size="9.5" text-anchor="end" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">EXT-R</text></g>
+<g class="sp" data-id="SUB-L" style="cursor:pointer"><circle cx="423.0" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<rect x="415.0" y="118.0" width="16" height="16" fill="#1e293b" stroke="#fff"/>
+<text x="423.0" y="164.5" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">SUB-L</text></g>
+<g class="sp" data-id="SUB-R" style="cursor:pointer"><circle cx="467.0" cy="126.0" r="15" fill="#000" fill-opacity="0"/>
+<rect x="459.0" y="118.0" width="16" height="16" fill="#1e293b" stroke="#fff"/>
+<text x="467.0" y="164.5" font-size="9.5" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">SUB-R</text></g>
+<rect class="foh" x="431.0" y="298.5" width="28" height="18" rx="3" fill="#0ea5e9" stroke="#075985" stroke-width="1.5"/>
+<text class="foh" x="445.0" y="311.5" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">FOH</text>
+<text class="foh" x="465.0" y="311.5" font-size="10" fill="#075985">X32 + X32 Compact</text>
+<line class="fohline" x1="445.0" y1="95.5" x2="445.0" y2="297.5" stroke="#0369a1" stroke-width="1.2" marker-start="url(#a2pl)" marker-end="url(#a2pl)"/>
+<text class="fohline" x="453.0" y="197.5" font-size="11" fill="#0369a1" font-weight="700" style="paint-order:stroke;stroke:#eaf4fc;stroke-width:3px">20 m</text>
+<line x1="60.0" y1="38.0" x2="830.0" y2="38.0" stroke="#475569" marker-start="url(#a2pl)" marker-end="url(#a2pl)"/>
+<text x="445.0" y="32.0" font-size="11" text-anchor="middle" fill="#334155">70 m (aprox.)</text>
+<line x1="38.0" y1="60.0" x2="38.0" y2="390.0" stroke="#475569" marker-start="url(#a2pl)" marker-end="url(#a2pl)"/>
+<text x="32.0" y="225.0" font-size="11" text-anchor="middle" fill="#334155" transform="rotate(-90 32.0 225.0)">30 m (aprox.)</text>
+<text class="audlbl" x="691.4" y="382.0" font-size="13" fill="#0369a1" text-anchor="middle" font-weight="700">Audiencia (1000 personas)</text>
+<rect x="60.0" y="416.0" width="12" height="10" fill="#fde68a" stroke="#b45309" stroke-dasharray="3 2"/><text x="77.0" y="426.0" font-size="10" fill="#334155">Escenario</text>
+<rect x="150.0" y="416.0" width="12" height="10" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 2"/><text x="167.0" y="426.0" font-size="10" fill="#334155">Musicos</text>
+<rect x="228.0" y="416.0" width="10" height="10" fill="#7c2d12"/><text x="245.0" y="426.0" font-size="10" fill="#334155">Pulpito</text>
+<polygon points="306.0,427.0 318.0,427.0 312.0,416.0" fill="#dc2626"/><text x="323.0" y="426.0" font-size="10" fill="#334155">Main</text>
+<polygon points="366.0,427.0 378.0,427.0 372.0,416.0" fill="#ea580c"/><text x="383.0" y="426.0" font-size="10" fill="#334155">Out fill</text>
+<rect x="450.0" y="416.0" width="11" height="11" fill="#1e293b"/><text x="467.0" y="426.0" font-size="10" fill="#334155">Sub</text>
+<line x1="504.0" y1="422.0" x2="530.0" y2="422.0" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a2pl)"/>
+<text x="536.0" y="426.0" font-size="10" fill="#334155">cadena THRU</text>
+<text x="60.0" y="450.0" font-size="10" fill="#b45309">Vista desde FOH mirando al escenario. Posiciones ESTIMADAS a partir de lo descrito, no medidas: confirmar en sitio.</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-detalle"><div class="viewer" id="v-detalle"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1178" height="431" viewBox="0 0 1178 431" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><clipPath id="plotdt"><rect x="28.0" y="24.0" width="1122.0" height="323.0"/></clipPath><marker id="a2dt" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<g class="plotroom" clip-path="url(#plotdt)">
+<rect class="room" x="-601.0" y="24.0" width="2380.0" height="1020.0" fill="#f8fafc" stroke="#0f172a" stroke-width="2"/>
+<rect class="aud" x="-600.0" y="262.0" width="2378.0" height="781.0" fill="#e0f2fe" opacity="0.5"/>
+</g>
+<rect class="stage" x="351.0" y="24.0" width="476.0" height="170.0" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 3"/>
+<text class="zlbl" x="819.0" y="186.0" font-size="12" fill="#92400e" text-anchor="end" font-weight="700">Escenario</text>
+<rect class="zone" x="351.0" y="24.0" width="187.0" height="170.0" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 3" opacity="0.95"/>
+<text class="zlbl" x="359.0" y="40.0" font-size="12" fill="#166534" font-weight="700">Zona de musicos</text>
+<g class="chip" data-i="0"><circle cx="365.0" cy="53.5" r="4.6" fill="#2563eb"/><text x="375.0" y="57.0" font-size="11" fill="#0f172a">Voces - 5 CH</text></g>
+<g class="chip" data-i="1"><circle cx="365.0" cy="68.0" r="4.6" fill="#7c3aed"/><text x="375.0" y="71.5" font-size="11" fill="#0f172a">Bajo - 1 CH</text></g>
+<g class="chip" data-i="2"><circle cx="365.0" cy="82.5" r="4.6" fill="#0891b2"/><text x="375.0" y="86.0" font-size="11" fill="#0f172a">Guitarras - 4 CH</text></g>
+<g class="chip" data-i="3"><circle cx="365.0" cy="97.0" r="4.6" fill="#16a34a"/><text x="375.0" y="100.5" font-size="11" fill="#0f172a">Teclado - 2 CH</text></g>
+<g class="chip" data-i="4"><circle cx="365.0" cy="111.5" r="4.6" fill="#ca8a04"/><text x="375.0" y="115.0" font-size="11" fill="#0f172a">Charango - 1 CH</text></g>
+<g class="chip" data-i="5"><circle cx="365.0" cy="126.0" r="4.6" fill="#ea580c"/><text x="375.0" y="129.5" font-size="11" fill="#0f172a">Percusion - 1 CH</text></g>
+<g class="chip" data-i="6"><circle cx="365.0" cy="140.5" r="4.6" fill="#db2777"/><text x="375.0" y="144.0" font-size="11" fill="#0f172a">Bronces - 1 CH</text></g>
+<g class="chip" data-i="7"><circle cx="365.0" cy="155.0" r="4.6" fill="#475569"/><text x="375.0" y="158.5" font-size="11" fill="#0f172a">Vientos - 1 CH</text></g>
+<g class="chip" data-i="8"><circle cx="365.0" cy="169.5" r="4.6" fill="#0d9488"/><text x="375.0" y="173.0" font-size="11" fill="#0f172a">Bateria - 8 CH</text></g>
+<rect class="pulpit" x="578.5" y="98.5" width="21" height="21" fill="#7c2d12"/>
+<text class="zlbl" x="610.0" y="113.0" font-size="12" fill="#7c2d12" font-weight="700">Pulpito</text>
+<text class="zlbl" x="610.0" y="128.0" font-size="10.5" fill="#7c2d12">oradores: 2 micros inalambricos</text>
+<line class="chain" data-from="MAIN-L" data-to="PEG-L" x1="422.9" y1="228.0" x2="374.3" y2="228.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2dt)" clip-path="url(#plotdt)"/>
+<line class="chain" data-from="PEG-L" data-to="LAT-L" x1="341.3" y1="228.0" x2="129.5" y2="228.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2dt)" clip-path="url(#plotdt)"/>
+<line class="chain" data-from="LAT-L" data-to="EXT-L" x1="96.5" y1="228.0" x2="-557.3" y2="228.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2dt)" clip-path="url(#plotdt)"/>
+<line class="chain" data-from="MAIN-R" data-to="PEG-R" x1="755.1" y1="228.0" x2="803.7" y2="228.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2dt)" clip-path="url(#plotdt)"/>
+<line class="chain" data-from="PEG-R" data-to="LAT-R" x1="836.7" y1="228.0" x2="1048.5" y2="228.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2dt)" clip-path="url(#plotdt)"/>
+<line class="chain" data-from="LAT-R" data-to="EXT-R" x1="1081.5" y1="228.0" x2="1735.3" y2="228.0" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="5 3" marker-end="url(#a2dt)" clip-path="url(#plotdt)"/>
+<g class="sp" data-id="MAIN-L" style="cursor:pointer"><circle cx="439.4" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<polygon points="425.9,240.0 452.9,240.0 439.4,214.5" fill="#dc2626" stroke="#fff"/>
+<text x="439.4" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">MAIN-L</text></g>
+<g class="sp" data-id="PEG-L" style="cursor:pointer"><circle cx="357.8" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<polygon points="344.3,240.0 371.3,240.0 357.8,214.5" fill="#dc2626" stroke="#fff"/>
+<text x="357.8" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">PEG-L</text></g>
+<g class="sp" data-id="LAT-L" style="cursor:pointer"><circle cx="113.0" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<polygon points="99.5,240.0 126.5,240.0 113.0,214.5" fill="#ea580c" stroke="#fff"/>
+<text x="113.0" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">LAT-L</text></g>
+<g class="sp off" data-id="EXT-L"><text x="36.0" y="206.5" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="start">&#9664; EXT-L a 0.8 m</text></g>
+<g class="sp" data-id="MAIN-R" style="cursor:pointer"><circle cx="738.6" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<polygon points="725.1,240.0 752.1,240.0 738.6,214.5" fill="#dc2626" stroke="#fff"/>
+<text x="738.6" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">MAIN-R</text></g>
+<g class="sp" data-id="PEG-R" style="cursor:pointer"><circle cx="820.2" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<polygon points="806.7,240.0 833.7,240.0 820.2,214.5" fill="#dc2626" stroke="#fff"/>
+<text x="820.2" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">PEG-R</text></g>
+<g class="sp" data-id="LAT-R" style="cursor:pointer"><circle cx="1065.0" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<polygon points="1051.5,240.0 1078.5,240.0 1065.0,214.5" fill="#ea580c" stroke="#fff"/>
+<text x="1065.0" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">LAT-R</text></g>
+<g class="sp off" data-id="EXT-R"><text x="1142.0" y="206.5" font-size="10.5" font-weight="700" fill="#ea580c" text-anchor="end">EXT-R a 69.2 m &#9654;</text></g>
+<g class="sp" data-id="SUB-L" style="cursor:pointer"><circle cx="521.0" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<rect x="509.0" y="216.0" width="24" height="24" fill="#1e293b" stroke="#fff"/>
+<text x="521.0" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">SUB-L</text></g>
+<g class="sp" data-id="SUB-R" style="cursor:pointer"><circle cx="657.0" cy="228.0" r="22" fill="#000" fill-opacity="0"/>
+<rect x="645.0" y="216.0" width="24" height="24" fill="#1e293b" stroke="#fff"/>
+<text x="657.0" y="262.9" font-size="10.9" text-anchor="middle" fill="#0f172a" font-weight="600" style="paint-order:stroke;stroke:#ffffff;stroke-width:3px">SUB-R</text></g>
+<line class="fohline" x1="589.0" y1="127.0" x2="589.0" y2="343.0" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="2 3" marker-end="url(#a2dt)"/>
+<text class="fohline" x="597.0" y="339.0" font-size="11" fill="#0369a1" font-weight="700">FOH a 20 m (X32 + X32 Compact)</text>
+<line x1="40.0" y1="333.0" x2="210.0" y2="333.0" stroke="#334155" stroke-width="2"/>
+<text x="125.0" y="327.0" font-size="10" text-anchor="middle" fill="#334155">5 m</text>
+<polygon points="28.0,384.0 40.0,384.0 34.0,373.0" fill="#dc2626"/><text x="45.0" y="383.0" font-size="10" fill="#334155">Main</text>
+<polygon points="88.0,384.0 100.0,384.0 94.0,373.0" fill="#ea580c"/><text x="105.0" y="383.0" font-size="10" fill="#334155">Out fill</text>
+<rect x="172.0" y="373.0" width="11" height="11" fill="#1e293b"/><text x="189.0" y="383.0" font-size="10" fill="#334155">Sub</text>
+<line x1="226.0" y1="379.0" x2="252.0" y2="379.0" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a2dt)"/>
+<text x="258.0" y="383.0" font-size="10" fill="#334155">cadena THRU</text>
+<text x="28.0" y="407.0" font-size="10" fill="#b45309">Vista desde FOH mirando al escenario. Posiciones ESTIMADAS a partir de lo descrito, no medidas: confirmar en sitio.</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-bloques"><div class="viewer" id="v-bloques"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1443" height="430" viewBox="0 0 1443 430" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrbl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<path class="e" data-l="2" pathLength="1" d="M131.5,211.5 C278.6,211.5 278.6,211.5 425.7,211.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M186.4,260.5 C221.4,260.5 221.4,211.5 256.4,211.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.7,211.5 C390.7,211.5 390.7,211.5 425.7,211.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M495.7,211.5 C539.5,211.5 539.5,40.0 583.4,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M658.3,40.0 C733.0,40.0 733.0,40.0 807.8,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M495.7,211.5 C539.5,211.5 539.5,250.0 583.4,250.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M495.7,211.5 C539.5,211.5 539.5,96.0 583.4,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M725.4,96.0 C766.6,96.0 766.6,96.0 807.8,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M949.8,96.0 C1003.2,96.0 1003.2,96.0 1056.6,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1198.6,96.0 C1239.8,96.0 1239.8,96.0 1281.0,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M495.7,211.5 C539.5,211.5 539.5,152.0 583.4,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M725.4,152.0 C766.6,152.0 766.6,152.0 807.8,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M949.8,152.0 C1003.2,152.0 1003.2,152.0 1056.6,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1198.6,152.0 C1239.8,152.0 1239.8,152.0 1281.0,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M719.3,250.0 C763.5,250.0 763.5,215.0 807.8,215.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M719.3,250.0 C763.5,250.0 763.5,285.0 807.8,285.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M495.7,211.5 C539.5,211.5 539.5,341.0 583.4,341.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M701.0,341.0 C754.4,341.0 754.4,341.0 807.8,341.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M495.7,211.5 C539.5,211.5 539.5,390.0 583.4,390.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M701.0,390.0 C754.4,390.0 754.4,341.0 807.8,341.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="198.5" width="111.5" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="75.8" y="215.5" font-size="11" text-anchor="middle" fill="#0f172a">Fuentes (18 CH)</text>
+</g>
+<g class="n" data-l="2"><rect x="425.7" y="198.5" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="460.7" y="215.5" font-size="11" text-anchor="middle" fill="#0f172a">S32</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="240.5" width="166.4" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="103.2" y="257.5" font-size="11" text-anchor="middle" fill="#0f172a">Fuentes SD8 (bateria) (8</text>
+<text x="103.2" y="271.5" font-size="11" text-anchor="middle" fill="#0f172a">CH)</text>
+</g>
+<g class="n" data-l="1"><rect x="256.4" y="198.5" width="99.3" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="306.0" y="215.5" font-size="11" text-anchor="middle" fill="#0f172a">SD8 (bateria)</text>
+</g>
+<g class="n" data-l="3"><rect x="583.4" y="27.0" width="74.9" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="620.9" y="44.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 (FOH)</text>
+</g>
+<g class="n" data-l="4"><rect x="807.8" y="20.0" width="166.4" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="891.0" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 Compact (transmision</text>
+<text x="891.0" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">en vivo)</text>
+</g>
+<g class="n" data-l="3"><rect x="583.4" y="223.0" width="135.9" height="54.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="651.3" y="240.0" font-size="11" text-anchor="middle" fill="#0f172a">Crest Audio Crest 2</text>
+<text x="651.3" y="254.0" font-size="11" text-anchor="middle" fill="#0f172a">canales (modelo por</text>
+<text x="651.3" y="268.0" font-size="11" text-anchor="middle" fill="#0f172a">confirmar)</text>
+</g>
+<g class="n" data-l="3"><rect x="583.4" y="76.0" width="142.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="654.4" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-L: JBL EON615</text>
+<text x="654.4" y="107.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="4"><rect x="807.8" y="76.0" width="142.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="878.8" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">PEG-L: JBL EON612</text>
+<text x="878.8" y="107.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="5"><rect x="1056.6" y="76.0" width="142.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1127.6" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">LAT-L: JBL EON612</text>
+<text x="1127.6" y="107.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="6"><rect x="1281.0" y="76.0" width="142.0" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1352.0" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">EXT-L: JBL EON510</text>
+<text x="1352.0" y="107.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="3"><rect x="583.4" y="132.0" width="142.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="654.4" y="149.0" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-R: JBL EON615</text>
+<text x="654.4" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="4"><rect x="807.8" y="132.0" width="142.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="878.8" y="149.0" font-size="11" text-anchor="middle" fill="#0f172a">PEG-R: JBL EON612</text>
+<text x="878.8" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="5"><rect x="1056.6" y="132.0" width="142.0" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1127.6" y="149.0" font-size="11" text-anchor="middle" fill="#0f172a">LAT-R: JBL EON612</text>
+<text x="1127.6" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="6"><rect x="1281.0" y="132.0" width="142.0" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1352.0" y="149.0" font-size="11" text-anchor="middle" fill="#0f172a">EXT-R: JBL EON510</text>
+<text x="1352.0" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado) x1</text>
+</g>
+<g class="n" data-l="4"><rect x="807.8" y="188.0" width="166.4" height="54.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="891.0" y="205.0" font-size="11" text-anchor="middle" fill="#0f172a">SUB-L: Wharfedale Pro</text>
+<text x="891.0" y="219.0" font-size="11" text-anchor="middle" fill="#0f172a">Impact X18B (sub pasivo)</text>
+<text x="891.0" y="233.0" font-size="11" text-anchor="middle" fill="#0f172a">x1</text>
+</g>
+<g class="n" data-l="4"><rect x="807.8" y="258.0" width="166.4" height="54.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="891.0" y="275.0" font-size="11" text-anchor="middle" fill="#0f172a">SUB-R: Wharfedale Pro</text>
+<text x="891.0" y="289.0" font-size="11" text-anchor="middle" fill="#0f172a">Impact X18B (sub pasivo)</text>
+<text x="891.0" y="303.0" font-size="11" text-anchor="middle" fill="#0f172a">x1</text>
+</g>
+<g class="n" data-l="3"><rect x="583.4" y="328.0" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="642.2" y="345.0" font-size="11" text-anchor="middle" fill="#0f172a">Behringer HA8000</text>
+</g>
+<g class="n" data-l="4"><rect x="807.8" y="328.0" width="93.2" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="854.4" y="345.0" font-size="11" text-anchor="middle" fill="#0f172a">IEM cableado</text>
+</g>
+<g class="n" data-l="3"><rect x="583.4" y="370.0" width="117.6" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="642.2" y="387.0" font-size="11" text-anchor="middle" fill="#0f172a">2 amplificadores</text>
+<text x="642.2" y="401.0" font-size="11" text-anchor="middle" fill="#0f172a">individuales</text>
+</g>
+<text class="el" data-l="2" x="390.7" y="208.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">AES50</text>
+<text class="el" data-l="3" x="539.5" y="122.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">AES50</text>
+<text class="el" data-l="4" x="733.0" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">AES50</text>
+<text class="el" data-l="3" x="539.5" y="227.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="3" x="539.5" y="150.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="4" x="766.6" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">THRU XLR</text>
+<text class="el" data-l="5" x="1003.2" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">THRU XLR</text>
+<text class="el" data-l="6" x="1239.8" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">THRU XLR</text>
+<text class="el" data-l="3" x="539.5" y="178.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="4" x="766.6" y="149.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">THRU XLR</text>
+<text class="el" data-l="5" x="1003.2" y="149.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">THRU XLR</text>
+<text class="el" data-l="6" x="1239.8" y="149.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">THRU XLR</text>
+<text class="el" data-l="4" x="763.5" y="229.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="4" x="763.5" y="264.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="3" x="539.5" y="273.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">8 mezclas</text>
+<text class="el" data-l="3" x="539.5" y="297.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">2 mezclas</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-senal"><div class="viewer" id="v-senal"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1595" height="1561" viewBox="0 0 1595 1561" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrsn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<path class="e" data-l="2" pathLength="1" d="M155.9,324.1 C463.9,324.1 463.9,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M155.9,520.1 C463.9,520.1 463.9,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M101.0,702.1 C436.5,702.1 436.5,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M101.0,786.1 C436.5,786.1 436.5,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M101.0,870.1 C436.5,870.1 436.5,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M143.7,919.1 C457.8,919.1 457.9,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M180.3,975.1 C476.1,975.1 476.1,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M90.0,366.1 C239.9,366.1 239.9,324.1 389.9,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,324.1 C667.2,324.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M174.2,1024.1 C473.1,1024.1 473.1,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M143.7,415.1 C266.8,415.1 266.8,366.1 389.9,366.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,366.1 C667.2,366.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M143.7,471.1 C266.8,471.1 266.8,408.1 389.9,408.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,408.1 C667.2,408.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M143.7,569.1 C266.8,569.1 266.8,450.1 389.9,450.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,450.1 C667.2,450.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M125.4,618.1 C257.6,618.1 257.6,492.1 389.9,492.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,492.1 C667.2,492.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M125.4,660.1 C257.6,660.1 257.6,534.1 389.9,534.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,534.1 C667.2,534.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M168.1,744.1 C279.0,744.1 279.0,576.1 389.9,576.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M562.4,576.1 C667.2,576.1 667.2,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M174.2,1073.1 C473.1,1073.1 473.1,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M174.2,1129.1 C473.1,1129.1 473.1,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M174.2,1185.1 C473.1,1185.1 473.1,324.1 772.0,324.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M101.0,1234.1 C606.4,1234.1 606.4,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M94.9,1276.1 C603.3,1276.1 603.3,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M107.1,1318.1 C609.4,1318.1 609.4,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M101.0,1360.1 C606.4,1360.1 606.4,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M101.0,1402.1 C606.4,1402.1 606.4,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M137.6,1444.1 C624.6,1444.1 624.7,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M131.5,1486.1 C621.6,1486.1 621.6,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M131.5,1528.1 C621.6,1528.1 621.6,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M842.0,324.1 C976.9,324.1 976.9,40.0 1111.7,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M119.3,828.1 C254.6,828.1 254.6,618.1 389.9,618.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M119.3,828.1 C254.6,828.1 254.6,667.1 389.9,667.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M519.7,667.1 C645.9,667.1 645.9,657.3 772.0,657.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M901.8,657.3 C1006.8,657.3 1006.8,657.3 1111.7,657.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M1241.5,657.3 C1325.1,657.3 1325.1,657.3 1408.7,657.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M119.3,828.1 C254.6,828.1 254.6,723.1 389.9,723.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M519.7,723.1 C645.9,723.1 645.9,713.3 772.0,713.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M901.8,713.3 C1006.8,713.3 1006.8,713.3 1111.7,713.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M1241.5,713.3 C1325.1,713.3 1325.1,713.3 1408.7,713.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M459.9,618.1 C616.0,618.1 616.0,373.1 772.0,373.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M459.9,618.1 C616.0,618.1 616.0,429.1 772.0,429.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M119.3,828.1 C254.6,828.1 254.6,772.1 389.9,772.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M119.3,828.1 C254.6,828.1 254.6,821.1 389.9,821.1" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M1186.6,40.0 C1297.7,40.0 1297.7,40.0 1408.7,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M842.0,324.1 C976.9,324.1 976.9,608.3 1111.7,608.3" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="311.1" width="135.9" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="87.9" y="328.1" font-size="11" text-anchor="middle" fill="#0f172a">CH1 Voz principal 1</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="507.1" width="135.9" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="87.9" y="524.1" font-size="11" text-anchor="middle" fill="#0f172a">CH2 Voz principal 2</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="689.1" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="706.1" font-size="11" text-anchor="middle" fill="#0f172a">CH3 Coro 1</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="773.1" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="790.1" font-size="11" text-anchor="middle" fill="#0f172a">CH4 Coro 2</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="857.1" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="874.1" font-size="11" text-anchor="middle" fill="#0f172a">CH5 Coro 3</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="899.1" width="123.7" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="81.8" y="916.1" font-size="11" text-anchor="middle" fill="#0f172a">CH6 Coordinador/a</text>
+<text x="81.8" y="930.1" font-size="11" text-anchor="middle" fill="#0f172a">(inalambrico)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="955.1" width="160.3" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="100.1" y="972.1" font-size="11" text-anchor="middle" fill="#0f172a">CH7 Predicador (diadema</text>
+<text x="100.1" y="986.1" font-size="11" text-anchor="middle" fill="#0f172a">inalambrica)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="353.1" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="370.1" font-size="11" text-anchor="middle" fill="#0f172a">CH8 Bajo</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="311.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="328.1" font-size="11" text-anchor="middle" fill="#0f172a">Aguilar Tone Hammer (CH8)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1011.1" width="154.2" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="97.1" y="1028.1" font-size="11" text-anchor="middle" fill="#0f172a">CH9 Guitarra electrica</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="395.1" width="123.7" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="81.8" y="412.1" font-size="11" text-anchor="middle" fill="#0f172a">CH10 Guitarra</text>
+<text x="81.8" y="426.1" font-size="11" text-anchor="middle" fill="#0f172a">electroacustica 1</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="353.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="370.1" font-size="11" text-anchor="middle" fill="#0f172a">Generico DI pasiva (CH10)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="451.1" width="123.7" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="81.8" y="468.1" font-size="11" text-anchor="middle" fill="#0f172a">CH11 Guitarra</text>
+<text x="81.8" y="482.1" font-size="11" text-anchor="middle" fill="#0f172a">electroacustica 2</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="395.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="412.1" font-size="11" text-anchor="middle" fill="#0f172a">Generico DI pasiva (CH11)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="549.1" width="123.7" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="81.8" y="566.1" font-size="11" text-anchor="middle" fill="#0f172a">CH12 Guitarra</text>
+<text x="81.8" y="580.1" font-size="11" text-anchor="middle" fill="#0f172a">electroacustica 3</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="437.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="454.1" font-size="11" text-anchor="middle" fill="#0f172a">Generico DI pasiva (CH12)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="605.1" width="105.4" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="72.7" y="622.1" font-size="11" text-anchor="middle" fill="#0f172a">CH13 Teclado L</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="479.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="496.1" font-size="11" text-anchor="middle" fill="#0f172a">Generico DI pasiva (CH13)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="647.1" width="105.4" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="72.7" y="664.1" font-size="11" text-anchor="middle" fill="#0f172a">CH14 Teclado R</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="521.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="538.1" font-size="11" text-anchor="middle" fill="#0f172a">Generico DI pasiva (CH14)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="731.1" width="148.1" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="94.0" y="748.1" font-size="11" text-anchor="middle" fill="#0f172a">CH15 Charango (linea)</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="563.1" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="476.1" y="580.1" font-size="11" text-anchor="middle" fill="#0f172a">Generico DI pasiva (CH15)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1053.1" width="154.2" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="97.1" y="1070.1" font-size="11" text-anchor="middle" fill="#0f172a">CH16 Percusion (M3) -</text>
+<text x="97.1" y="1084.1" font-size="11" text-anchor="middle" fill="#0f172a">cantidad por confirmar</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1109.1" width="154.2" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="97.1" y="1126.1" font-size="11" text-anchor="middle" fill="#0f172a">CH17 Bronces (M3) -</text>
+<text x="97.1" y="1140.1" font-size="11" text-anchor="middle" fill="#0f172a">cantidad por confirmar</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1165.1" width="154.2" height="40.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="97.1" y="1182.1" font-size="11" text-anchor="middle" fill="#0f172a">CH18 Vientos (M3) -</text>
+<text x="97.1" y="1196.1" font-size="11" text-anchor="middle" fill="#0f172a">cantidad por confirmar</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1221.1" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="1238.1" font-size="11" text-anchor="middle" fill="#0f172a">CH19 Bombo</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1263.1" width="74.9" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="57.5" y="1280.1" font-size="11" text-anchor="middle" fill="#0f172a">CH20 Caja</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1305.1" width="87.1" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="63.5" y="1322.1" font-size="11" text-anchor="middle" fill="#0f172a">CH21 Hi-hat</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1347.1" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="1364.1" font-size="11" text-anchor="middle" fill="#0f172a">CH22 Tom 1</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1389.1" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="1406.1" font-size="11" text-anchor="middle" fill="#0f172a">CH23 Tom 2</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1431.1" width="117.6" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="78.8" y="1448.1" font-size="11" text-anchor="middle" fill="#0f172a">CH24 Tom de piso</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1473.1" width="111.5" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="75.8" y="1490.1" font-size="11" text-anchor="middle" fill="#0f172a">CH25 Overhead L</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="1515.1" width="111.5" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="75.8" y="1532.1" font-size="11" text-anchor="middle" fill="#0f172a">CH26 Overhead R</text>
+</g>
+<g class="n" data-l="2"><rect x="772.0" y="311.1" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="807.0" y="328.1" font-size="11" text-anchor="middle" fill="#0f172a">S32</text>
+</g>
+<g class="n" data-l="3"><rect x="1111.7" y="27.0" width="74.9" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1149.2" y="44.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 (FOH)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="815.1" width="99.3" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="69.7" y="832.1" font-size="11" text-anchor="middle" fill="#0f172a">S32 (salidas)</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="605.1" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="424.9" y="622.1" font-size="11" text-anchor="middle" fill="#0f172a">AMP-SUB</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="647.1" width="129.8" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="454.8" y="664.1" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-L (JBL EON615</text>
+<text x="454.8" y="678.1" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="2"><rect x="772.0" y="637.3" width="129.8" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="836.9" y="654.3" font-size="11" text-anchor="middle" fill="#0f172a">PEG-L (JBL EON612</text>
+<text x="836.9" y="668.3" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="3"><rect x="1111.7" y="637.3" width="129.8" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1176.6" y="654.3" font-size="11" text-anchor="middle" fill="#0f172a">LAT-L (JBL EON612</text>
+<text x="1176.6" y="668.3" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="4"><rect x="1408.7" y="637.3" width="129.8" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1473.6" y="654.3" font-size="11" text-anchor="middle" fill="#0f172a">EXT-L (JBL EON510</text>
+<text x="1473.6" y="668.3" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="703.1" width="129.8" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="454.8" y="720.1" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-R (JBL EON615</text>
+<text x="454.8" y="734.1" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="2"><rect x="772.0" y="693.3" width="129.8" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="836.9" y="710.3" font-size="11" text-anchor="middle" fill="#0f172a">PEG-R (JBL EON612</text>
+<text x="836.9" y="724.3" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="3"><rect x="1111.7" y="693.3" width="129.8" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1176.6" y="710.3" font-size="11" text-anchor="middle" fill="#0f172a">LAT-R (JBL EON612</text>
+<text x="1176.6" y="724.3" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="4"><rect x="1408.7" y="693.3" width="129.8" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1473.6" y="710.3" font-size="11" text-anchor="middle" fill="#0f172a">EXT-R (JBL EON510</text>
+<text x="1473.6" y="724.3" font-size="11" text-anchor="middle" fill="#0f172a">(autoamplificado))</text>
+</g>
+<g class="n" data-l="2"><rect x="772.0" y="353.1" width="172.5" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="858.2" y="370.1" font-size="11" text-anchor="middle" fill="#0f172a">SUB-L (Wharfedale Pro</text>
+<text x="858.2" y="384.1" font-size="11" text-anchor="middle" fill="#0f172a">Impact X18B (sub pasivo))</text>
+</g>
+<g class="n" data-l="2"><rect x="772.0" y="409.1" width="172.5" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="858.2" y="426.1" font-size="11" text-anchor="middle" fill="#0f172a">SUB-R (Wharfedale Pro</text>
+<text x="858.2" y="440.1" font-size="11" text-anchor="middle" fill="#0f172a">Impact X18B (sub pasivo))</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="759.1" width="117.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="448.7" y="776.1" font-size="11" text-anchor="middle" fill="#0f172a">Behringer HA8000</text>
+</g>
+<g class="n" data-l="1"><rect x="389.9" y="801.1" width="117.6" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="448.7" y="818.1" font-size="11" text-anchor="middle" fill="#0f172a">2 amplificadores</text>
+<text x="448.7" y="832.1" font-size="11" text-anchor="middle" fill="#0f172a">individuales</text>
+</g>
+<g class="n" data-l="4"><rect x="1408.7" y="20.0" width="166.4" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1491.9" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 Compact (transmision</text>
+<text x="1491.9" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">en vivo)</text>
+</g>
+<g class="n" data-l="3"><rect x="1111.7" y="595.3" width="99.3" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1161.4" y="612.3" font-size="11" text-anchor="middle" fill="#0f172a">SD8 (bateria)</text>
+</g>
+<text class="el" data-l="2" x="463.9" y="321.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 1</text>
+<text class="el" data-l="2" x="463.9" y="419.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 2</text>
+<text class="el" data-l="2" x="436.5" y="510.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 3</text>
+<text class="el" data-l="2" x="436.5" y="552.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 4</text>
+<text class="el" data-l="2" x="436.5" y="594.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 5</text>
+<text class="el" data-l="2" x="457.9" y="618.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 6</text>
+<text class="el" data-l="2" x="476.1" y="646.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 7</text>
+<text class="el" data-l="1" x="239.9" y="342.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="321.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 8</text>
+<text class="el" data-l="2" x="473.1" y="671.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 9</text>
+<text class="el" data-l="1" x="266.8" y="387.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="342.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 10</text>
+<text class="el" data-l="1" x="266.8" y="436.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="363.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 11</text>
+<text class="el" data-l="1" x="266.8" y="506.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="384.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 12</text>
+<text class="el" data-l="1" x="257.6" y="552.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="405.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 13</text>
+<text class="el" data-l="1" x="257.6" y="594.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="426.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 14</text>
+<text class="el" data-l="1" x="279.0" y="657.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="667.2" y="447.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 15</text>
+<text class="el" data-l="2" x="473.1" y="695.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 16</text>
+<text class="el" data-l="2" x="473.1" y="723.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 17</text>
+<text class="el" data-l="2" x="473.1" y="751.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 18</text>
+<text class="el" data-l="3" x="606.4" y="918.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 1</text>
+<text class="el" data-l="3" x="603.3" y="939.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 2</text>
+<text class="el" data-l="3" x="609.4" y="960.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 3</text>
+<text class="el" data-l="3" x="606.4" y="981.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 4</text>
+<text class="el" data-l="3" x="606.4" y="1002.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 5</text>
+<text class="el" data-l="3" x="624.6" y="1023.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 6</text>
+<text class="el" data-l="3" x="621.6" y="1044.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 7</text>
+<text class="el" data-l="3" x="621.6" y="1065.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 8</text>
+<text class="el" data-l="3" x="976.9" y="179.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat5e-rj45, 25 m</text>
+<text class="el" data-l="1" x="254.6" y="720.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x2, 5 m</text>
+<text class="el" data-l="1" x="254.6" y="744.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m</text>
+<text class="el" data-l="2" x="645.9" y="659.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m</text>
+<text class="el" data-l="3" x="1006.8" y="654.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m</text>
+<text class="el" data-l="4" x="1325.1" y="654.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 30 m</text>
+<text class="el" data-l="1" x="254.6" y="772.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m</text>
+<text class="el" data-l="2" x="645.9" y="715.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m</text>
+<text class="el" data-l="3" x="1006.8" y="710.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m</text>
+<text class="el" data-l="4" x="1325.1" y="710.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 30 m</text>
+<text class="el" data-l="2" x="616.0" y="492.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-2x2.5-nl2, 15 m</text>
+<text class="el" data-l="2" x="616.0" y="520.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-2x2.5-nl2, 15 m</text>
+<text class="el" data-l="1" x="254.6" y="797.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">linea-trs-balanceado x8, 10 m</text>
+<text class="el" data-l="1" x="254.6" y="821.6" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">linea-trs-balanceado x2, 10 m</text>
+<text class="el" data-l="4" x="1297.7" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat5e-rj45, 5 m</text>
+<text class="el" data-l="3" x="976.9" y="463.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat5e-rj45, 10 m</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-red"><div class="viewer" id="v-red"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="620" height="115" viewBox="0 0 620 115" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M90.0,61.0 C152.4,61.0 152.4,40.0 214.8,40.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrd)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M289.7,40.0 C361.7,40.0 361.7,40.0 433.6,40.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrd)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M90.0,61.0 C152.4,61.0 152.4,82.0 214.8,82.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrd)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="48.0" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="65.0" font-size="11" text-anchor="middle" fill="#0f172a">S32</text>
+</g>
+<g class="n" data-l="1"><rect x="214.8" y="27.0" width="74.9" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="252.2" y="44.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 (FOH)</text>
+</g>
+<g class="n" data-l="2"><rect x="433.6" y="20.0" width="166.4" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="516.8" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 Compact (transmision</text>
+<text x="516.8" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">en vivo)</text>
+</g>
+<g class="n" data-l="1"><rect x="214.8" y="69.0" width="99.3" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="264.4" y="86.0" font-size="11" text-anchor="middle" fill="#0f172a">SD8 (bateria)</text>
+</g>
+<text class="el" data-l="1" x="152.4" y="47.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat5e-rj45, 25 m</text>
+<text class="el" data-l="2" x="361.7" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat5e-rj45, 5 m</text>
+<text class="el" data-l="1" x="152.4" y="68.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat5e-rj45, 10 m</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-potencia"><div class="viewer" id="v-potencia"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="748" height="108" viewBox="0 0 748 108" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrpw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M119.3,54.0 C210.8,54.0 210.8,33.0 302.4,33.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrpw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M438.3,33.0 C545.5,33.0 545.5,33.0 652.7,33.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrpw)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M119.3,54.0 C210.8,54.0 210.8,75.0 302.4,75.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrpw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M474.9,75.0 C563.8,75.0 563.8,75.0 652.7,75.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrpw)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="41.0" width="99.3" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="69.7" y="58.0" font-size="11" text-anchor="middle" fill="#0f172a">Red electrica</text>
+</g>
+<g class="n" data-l="1"><rect x="302.4" y="20.0" width="135.9" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="370.3" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">UPS Forza (X32 FOH)</text>
+</g>
+<g class="n" data-l="2"><rect x="652.7" y="20.0" width="74.9" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="690.1" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">X32 (FOH)</text>
+</g>
+<g class="n" data-l="1"><rect x="302.4" y="62.0" width="172.5" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="388.6" y="79.0" font-size="11" text-anchor="middle" fill="#0f172a">UPS Forza (S32 escenario)</text>
+</g>
+<g class="n" data-l="2"><rect x="652.7" y="62.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="687.7" y="79.0" font-size="11" text-anchor="middle" fill="#0f172a">S32</text>
+</g>
+<text class="el" data-l="1" x="210.8" y="40.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
+<text class="el" data-l="2" x="545.5" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 2 m</text>
+<text class="el" data-l="1" x="210.8" y="61.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
+<text class="el" data-l="2" x="563.8" y="72.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 2 m</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-escenario"><div class="viewer" id="v-escenario"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1304" height="358" viewBox="0 0 1304 358" style="font-family:Segoe UI,Arial,sans-serif">
+<rect x="16" y="30" width="628" height="276" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<text x="330.0" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">S32 (18 CH)</text>
+<circle cx="90" cy="62" r="13" fill="#1f77b4"/>
+<text x="90" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">1</text>
+<text x="90" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Voz principal 1</text>
+<circle cx="210" cy="62" r="13" fill="#1f77b4"/>
+<text x="210" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">2</text>
+<text x="210" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Voz principal 2</text>
+<circle cx="330" cy="62" r="13" fill="#1f77b4"/>
+<text x="330" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">3</text>
+<text x="330" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Coro 1</text>
+<circle cx="450" cy="62" r="13" fill="#1f77b4"/>
+<text x="450" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">4</text>
+<text x="450" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Coro 2</text>
+<circle cx="570" cy="62" r="13" fill="#1f77b4"/>
+<text x="570" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">5</text>
+<text x="570" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Coro 3</text>
+<circle cx="90" cy="124" r="13" fill="#1f77b4"/>
+<text x="90" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">6</text>
+<text x="90" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Coordinador/a (inala</text>
+<circle cx="210" cy="124" r="13" fill="#1f77b4"/>
+<text x="210" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">7</text>
+<text x="210" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Predicador (diadema </text>
+<circle cx="330" cy="124" r="13" fill="#16a34a"/>
+<text x="330" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">8</text>
+<text x="330" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Bajo</text>
+<circle cx="450" cy="124" r="13" fill="#1f77b4"/>
+<text x="450" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">9</text>
+<text x="450" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Guitarra electrica</text>
+<circle cx="570" cy="124" r="13" fill="#16a34a"/>
+<text x="570" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">10</text>
+<text x="570" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Guitarra electroacus</text>
+<circle cx="90" cy="186" r="13" fill="#16a34a"/>
+<text x="90" y="190" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">11</text>
+<text x="90" y="213" text-anchor="middle" font-size="10" fill="#0f172a">Guitarra electroacus</text>
+<circle cx="210" cy="186" r="13" fill="#16a34a"/>
+<text x="210" y="190" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">12</text>
+<text x="210" y="213" text-anchor="middle" font-size="10" fill="#0f172a">Guitarra electroacus</text>
+<circle cx="330" cy="186" r="13" fill="#16a34a"/>
+<text x="330" y="190" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">13</text>
+<text x="330" y="213" text-anchor="middle" font-size="10" fill="#0f172a">Teclado L</text>
+<circle cx="450" cy="186" r="13" fill="#16a34a"/>
+<text x="450" y="190" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">14</text>
+<text x="450" y="213" text-anchor="middle" font-size="10" fill="#0f172a">Teclado R</text>
+<circle cx="570" cy="186" r="13" fill="#16a34a"/>
+<text x="570" y="190" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">15</text>
+<text x="570" y="213" text-anchor="middle" font-size="10" fill="#0f172a">Charango (linea)</text>
+<circle cx="90" cy="248" r="13" fill="#0891b2"/>
+<text x="90" y="252" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">16</text>
+<text x="90" y="275" text-anchor="middle" font-size="10" fill="#0f172a">Percusion (M3) - can</text>
+<circle cx="210" cy="248" r="13" fill="#0891b2"/>
+<text x="210" y="252" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">17</text>
+<text x="210" y="275" text-anchor="middle" font-size="10" fill="#0f172a">Bronces (M3) - canti</text>
+<circle cx="330" cy="248" r="13" fill="#0891b2"/>
+<text x="330" y="252" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">18</text>
+<text x="330" y="275" text-anchor="middle" font-size="10" fill="#0f172a">Vientos (M3) - canti</text>
+<rect x="660" y="30" width="628" height="276" rx="8" fill="#f8fafc" stroke="#64748b"/>
+<text x="974.0" y="22" text-anchor="middle" font-size="13" font-weight="600" fill="#0f172a">SD8 (8 CH)</text>
+<circle cx="734" cy="62" r="13" fill="#1f77b4"/>
+<text x="734" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">19</text>
+<text x="734" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Bombo</text>
+<circle cx="854" cy="62" r="13" fill="#1f77b4"/>
+<text x="854" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">20</text>
+<text x="854" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Caja</text>
+<circle cx="974" cy="62" r="13" fill="#1f77b4"/>
+<text x="974" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">21</text>
+<text x="974" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Hi-hat</text>
+<circle cx="1094" cy="62" r="13" fill="#1f77b4"/>
+<text x="1094" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">22</text>
+<text x="1094" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Tom 1</text>
+<circle cx="1214" cy="62" r="13" fill="#1f77b4"/>
+<text x="1214" y="66" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">23</text>
+<text x="1214" y="89" text-anchor="middle" font-size="10" fill="#0f172a">Tom 2</text>
+<circle cx="734" cy="124" r="13" fill="#1f77b4"/>
+<text x="734" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">24</text>
+<text x="734" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Tom de piso</text>
+<circle cx="854" cy="124" r="13" fill="#0891b2"/>
+<text x="854" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">25</text>
+<text x="854" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Overhead L</text>
+<circle cx="974" cy="124" r="13" fill="#0891b2"/>
+<text x="974" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">26</text>
+<text x="974" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Overhead R</text>
+<text x="16" y="318" font-size="11" fill="#b45309">Sin posiciones definidas (pos_escenario): canales agrupados por stagebox, no representa la ubicacion real en el escenario.</text>
+<text x="16" y="336" font-size="11" fill="#475569">Azul: micro dinamico/inalambrico. Turquesa: condensador (+48 V). Verde: caja directa.</text>
+</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-tablas"><div class="panel"><h3>Input list <small id="t-inputs-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-inputs" placeholder="Buscar en input list..." style="margin-bottom:8px;width:280px"><div id="t-inputs" style="overflow:auto"></div></div><div class="panel"><h3>Patch list <small id="t-patch-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-patch" placeholder="Buscar en patch list..." style="margin-bottom:8px;width:280px"><div id="t-patch" style="overflow:auto"></div></div><div class="panel"><h3>Altavoces <small id="t-spk-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-spk" placeholder="Buscar en altavoces..." style="margin-bottom:8px;width:280px"><div id="t-spk" style="overflow:auto"></div></div><div class="panel"><h3>Retardos <small id="t-delays-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-delays" placeholder="Buscar en retardos..." style="margin-bottom:8px;width:280px"><div id="t-delays" style="overflow:auto"></div></div><div class="panel"><h3>Lista de cables <small id="t-cables-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-cables" placeholder="Buscar en lista de cables..." style="margin-bottom:8px;width:280px"><div id="t-cables" style="overflow:auto"></div></div><div class="panel"><h3>BOM <small id="t-bom-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-bom" placeholder="Buscar en bom..." style="margin-bottom:8px;width:280px"><div id="t-bom" style="overflow:auto"></div></div></section><section class="view" id="s-equipos"><p class="note">Solo <b>verificado</b> indica cifras contrastadas con la pagina oficial del fabricante (fuente y fecha). <b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos.</p><div class="panel"><h3>Equipos del proyecto <small id="t-cat-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-cat" placeholder="Buscar en equipos del proyecto..." style="margin-bottom:8px;width:280px"><div id="t-cat" style="overflow:auto"></div></div></section><section class="view" id="s-pendientes"><div class="panel"><ul class="pend"><li>posiciones de cajas, escenario, pulpito y FOH en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m</li><li>medidas exactas del local y del escenario, y posicion de cada caja y de cada fuente (hoy solo hay medidas aproximadas)</li><li>supuestos de geometria a confirmar: escenario al centro del lado de 70 m, EXT sobre la pared del escenario, musicos a la izquierda del pulpito vista desde FOH</li><li>retardo de las EON510 de los extremos: hoy comparten salida por THRU, ver aviso (se necesita salida propia del S32 con retardo y confirmar en la X32 que esa salida admite retardo)</li><li>cantidad real de microfonos de percusion, bronces y vientos (hoy hay un canal por grupo)</li><li>modelos exactos: PGA de bateria, diadema Shure, receptor Sennheiser, amplificador Crest, amplificadores individuales de auriculares, fuente de 18 V y UPS Forza</li><li>senal que entrega la salida XLR &#x27;loop thru&#x27; de las EON615/612 (la hoja oficial solo dice loop thru) y orden de la cadena por lado; la EON510 va al final y no necesita THRU</li><li>alimentacion electrica: acometida, circuitos y reparto por UPS (incluye alimentar las cajas de los extremos a 35 m del escenario)</li><li>longitudes reales de cable (S32 a FOH, subs, IEM, speakon, AES50, tramo hasta los extremos)</li><li>soporte de cada microfono y posicion en escenario</li></ul></div></section></main><script type="application/json" id="data">{"titles": {"resumen": "Resumen", "hallazgos": "Hallazgos", "planta": "Planta del local", "detalle": "Escenario (detalle)", "bloques": "Diagrama de bloques", "senal": "Conexionado de senal", "red": "Red de audio", "potencia": "Distribucion electrica", "escenario": "Stage plot", "tablas": "Tablas", "equipos": "Equipos y estado de datos", "pendientes": "Pendientes"}, "findings": [{"level": "AVISO", "area": "energia", "message": "sin datos de distribucion electrica"}, {"level": "AVISO", "area": "retardo en cadena", "message": "EXT-L necesita ~112 ms de retardo (35 m de los main) pero recibe la senal sin retardo de MAIN-L por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo"}, {"level": "AVISO", "area": "retardo en cadena", "message": "EXT-R necesita ~112 ms de retardo (35 m de los main) pero recibe la senal sin retardo de MAIN-R por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo"}, {"level": "AVISO", "area": "audiencia cercana", "message": "a 2 m de MAIN-L: hasta 121 dB SPL pico (maximo del equipo, campo libre); limitar el nivel en el bus de salida y revisar la normativa local de niveles"}, {"level": "AVISO", "area": "subs", "message": "definir si arreglo es cardioide (recomendado si hay escenario con musicos cerca)"}, {"level": "AVISO", "area": "subs", "message": "faltan sub_a_main_horizontal_m / vertical_m para calcular alineacion"}, {"level": "OK", "area": "altavoz MAIN-L", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz PEG-L", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz LAT-L", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz EXT-L", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz MAIN-R", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz PEG-R", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz LAT-R", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz EXT-R", "message": "autoamplificado: no requiere amplificador externo"}, {"level": "OK", "area": "altavoz SUB-L", "message": "500 W por altavoz vs RMS 500 W"}, {"level": "OK", "area": "altavoz SUB-R", "message": "500 W por altavoz vs RMS 500 W"}, {"level": "OK", "area": "consola", "message": "26/40 entradas usadas"}, {"level": "OK", "area": "AES50", "message": "40 entradas de stagebox sobre un enlace AES50 en cascada (limite 48 canales por enlace a 48 kHz)"}, {"level": "OK", "area": "salidas stagebox", "message": "14 de 16 salidas de S32 usadas, 2 libres (2 cadena(s) de cajas activas + 2 entrada(s) de ampli + 10 mezclas IEM); dar salida propia a 2 caja(s) con retardo dejaria 0 libres"}, {"level": "OK", "area": "cobertura main", "message": "a 30 m: SPL pico alcanzable 103.0 dB vs objetivo 90+12 dB headroom (suma incoherente de 4 cajas con el SPL maximo del fabricante, campo libre)"}, {"level": "OK", "area": "geometria", "message": "local 70 x 30 m: la esquina mas lejana esta a 46 m del centro del escenario (distancia_max_audiencia_m = 30 m); la cobertura lateral queda a cargo de LAT-L, EXT-L, LAT-R, EXT-R"}, {"level": "OK", "area": "IEM cableado", "message": "10 mezclas con capacidad 10 canales"}], "tables": {"inputs": {"head": ["CH", "Fuente", "Mic / DI", "Tipo", "48 V", "Stagebox", "Entrada", "Notas"], "rows": [[1, "Voz principal 1", "Shure SM58", "mic", "", "S32", 1, ""], [2, "Voz principal 2", "Shure SM58", "mic", "", "S32", 2, ""], [3, "Coro 1", "Shure SM58", "mic", "", "S32", 3, ""], [4, "Coro 2", "Shure SM58", "mic", "", "S32", 4, ""], [5, "Coro 3", "Shure SM58", "mic", "", "S32", 5, ""], [6, "Coordinador/a (inalambrico)", "Sennheiser ew 100 G3 (mano)", "mic", "", "S32", 6, "receptor en escenario; salida XLR por confirmar"], [7, "Predicador (diadema inalambrica)", "Shure GLX-D con diadema", "mic", "", "S32", 7, "modelo de diadema y receptor por confirmar"], [8, "Bajo", "Aguilar Tone Hammer", "di", "", "S32", 8, "requiere fuente de 18 V"], [9, "Guitarra electrica", "Shure SM57", "mic", "", "S32", 9, ""], [10, "Guitarra electroacustica 1", "Generico DI pasiva", "di", "", "S32", 10, ""], [11, "Guitarra electroacustica 2", "Generico DI pasiva", "di", "", "S32", 11, ""], [12, "Guitarra electroacustica 3", "Generico DI pasiva", "di", "", "S32", 12, ""], [13, "Teclado L", "Generico DI pasiva", "di", "", "S32", 13, "estereo: cable de instrumento a la caja y XLR al S32"], [14, "Teclado R", "Generico DI pasiva", "di", "", "S32", 14, "estereo: cable de instrumento a la caja y XLR al S32"], [15, "Charango (linea)", "Generico DI pasiva", "di", "", "S32", 15, "entra por linea con caja directa"], [16, "Percusion (M3) - cantidad por confirmar", "RODE M3", "mic_condensador", "+48", "S32", 16, ""], [17, "Bronces (M3) - cantidad por confirmar", "RODE M3", "mic_condensador", "+48", "S32", 17, ""], [18, "Vientos (M3) - cantidad por confirmar", "RODE M3", "mic_condensador", "+48", "S32", 18, ""], [19, "Bombo", "Shure PGA52", "mic", "", "SD8", 1, ""], [20, "Caja", "Shure SM57", "mic", "", "SD8", 2, ""], [21, "Hi-hat", "Shure PGA57", "mic", "", "SD8", 3, "modelo PGA por confirmar"], [22, "Tom 1", "Shure PGA56", "mic", "", "SD8", 4, "modelo PGA por confirmar"], [23, "Tom 2", "Shure PGA56", "mic", "", "SD8", 5, "modelo PGA por confirmar"], [24, "Tom de piso", "Shure PGA56", "mic", "", "SD8", 6, "modelo PGA por confirmar"], [25, "Overhead L", "RODE M3", "mic_condensador", "+48", "SD8", 7, ""], [26, "Overhead R", "RODE M3", "mic_condensador", "+48", "SD8", 8, ""]]}, "patch": {"head": ["CH", "Stagebox", "Entrada", "Fuente", "Consola"], "rows": [[1, "S32", 1, "Voz principal 1", "X32 (FOH) CH1"], [2, "S32", 2, "Voz principal 2", "X32 (FOH) CH2"], [3, "S32", 3, "Coro 1", "X32 (FOH) CH3"], [4, "S32", 4, "Coro 2", "X32 (FOH) CH4"], [5, "S32", 5, "Coro 3", "X32 (FOH) CH5"], [6, "S32", 6, "Coordinador/a (inalambrico)", "X32 (FOH) CH6"], [7, "S32", 7, "Predicador (diadema inalambrica)", "X32 (FOH) CH7"], [8, "S32", 8, "Bajo", "X32 (FOH) CH8"], [9, "S32", 9, "Guitarra electrica", "X32 (FOH) CH9"], [10, "S32", 10, "Guitarra electroacustica 1", "X32 (FOH) CH10"], [11, "S32", 11, "Guitarra electroacustica 2", "X32 (FOH) CH11"], [12, "S32", 12, "Guitarra electroacustica 3", "X32 (FOH) CH12"], [13, "S32", 13, "Teclado L", "X32 (FOH) CH13"], [14, "S32", 14, "Teclado R", "X32 (FOH) CH14"], [15, "S32", 15, "Charango (linea)", "X32 (FOH) CH15"], [16, "S32", 16, "Percusion (M3) - cantidad por confirmar", "X32 (FOH) CH16"], [17, "S32", 17, "Bronces (M3) - cantidad por confirmar", "X32 (FOH) CH17"], [18, "S32", 18, "Vientos (M3) - cantidad por confirmar", "X32 (FOH) CH18"], [19, "SD8", 1, "Bombo", "X32 (FOH) CH19"], [20, "SD8", 2, "Caja", "X32 (FOH) CH20"], [21, "SD8", 3, "Hi-hat", "X32 (FOH) CH21"], [22, "SD8", 4, "Tom 1", "X32 (FOH) CH22"], [23, "SD8", 5, "Tom 2", "X32 (FOH) CH23"], [24, "SD8", 6, "Tom de piso", "X32 (FOH) CH24"], [25, "SD8", 7, "Overhead L", "X32 (FOH) CH25"], [26, "SD8", 8, "Overhead R", "X32 (FOH) CH26"]]}, "speakers": {"head": ["ID", "Rol", "Modelo", "Cant.", "SPL max dB", "RMS W", "Alimentado desde", "Estado datos"], "rows": [["MAIN-L", "main", "JBL EON615 (autoamplificado)", 1, 127, 500, "-", "verificado"], ["PEG-L", "main", "JBL EON612 (autoamplificado)", 1, 126, 500, "MAIN-L", "verificado"], ["LAT-L", "out_fill", "JBL EON612 (autoamplificado)", 1, 126, 500, "PEG-L", "verificado"], ["EXT-L", "out_fill", "JBL EON510 (autoamplificado)", 1, 121, 280, "LAT-L", "verificado"], ["MAIN-R", "main", "JBL EON615 (autoamplificado)", 1, 127, 500, "-", "verificado"], ["PEG-R", "main", "JBL EON612 (autoamplificado)", 1, 126, 500, "MAIN-R", "verificado"], ["LAT-R", "out_fill", "JBL EON612 (autoamplificado)", 1, 126, 500, "PEG-R", "verificado"], ["EXT-R", "out_fill", "JBL EON510 (autoamplificado)", 1, 121, 280, "LAT-R", "verificado"], ["SUB-L", "sub", "Wharfedale Pro Impact X18B (sub pasivo)", 1, "", 500, "AMP-SUB", "a_verificar"], ["SUB-R", "sub", "Wharfedale Pro Impact X18B (sub pasivo)", 1, "", 500, "AMP-SUB", "a_verificar"]]}, "delays": {"head": ["ID", "Rol", "Dist. m", "Delay ms", "Nota"], "rows": [["EXT-L", "out_fill", 35, 111.9, "incluye +10 ms Haas"], ["EXT-R", "out_fill", 35, 111.9, "incluye +10 ms Haas"]]}, "cables": {"head": ["Vista", "Origen", "Destino", "Cable", "Conector A", "Conector B", "Long. m", "Uds", "Notas"], "rows": [["senal", "CH1 Voz principal 1", "S32 IN 1", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH2 Voz principal 2", "S32 IN 2", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH3 Coro 1", "S32 IN 3", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH4 Coro 2", "S32 IN 4", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH5 Coro 3", "S32 IN 5", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH6 Coordinador/a (inalambrico)", "S32 IN 6", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH7 Predicador (diadema inalambrica)", "S32 IN 7", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH8 Bajo", "Aguilar Tone Hammer (CH8)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Aguilar Tone Hammer (CH8)", "S32 IN 8", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH9 Guitarra electrica", "S32 IN 9", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH10 Guitarra electroacustica 1", "Generico DI pasiva (CH10)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Generico DI pasiva (CH10)", "S32 IN 10", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH11 Guitarra electroacustica 2", "Generico DI pasiva (CH11)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Generico DI pasiva (CH11)", "S32 IN 11", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH12 Guitarra electroacustica 3", "Generico DI pasiva (CH12)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Generico DI pasiva (CH12)", "S32 IN 12", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH13 Teclado L", "Generico DI pasiva (CH13)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Generico DI pasiva (CH13)", "S32 IN 13", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH14 Teclado R", "Generico DI pasiva (CH14)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Generico DI pasiva (CH14)", "S32 IN 14", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH15 Charango (linea)", "Generico DI pasiva (CH15)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Generico DI pasiva (CH15)", "S32 IN 15", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH16 Percusion (M3) - cantidad por confirmar", "S32 IN 16", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH17 Bronces (M3) - cantidad por confirmar", "S32 IN 17", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH18 Vientos (M3) - cantidad por confirmar", "S32 IN 18", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH19 Bombo", "SD8 IN 1", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH20 Caja", "SD8 IN 2", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH21 Hi-hat", "SD8 IN 3", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH22 Tom 1", "SD8 IN 4", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH23 Tom 2", "SD8 IN 5", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH24 Tom de piso", "SD8 IN 6", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH25 Overhead L", "SD8 IN 7", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH26 Overhead R", "SD8 IN 8", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "S32", "X32 (FOH)", "CAT5e RJ45", "RJ45 (Ethernet)", "RJ45 (Ethernet)", 25.0, 1, "aes50"], ["senal", "S32 (salidas)", "AMP-SUB", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 2, "2 canal(es)"], ["senal", "S32 (salidas)", "MAIN-L (JBL EON615 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "autoamplificado"], ["senal", "MAIN-L (JBL EON615 (autoamplificado))", "PEG-L (JBL EON612 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "autoamplificado; XLR THRU en serie"], ["senal", "PEG-L (JBL EON612 (autoamplificado))", "LAT-L (JBL EON612 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "autoamplificado; XLR THRU en serie"], ["senal", "LAT-L (JBL EON612 (autoamplificado))", "EXT-L (JBL EON510 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 30, 1, "autoamplificado; XLR THRU en serie"], ["senal", "S32 (salidas)", "MAIN-R (JBL EON615 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "autoamplificado"], ["senal", "MAIN-R (JBL EON615 (autoamplificado))", "PEG-R (JBL EON612 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "autoamplificado; XLR THRU en serie"], ["senal", "PEG-R (JBL EON612 (autoamplificado))", "LAT-R (JBL EON612 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "autoamplificado; XLR THRU en serie"], ["senal", "LAT-R (JBL EON612 (autoamplificado))", "EXT-R (JBL EON510 (autoamplificado))", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 30, 1, "autoamplificado; XLR THRU en serie"], ["senal", "AMP-SUB", "SUB-L (Wharfedale Pro Impact X18B (sub pasivo))", "Altavoz 2x2,5 mm2 con Speakon NL2", "Speakon NL2", "Speakon NL2", 15.0, 1, "1 canal(es)"], ["senal", "AMP-SUB", "SUB-R (Wharfedale Pro Impact X18B (sub pasivo))", "Altavoz 2x2,5 mm2 con Speakon NL2", "Speakon NL2", "Speakon NL2", 15.0, 1, "1 canal(es)"], ["senal", "S32 (salidas)", "Behringer HA8000", "Cable linea TRS-XLR balanceado", "Jack 6,3 mm TRS", "XLR 3 polos", 10.0, 8, "8 mezcla(s) de retorno"], ["senal", "S32 (salidas)", "2 amplificadores individuales", "Cable linea TRS-XLR balanceado", "Jack 6,3 mm TRS", "XLR 3 polos", 10.0, 2, "1 mezcla por amplificador"], ["red", "X32 (FOH)", "X32 Compact (transmision en vivo)", "CAT5e RJ45", "RJ45 (Ethernet)", "RJ45 (Ethernet)", 5.0, 1, "AES50 B de la FOH a la Compact; longitud provisional"], ["red", "S32", "SD8 (bateria)", "CAT5e RJ45", "RJ45 (Ethernet)", "RJ45 (Ethernet)", 10.0, 1, "AES50 B de la S32 a AES50 A de la SD8; longitud provisional"], ["potencia", "Red electrica", "UPS Forza (X32 FOH)", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 10.0, 1, ""], ["potencia", "UPS Forza (X32 FOH)", "X32 (FOH)", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 2.0, 1, ""], ["potencia", "Red electrica", "UPS Forza (S32 escenario)", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 10.0, 1, ""], ["potencia", "UPS Forza (S32 escenario)", "S32", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 2.0, 1, ""]]}, "bom": {"head": ["Categoria", "Descripcion", "Cantidad", "Unidad", "Notas"], "rows": [["Microfono", "RODE M3", 5, "ud", ""], ["Microfono", "Sennheiser ew 100 G3 (mano)", 1, "ud", ""], ["Microfono", "Shure GLX-D con diadema", 1, "ud", ""], ["Microfono", "Shure PGA52", 1, "ud", ""], ["Microfono", "Shure PGA56", 3, "ud", ""], ["Microfono", "Shure PGA57", 1, "ud", ""], ["Microfono", "Shure SM57", 2, "ud", ""], ["Microfono", "Shure SM58", 5, "ud", ""], ["DI", "Aguilar Tone Hammer", 1, "ud", ""], ["DI", "Generico DI pasiva", 6, "ud", ""], ["Consola", "X32 (FOH)", 1, "ud", ""], ["Consola", "X32 Compact (transmision en vivo)", 1, "ud", "recibe copia de la X32 FOH por AES50 B"], ["Stagebox", "S32", 1, "ud", ""], ["Stagebox", "SD8 (bateria)", 1, "ud", "enlace AES50 desde S32 B"], ["Amplificador de auriculares", "Behringer HA8000", 1, "ud", "8 mezclas"], ["Amplificador de auriculares", "Amplificador de auriculares individual (modelo por confirmar)", 2, "ud", "1 mezcla cada uno"], ["UPS", "UPS Forza (X32 FOH)", 1, "ud", "alimenta la X32 FOH"], ["UPS", "UPS Forza (S32 escenario)", 1, "ud", "alimenta la S32"], ["Accesorio", "Fuente de 18 V para Aguilar Tone Hammer", 1, "ud", "el Tone Hammer opera a 18 V (pagina del fabricante); modelo de fuente por definir"], ["Amplificador", "Crest Audio Crest 2 canales (modelo por confirmar)", 1, "ud", "AMP-SUB"], ["Altavoz", "JBL EON615 (autoamplificado)", 1, "ud", "MAIN-L (main)"], ["Altavoz", "JBL EON612 (autoamplificado)", 1, "ud", "PEG-L (main)"], ["Altavoz", "JBL EON612 (autoamplificado)", 1, "ud", "LAT-L (out_fill)"], ["Altavoz", "JBL EON510 (autoamplificado)", 1, "ud", "EXT-L (out_fill)"], ["Altavoz", "JBL EON615 (autoamplificado)", 1, "ud", "MAIN-R (main)"], ["Altavoz", "JBL EON612 (autoamplificado)", 1, "ud", "PEG-R (main)"], ["Altavoz", "JBL EON612 (autoamplificado)", 1, "ud", "LAT-R (out_fill)"], ["Altavoz", "JBL EON510 (autoamplificado)", 1, "ud", "EXT-R (out_fill)"], ["Altavoz", "Wharfedale Pro Impact X18B (sub pasivo)", 1, "ud", "SUB-L (sub)"], ["Altavoz", "Wharfedale Pro Impact X18B (sub pasivo)", 1, "ud", "SUB-R (sub)"], ["Cable", "Alimentacion 3x1,5 mm2 Schuko-IEC", 4, "ud", "24 m en total"], ["Cable", "Altavoz 2x2,5 mm2 con Speakon NL2", 2, "ud", "30 m en total"], ["Cable", "CAT5e RJ45", 3, "ud", "40 m en total"], ["Cable", "Cable instrumento TS-TS", 7, "ud", "14 m en total"], ["Cable", "Cable linea TRS-XLR balanceado", 10, "ud", "100 m en total"], ["Cable", "Cable microfono XLR3-XLR3 balanceado", 36, "ud", "390 m en total"]]}, "catalog": {"head": ["Categoria", "Id", "Equipo", "Estado", "Fuente", "Fecha", "Campos verificados"], "rows": [["altavoces", "wharfedale-impact-x18b", "Wharfedale Pro Impact X18B (sub pasivo)", "a_verificar", "", "", ""], ["amplificadores", "crest-por-confirmar-2x500", "Crest Audio Crest 2 canales (modelo por confirmar)", "a_verificar", "", "", ""], ["energia", "forza-ups-por-confirmar", "UPS Forza (modelo por confirmar)", "a_verificar", "", "", ""], ["iem", "behringer-ha8000", "Behringer POWERPLAY PRO-8 HA8000", "a_verificar", "", "", ""], ["microfonos", "rode-m3", "RODE M3", "a_verificar", "", "", ""], ["di", "generico-di-pasiva", "Generico DI pasiva", "orientativo", "", "", ""], ["stageboxes", "behringer-s32", "Behringer S32", "orientativo", "", "", ""], ["stageboxes", "behringer-sd8", "Behringer SD8", "orientativo", "", "", ""], ["altavoces", "jbl-eon615", "JBL EON615 (autoamplificado)", "verificado", "https://jblpro.com/en-US/products/eon615", "2026-12-02", "potencia_rms_w, potencia_pico_w, spl_max_db, peso_kg, salida_xlr, dimensiones_mm"], ["altavoces", "jbl-eon612", "JBL EON612 (autoamplificado)", "verificado", "https://jblpro.com/en-US/products/eon612", "2026-12-02", "potencia_rms_w, potencia_pico_w, spl_max_db, peso_kg, salida_xlr, dimensiones_mm"], ["altavoces", "jbl-eon510", "JBL EON510 (autoamplificado)", "verificado", "https://jblpro.com/en-US/products/eon-510", "2026-12-02", "potencia_rms_w, potencia_pico_w, spl_max_db, peso_kg, cobertura, dimensiones_mm, descatalogado, daisy_chain"], ["consolas", "behringer-x32", "Behringer X32", "verificado", "https://www.behringer.com/en/products/0603-ACE", "2026-12-02", "puertos_aes50"], ["consolas", "behringer-x32-compact", "Behringer X32 Compact", "verificado", "https://www.behringer.com/en/products/0603-AAB", "2026-12-02", "puertos_aes50"], ["di", "aguilar-tonehammer", "Aguilar Tone Hammer", "verificado", "https://aguilaramp.com/en-int/products/tone-hammer-preamp", "2026-12-02", "alimentacion, salida_xlr, ground_lift"], ["microfonos", "shure-sm58", "Shure SM58", "verificado", "https://www.shure.com/en-US/products/microphones/sm58", "2026-12-02", "tipo, patron"], ["microfonos", "shure-sm57", "Shure SM57", "verificado", "https://www.shure.com/en-US/products/microphones/sm57", "2026-12-02", "tipo, patron"], ["microfonos", "shure-pga52", "Shure PGA52", "verificado", "https://www.shure.com/en-US/products/microphones/pga52", "2026-12-02", "tipo, patron"], ["microfonos", "shure-pga57", "Shure PGA57", "verificado", "https://www.shure.com/en-US/products/microphones/pga57", "2026-12-02", "tipo, patron"], ["microfonos", "shure-pga56", "Shure PGA56", "verificado", "https://www.shure.com/en-US/products/microphones/pga56", "2026-12-02", "tipo, patron"]]}}, "speakers": {"MAIN-L": {"modelo": "JBL EON615 (autoamplificado)", "rol": "main", "estado": "verificado", "detalle": "RMS 500 W | SPL max 127 dB | pos (30.6, 6) m"}, "PEG-L": {"modelo": "JBL EON612 (autoamplificado)", "rol": "main", "estado": "verificado", "detalle": "RMS 500 W | SPL max 126 dB | pos (28.2, 6) m | recibe de MAIN-L"}, "LAT-L": {"modelo": "JBL EON612 (autoamplificado)", "rol": "out_fill", "estado": "verificado", "detalle": "RMS 500 W | SPL max 126 dB | pos (21, 6) m | recibe de PEG-L"}, "EXT-L": {"modelo": "JBL EON510 (autoamplificado)", "rol": "out_fill", "estado": "verificado", "detalle": "RMS 280 W | SPL max 121 dB | pos (0.8, 6) m | recibe de LAT-L"}, "MAIN-R": {"modelo": "JBL EON615 (autoamplificado)", "rol": "main", "estado": "verificado", "detalle": "RMS 500 W | SPL max 127 dB | pos (39.4, 6) m"}, "PEG-R": {"modelo": "JBL EON612 (autoamplificado)", "rol": "main", "estado": "verificado", "detalle": "RMS 500 W | SPL max 126 dB | pos (41.8, 6) m | recibe de MAIN-R"}, "LAT-R": {"modelo": "JBL EON612 (autoamplificado)", "rol": "out_fill", "estado": "verificado", "detalle": "RMS 500 W | SPL max 126 dB | pos (49, 6) m | recibe de PEG-R"}, "EXT-R": {"modelo": "JBL EON510 (autoamplificado)", "rol": "out_fill", "estado": "verificado", "detalle": "RMS 280 W | SPL max 121 dB | pos (69.2, 6) m | recibe de LAT-R"}, "SUB-L": {"modelo": "Wharfedale Pro Impact X18B (sub pasivo)", "rol": "sub", "estado": "a_verificar", "detalle": "RMS 500 W | pos (33, 6) m"}, "SUB-R": {"modelo": "Wharfedale Pro Impact X18B (sub pasivo)", "rol": "sub", "estado": "a_verificar", "detalle": "RMS 500 W | pos (37, 6) m"}}}</script><script>"use strict";
+function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return String(s==null?"":s).toLowerCase()}
+function filterRows(rows,q){
+  var t=norm(q).split(/\s+/).filter(Boolean);
+  if(!t.length)return rows.slice();
+  return rows.filter(function(r){var h=norm(r.join(" "));return t.every(function(w){return h.indexOf(w)>=0})});
+}
+function sortRows(rows,col,dir){
+  var k=dir==="desc"?-1:1;
+  return rows.slice().sort(function(a,b){
+    var x=a[col],y=b[col],nx=parseFloat(x),ny=parseFloat(y);
+    if(!isNaN(nx)&&!isNaN(ny)&&String(nx)===String(x).trim()&&String(ny)===String(y).trim())return (nx-ny)*k;
+    return norm(x)<norm(y)?-k:norm(x)>norm(y)?k:0;
+  });
+}
+function filterFindings(list,level,q){
+  return filterRows(list.filter(function(f){return level==="TODOS"||f.level===level}).map(function(f){return [f.level,f.area,f.message]}),q);
+}
+function clampScale(s){return Math.max(0.08,Math.min(8,s))}
+function zoomAt(st,factor,px,py){
+  var ns=clampScale(st.s*factor),r=ns/st.s;
+  return {s:ns,x:px-(px-st.x)*r,y:py-(py-st.y)*r};
+}
+function fitState(vw,vh,cw,ch){
+  var s=clampScale(Math.min((vw-24)/cw,(vh-24)/ch,1.6));
+  return {s:s,x:(vw-cw*s)/2,y:Math.max(12,(vh-ch*s)/2)};
+}
+function badge(l){return '<span class="badge b-'+esc(l)+'">'+esc(l)+'</span>'}
+function cell(c,i,badgeCols){return badgeCols.indexOf(i)>=0?badge(c):(String(c).indexOf("http")===0?'<a href="'+esc(c)+'" target="_blank" rel="noopener">'+esc(c)+'</a>':esc(c))}
+if(typeof module!=="undefined")module.exports={esc:esc,filterRows:filterRows,sortRows:sortRows,filterFindings:filterFindings,zoomAt:zoomAt,fitState:fitState,clampScale:clampScale};
+if(typeof document!=="undefined"){(function(){
+  var D=JSON.parse(document.getElementById("data").textContent);
+  var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var tables={};
+  function renderTable(id){
+    var t=tables[id],rows=filterRows(t.rows,t.q);
+    if(t.col!=null)rows=sortRows(rows,t.col,t.dir);
+    var h="<table><thead><tr>"+t.head.map(function(x,i){return '<th data-c="'+i+'">'+esc(x)+(t.col===i?(t.dir==="asc"?" &#9650;":" &#9660;"):"")+"</th>"}).join("")+"</tr></thead><tbody>";
+    h+=rows.map(function(r){return "<tr>"+r.map(function(c,i){return "<td>"+cell(c,i,t.badge)+"</td>"}).join("")+"</tr>"}).join("");
+    $("#"+id).innerHTML=h+"</tbody></table>";
+    var n=$("#"+id+"-n");if(n)n.textContent=rows.length+" de "+t.rows.length;
+    $$("#"+id+" th").forEach(function(th){th.onclick=function(){var c=+th.getAttribute("data-c");t.dir=(t.col===c&&t.dir==="asc")?"desc":"asc";t.col=c;renderTable(id)}});
+  }
+  function initTable(id,head,rows,badgeCols){tables[id]={head:head,rows:rows,q:"",col:null,dir:"asc",badge:badgeCols||[]};renderTable(id)}
+  var T=D.tables;
+  initTable("t-inputs",T.inputs.head,T.inputs.rows);initTable("t-patch",T.patch.head,T.patch.rows);
+  initTable("t-spk",T.speakers.head,T.speakers.rows);initTable("t-cables",T.cables.head,T.cables.rows);
+  initTable("t-bom",T.bom.head,T.bom.rows);initTable("t-cat",T.catalog.head,T.catalog.rows,[3]);
+  initTable("t-delays",T.delays.head,T.delays.rows);
+  var level="TODOS",fq="";
+  function renderFindings(){
+    var rows=filterFindings(D.findings,level,fq);
+    $("#t-find").innerHTML="<table><thead><tr><th>Nivel</th><th>Area</th><th>Detalle</th></tr></thead><tbody>"+rows.map(function(r){return "<tr><td>"+badge(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>"}).join("")+"</tbody></table>";
+    $("#find-n").textContent=rows.length+" de "+D.findings.length;
+  }
+  $$(".chip[data-l]").forEach(function(c){c.onclick=function(){level=c.getAttribute("data-l");$$(".chip[data-l]").forEach(function(x){x.classList.toggle("on",x===c)});renderFindings()}});
+  renderFindings();
+  var views={};
+  function initViewer(v){
+    var st={s:1,x:0,y:0},inner=$(".inner",v),drag=null;
+    var apply=function(){inner.style.transform="translate("+st.x+"px,"+st.y+"px) scale("+st.s+")"};
+    var fit=function(){var svg=$("svg",inner);if(!svg)return;var w=+svg.getAttribute("width"),h=+svg.getAttribute("height");st=fitState(v.clientWidth,v.clientHeight,w,h);apply()};
+    var zoom=function(f,px,py){st=zoomAt(st,f,px==null?v.clientWidth/2:px,py==null?v.clientHeight/2:py);apply()};
+    v.addEventListener("wheel",function(e){e.preventDefault();var r=v.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
+    v.addEventListener("mousedown",function(e){if(e.target.closest(".tools,.info"))return;drag={x:e.clientX-st.x,y:e.clientY-st.y};v.classList.add("drag")});
+    window.addEventListener("mousemove",function(e){if(!drag)return;st.x=e.clientX-drag.x;st.y=e.clientY-drag.y;apply()});
+    window.addEventListener("mouseup",function(){drag=null;v.classList.remove("drag")});
+    $$("[data-z]",v).forEach(function(b){b.onclick=function(){var z=b.getAttribute("data-z");z==="fit"?fit():z==="1"?(st={s:1,x:12,y:12},apply()):zoom(z==="in"?1.3:1/1.3)}});
+    return {fit:fit};
+  }
+  $$(".viewer").forEach(function(v){views[v.id]=initViewer(v)});
+  var info=$("#plan-info"),plan=$("#v-planta");
+  function clearPlan(){if(info)info.hidden=true;$$("#v-planta .sp.hl").forEach(function(x){x.classList.remove("hl")})}
+  if(plan&&info){
+    $$("#v-planta .sp").forEach(function(g){g.addEventListener("click",function(e){
+      e.stopPropagation();var s=D.speakers[g.getAttribute("data-id")];if(!s)return;
+      clearPlan();g.classList.add("hl");
+      info.innerHTML="<b>"+esc(g.getAttribute("data-id"))+"</b><br>"+esc(s.modelo)+"<br>Rol: "+esc(s.rol)+(s.estado?" &middot; "+badge(s.estado):"")+"<br>"+esc(s.detalle);info.hidden=false})});
+    plan.addEventListener("click",function(e){if(!e.target.closest(".sp,.info"))clearPlan()});
+  }
+  function show(id){
+    $$("section.view").forEach(function(s){s.classList.toggle("on",s.id==="s-"+id)});
+    $$("button.nav").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===id)});
+    $("#title").textContent=(D.titles[id]||id);location.hash=id;
+    var vw=views["v-"+id];if(vw)setTimeout(vw.fit,30);
+  }
+  $$("button.nav").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-v"))}});
+  $$("input.q").forEach(function(i){i.oninput=function(){var id=i.getAttribute("data-t");if(id==="t-find"){fq=i.value;renderFindings()}else{tables[id].q=i.value;renderTable(id)}}});
+  $("#dark").onclick=function(){document.body.classList.toggle("dark");try{localStorage.setItem("dk",document.body.classList.contains("dark")?"1":"")}catch(e){}};
+  try{if(localStorage.getItem("dk"))document.body.classList.add("dark")}catch(e){}
+  $("#print").onclick=function(){window.print()};
+  window.addEventListener("resize",function(){var on=$("section.view.on .viewer");if(on&&views[on.id])views[on.id].fit()});
+  var h=(location.hash||"").slice(1);show(D.titles[h]?h:"resumen");
+})()}
+</script></body></html>

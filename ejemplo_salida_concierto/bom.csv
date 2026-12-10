@@ -1,0 +1,31 @@
+Categoria,Descripcion,Cantidad,Unidad,Notas
+Microfono,Beta 52A,1,ud,
+Microfono,Beta 91A,1,ud,
+Microfono,KSM137,2,ud,
+Microfono,SM57,2,ud,
+Microfono,SM58,1,ud,
+Microfono,SM58 / Beta 58,1,ud,
+DI,Radial JDI,1,ud,
+Soporte,Clip de aro de tambor,1,ud,
+Soporte,Pie de microfono corto/pequeno,2,ud,
+Soporte,Pie de microfono jirafa,4,ud,
+Consola,Digico SD9 (FOH),1,ud,
+Stagebox,Stagebox 32/16,1,ud,
+Amplificador,Ampli 4 canales 4x2000W@4ohm,2,ud,AMP-MAIN
+Amplificador,Ampli 2 canales 2x4000W@4ohm,2,ud,AMP-SUB
+Amplificador,Ampli 4 canales 4x1000W@8ohm,1,ud,AMP-MON
+Altavoz,Line array 8 cajas,8,ud,MAIN-L (main)
+Altavoz,Sub 18'' doble,4,ud,SUB-L (sub)
+Altavoz,Front fill compacto,4,ud,FF-1 (front_fill)
+Altavoz,Wedge 12'',4,ud,WEDGE-1 (monitor)
+Cable,"Alimentacion 3x1,5 mm2 Schuko-IEC",2,ud,20 m en total
+Cable,"Alimentacion 3x2,5 mm2 Schuko-powerCON",5,ud,50 m en total
+Cable,Alimentacion 5x6 mm2 CEE 32 A trifasica,1,ud,20 m en total
+Cable,"Altavoz 2x2,5 mm2 con Speakon NL2",1,ud,15 m en total
+Cable,Altavoz 4x6 mm2 con Speakon NL4,1,ud,25 m en total
+Cable,"Altavoz 8x2,5 mm2 con Speakon NL8",1,ud,15 m en total
+Cable,Altavoz 8x4 mm2 con Speakon NL8,1,ud,30 m en total
+Cable,CAT6 etherCON apantallado,2,ud,55 m en total
+Cable,Cable AES/EBU 110 ohm,1,ud,5 m en total
+Cable,Cable instrumento TS-TS,1,ud,2 m en total
+Cable,Cable microfono XLR3-XLR3 balanceado,19,ud,140 m en total

@@ -1,0 +1,535 @@
+{
+ "meta": {
+  "nombre": "Amplificacion Rukakura",
+  "tipo": "concierto",
+  "fecha": "",
+  "version": "0.1"
+ },
+ "recinto": {
+  "genero": "voz",
+  "audiencia": 1000,
+  "distancia_min_audiencia_m": 2,
+  "notas": "audiencia a 2-3 m de musicos y altavoces; local rectangular aprox. 70 x 30 m; escenario al centro; musicos a la izquierda del pulpito vistos desde FOH; X32 FOH al centro, a ~20 m del pulpito hacia el fondo",
+  "ancho_m": 70,
+  "fondo_m": 30,
+  "distancia_max_audiencia_m": 30,
+  "foh_a_pulpito_m": 20,
+  "escenario": {
+   "x_m": 28,
+   "ancho_m": 14,
+   "fondo_m": 5,
+   "estimado": true
+  },
+  "pulpito_m": [
+   35,
+   2.5
+  ],
+  "zona_musicos": {
+   "x_m": 28,
+   "y_m": 0,
+   "ancho_m": 5.5,
+   "fondo_m": 5,
+   "estimado": true
+  },
+  "foh_m": [
+   35,
+   22.5
+  ]
+ },
+ "consola": {
+  "ref": "behringer-x32",
+  "modelo": "X32 (FOH)"
+ },
+ "consolas_extra": [
+  {
+   "ref": "behringer-x32-compact",
+   "modelo": "X32 Compact (transmision en vivo)",
+   "notas": "recibe copia de la X32 FOH por AES50 B"
+  }
+ ],
+ "stagebox": {
+  "ref": "behringer-s32",
+  "nombre": "S32"
+ },
+ "stageboxes_extra": [
+  {
+   "ref": "behringer-sd8",
+   "modelo": "SD8 (bateria)",
+   "notas": "enlace AES50 desde S32 B"
+  }
+ ],
+ "red_audio": {
+  "protocolo": "AES50",
+  "longitud_m": 25,
+  "notas": "S32 a X32 FOH: 20 m hasta el pulpito + 5 m de holgura (estimado)"
+ },
+ "dsp": false,
+ "iem": {
+  "tipo": "cableado",
+  "amplificador": "Behringer HA8000",
+  "amplificador_ref": "behringer-ha8000",
+  "cantidad_amplificadores": 1,
+  "amplificadores_individuales": 2,
+  "modelo_individual": "Amplificador de auriculares individual (modelo por confirmar)",
+  "mezclas": 10
+ },
+ "entradas": [
+  {
+   "ch": 1,
+   "fuente": "Voz principal 1",
+   "stagebox_in": 1,
+   "microfono_ref": "shure-sm58",
+   "tipo": "mic",
+   "grupo": "Voces"
+  },
+  {
+   "ch": 2,
+   "fuente": "Voz principal 2",
+   "stagebox_in": 2,
+   "microfono_ref": "shure-sm58",
+   "tipo": "mic",
+   "grupo": "Voces"
+  },
+  {
+   "ch": 3,
+   "fuente": "Coro 1",
+   "stagebox_in": 3,
+   "microfono_ref": "shure-sm58",
+   "tipo": "mic",
+   "grupo": "Voces"
+  },
+  {
+   "ch": 4,
+   "fuente": "Coro 2",
+   "stagebox_in": 4,
+   "microfono_ref": "shure-sm58",
+   "tipo": "mic",
+   "grupo": "Voces"
+  },
+  {
+   "ch": 5,
+   "fuente": "Coro 3",
+   "stagebox_in": 5,
+   "microfono_ref": "shure-sm58",
+   "tipo": "mic",
+   "grupo": "Voces"
+  },
+  {
+   "ch": 6,
+   "fuente": "Coordinador/a (inalambrico)",
+   "stagebox_in": 6,
+   "microfono": "Sennheiser ew 100 G3 (mano)",
+   "tipo": "mic",
+   "notas": "receptor en escenario; salida XLR por confirmar",
+   "grupo": "Oradores"
+  },
+  {
+   "ch": 7,
+   "fuente": "Predicador (diadema inalambrica)",
+   "stagebox_in": 7,
+   "microfono": "Shure GLX-D con diadema",
+   "tipo": "mic",
+   "notas": "modelo de diadema y receptor por confirmar",
+   "grupo": "Oradores"
+  },
+  {
+   "ch": 8,
+   "fuente": "Bajo",
+   "stagebox_in": 8,
+   "di_ref": "aguilar-tonehammer",
+   "tipo": "di",
+   "notas": "requiere fuente de 18 V",
+   "grupo": "Bajo"
+  },
+  {
+   "ch": 9,
+   "fuente": "Guitarra electrica",
+   "stagebox_in": 9,
+   "microfono_ref": "shure-sm57",
+   "tipo": "mic",
+   "grupo": "Guitarras"
+  },
+  {
+   "ch": 10,
+   "fuente": "Guitarra electroacustica 1",
+   "stagebox_in": 10,
+   "di_ref": "generico-di-pasiva",
+   "tipo": "di",
+   "grupo": "Guitarras"
+  },
+  {
+   "ch": 11,
+   "fuente": "Guitarra electroacustica 2",
+   "stagebox_in": 11,
+   "di_ref": "generico-di-pasiva",
+   "tipo": "di",
+   "grupo": "Guitarras"
+  },
+  {
+   "ch": 12,
+   "fuente": "Guitarra electroacustica 3",
+   "stagebox_in": 12,
+   "di_ref": "generico-di-pasiva",
+   "tipo": "di",
+   "grupo": "Guitarras"
+  },
+  {
+   "ch": 13,
+   "fuente": "Teclado L",
+   "stagebox_in": 13,
+   "di_ref": "generico-di-pasiva",
+   "tipo": "di",
+   "notas": "estereo: cable de instrumento a la caja y XLR al S32",
+   "grupo": "Teclado"
+  },
+  {
+   "ch": 14,
+   "fuente": "Teclado R",
+   "stagebox_in": 14,
+   "di_ref": "generico-di-pasiva",
+   "tipo": "di",
+   "notas": "estereo: cable de instrumento a la caja y XLR al S32",
+   "grupo": "Teclado"
+  },
+  {
+   "ch": 15,
+   "fuente": "Charango (linea)",
+   "stagebox_in": 15,
+   "di_ref": "generico-di-pasiva",
+   "tipo": "di",
+   "notas": "entra por linea con caja directa",
+   "grupo": "Charango"
+  },
+  {
+   "ch": 16,
+   "fuente": "Percusion (M3) - cantidad por confirmar",
+   "stagebox_in": 16,
+   "microfono_ref": "rode-m3",
+   "tipo": "mic_condensador",
+   "phantom": true,
+   "grupo": "Percusion"
+  },
+  {
+   "ch": 17,
+   "fuente": "Bronces (M3) - cantidad por confirmar",
+   "stagebox_in": 17,
+   "microfono_ref": "rode-m3",
+   "tipo": "mic_condensador",
+   "phantom": true,
+   "grupo": "Bronces"
+  },
+  {
+   "ch": 18,
+   "fuente": "Vientos (M3) - cantidad por confirmar",
+   "stagebox_in": 18,
+   "microfono_ref": "rode-m3",
+   "tipo": "mic_condensador",
+   "phantom": true,
+   "grupo": "Vientos"
+  },
+  {
+   "ch": 19,
+   "fuente": "Bombo",
+   "stagebox_in": 1,
+   "stagebox": "SD8",
+   "microfono_ref": "shure-pga52",
+   "tipo": "mic",
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 20,
+   "fuente": "Caja",
+   "stagebox_in": 2,
+   "stagebox": "SD8",
+   "microfono_ref": "shure-sm57",
+   "tipo": "mic",
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 21,
+   "fuente": "Hi-hat",
+   "stagebox_in": 3,
+   "stagebox": "SD8",
+   "microfono_ref": "shure-pga57",
+   "tipo": "mic",
+   "notas": "modelo PGA por confirmar",
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 22,
+   "fuente": "Tom 1",
+   "stagebox_in": 4,
+   "stagebox": "SD8",
+   "microfono_ref": "shure-pga56",
+   "tipo": "mic",
+   "notas": "modelo PGA por confirmar",
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 23,
+   "fuente": "Tom 2",
+   "stagebox_in": 5,
+   "stagebox": "SD8",
+   "microfono_ref": "shure-pga56",
+   "tipo": "mic",
+   "notas": "modelo PGA por confirmar",
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 24,
+   "fuente": "Tom de piso",
+   "stagebox_in": 6,
+   "stagebox": "SD8",
+   "microfono_ref": "shure-pga56",
+   "tipo": "mic",
+   "notas": "modelo PGA por confirmar",
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 25,
+   "fuente": "Overhead L",
+   "stagebox_in": 7,
+   "stagebox": "SD8",
+   "microfono_ref": "rode-m3",
+   "tipo": "mic_condensador",
+   "phantom": true,
+   "grupo": "Bateria"
+  },
+  {
+   "ch": 26,
+   "fuente": "Overhead R",
+   "stagebox_in": 8,
+   "stagebox": "SD8",
+   "microfono_ref": "rode-m3",
+   "tipo": "mic_condensador",
+   "phantom": true,
+   "grupo": "Bateria"
+  }
+ ],
+ "amplificadores": [
+  {
+   "id": "AMP-SUB",
+   "ref": "crest-por-confirmar-2x500",
+   "cantidad": 1
+  }
+ ],
+ "altavoces": [
+  {
+   "id": "MAIN-L",
+   "ref": "jbl-eon615",
+   "rol": "main",
+   "cantidad": 1,
+   "pos_m": [
+    30.6,
+    6.0
+   ]
+  },
+  {
+   "id": "PEG-L",
+   "ref": "jbl-eon612",
+   "rol": "main",
+   "cantidad": 1,
+   "alimentado_desde": "MAIN-L",
+   "notas": "612 pegada a la 615",
+   "pos_m": [
+    28.2,
+    6.0
+   ]
+  },
+  {
+   "id": "LAT-L",
+   "ref": "jbl-eon612",
+   "rol": "out_fill",
+   "cantidad": 1,
+   "alimentado_desde": "PEG-L",
+   "notas": "612 lateral",
+   "pos_m": [
+    21.0,
+    6.0
+   ]
+  },
+  {
+   "id": "EXT-L",
+   "ref": "jbl-eon510",
+   "rol": "out_fill",
+   "cantidad": 1,
+   "alimentado_desde": "LAT-L",
+   "notas": "EON510 al extremo del local; 35 m del centro (mitad de 70 m, supuesto: sobre la pared del escenario) y 30 m de cable desde la caja anterior son estimados",
+   "distancia_a_principal_m": 35,
+   "cable_m": 30,
+   "pos_m": [
+    0.8,
+    6.0
+   ]
+  },
+  {
+   "id": "MAIN-R",
+   "ref": "jbl-eon615",
+   "rol": "main",
+   "cantidad": 1,
+   "pos_m": [
+    39.4,
+    6.0
+   ]
+  },
+  {
+   "id": "PEG-R",
+   "ref": "jbl-eon612",
+   "rol": "main",
+   "cantidad": 1,
+   "alimentado_desde": "MAIN-R",
+   "notas": "612 pegada a la 615",
+   "pos_m": [
+    41.8,
+    6.0
+   ]
+  },
+  {
+   "id": "LAT-R",
+   "ref": "jbl-eon612",
+   "rol": "out_fill",
+   "cantidad": 1,
+   "alimentado_desde": "PEG-R",
+   "notas": "612 lateral",
+   "pos_m": [
+    49.0,
+    6.0
+   ]
+  },
+  {
+   "id": "EXT-R",
+   "ref": "jbl-eon510",
+   "rol": "out_fill",
+   "cantidad": 1,
+   "alimentado_desde": "LAT-R",
+   "notas": "EON510 al extremo del local; 35 m del centro (mitad de 70 m, supuesto: sobre la pared del escenario) y 30 m de cable desde la caja anterior son estimados",
+   "distancia_a_principal_m": 35,
+   "cable_m": 30,
+   "pos_m": [
+    69.2,
+    6.0
+   ]
+  },
+  {
+   "id": "SUB-L",
+   "ref": "wharfedale-impact-x18b",
+   "rol": "sub",
+   "cantidad": 1,
+   "amplificador": "AMP-SUB",
+   "canales_usados": 1,
+   "cantidad_por_canal": 1,
+   "pos_m": [
+    33.0,
+    6.0
+   ]
+  },
+  {
+   "id": "SUB-R",
+   "ref": "wharfedale-impact-x18b",
+   "rol": "sub",
+   "cantidad": 1,
+   "amplificador": "AMP-SUB",
+   "canales_usados": 1,
+   "cantidad_por_canal": 1,
+   "pos_m": [
+    37.0,
+    6.0
+   ]
+  }
+ ],
+ "ups": [
+  {
+   "ref": "forza-ups-por-confirmar",
+   "modelo": "UPS Forza (X32 FOH)",
+   "cantidad": 1,
+   "notas": "alimenta la X32 FOH"
+  },
+  {
+   "ref": "forza-ups-por-confirmar",
+   "modelo": "UPS Forza (S32 escenario)",
+   "cantidad": 1,
+   "notas": "alimenta la S32"
+  }
+ ],
+ "enlaces": [
+  {
+   "origen": "X32 (FOH)",
+   "destino": "X32 Compact (transmision en vivo)",
+   "cable": "cat5e-rj45",
+   "longitud_m": 5,
+   "notas": "AES50 B de la FOH a la Compact; longitud provisional",
+   "fisico": false
+  },
+  {
+   "origen": "X32 (FOH)",
+   "destino": "X32 Compact (transmision en vivo)",
+   "cable": "cat5e-rj45",
+   "longitud_m": 5,
+   "notas": "AES50 B de la FOH a la Compact; longitud provisional",
+   "vista": "red"
+  },
+  {
+   "origen": "S32",
+   "destino": "SD8 (bateria)",
+   "cable": "cat5e-rj45",
+   "longitud_m": 10,
+   "notas": "AES50 B de la S32 a AES50 A de la SD8; longitud provisional",
+   "fisico": false
+  },
+  {
+   "origen": "S32",
+   "destino": "SD8 (bateria)",
+   "cable": "cat5e-rj45",
+   "longitud_m": 10,
+   "notas": "AES50 B de la S32 a AES50 A de la SD8; longitud provisional",
+   "vista": "red"
+  },
+  {
+   "vista": "potencia",
+   "origen": "Red electrica",
+   "destino": "UPS Forza (X32 FOH)",
+   "cable": "potencia-3x1.5-schuko",
+   "longitud_m": 10
+  },
+  {
+   "vista": "potencia",
+   "origen": "UPS Forza (X32 FOH)",
+   "destino": "X32 (FOH)",
+   "cable": "potencia-3x1.5-schuko",
+   "longitud_m": 2
+  },
+  {
+   "vista": "potencia",
+   "origen": "Red electrica",
+   "destino": "UPS Forza (S32 escenario)",
+   "cable": "potencia-3x1.5-schuko",
+   "longitud_m": 10
+  },
+  {
+   "vista": "potencia",
+   "origen": "UPS Forza (S32 escenario)",
+   "destino": "S32",
+   "cable": "potencia-3x1.5-schuko",
+   "longitud_m": 2
+  }
+ ],
+ "pendientes": [
+  "posiciones de cajas, escenario, pulpito y FOH en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m",
+  "medidas exactas del local y del escenario, y posicion de cada caja y de cada fuente (hoy solo hay medidas aproximadas)",
+  "supuestos de geometria a confirmar: escenario al centro del lado de 70 m, EXT sobre la pared del escenario, musicos a la izquierda del pulpito vista desde FOH",
+  "retardo de las EON510 de los extremos: hoy comparten salida por THRU, ver aviso (se necesita salida propia del S32 con retardo y confirmar en la X32 que esa salida admite retardo)",
+  "cantidad real de microfonos de percusion, bronces y vientos (hoy hay un canal por grupo)",
+  "modelos exactos: PGA de bateria, diadema Shure, receptor Sennheiser, amplificador Crest, amplificadores individuales de auriculares, fuente de 18 V y UPS Forza",
+  "senal que entrega la salida XLR 'loop thru' de las EON615/612 (la hoja oficial solo dice loop thru) y orden de la cadena por lado; la EON510 va al final y no necesita THRU",
+  "alimentacion electrica: acometida, circuitos y reparto por UPS (incluye alimentar las cajas de los extremos a 35 m del escenario)",
+  "longitudes reales de cable (S32 a FOH, subs, IEM, speakon, AES50, tramo hasta los extremos)",
+  "soporte de cada microfono y posicion en escenario"
+ ],
+ "accesorios": [
+  {
+   "modelo": "Fuente de 18 V para Aguilar Tone Hammer",
+   "cantidad": 1,
+   "notas": "el Tone Hammer opera a 18 V (pagina del fabricante); modelo de fuente por definir"
+  }
+ ]
+}

@@ -1,0 +1,839 @@
+{
+ "_meta": {
+  "categoria": "consolas",
+  "nota": "entradas = canales de entrada de la mesa (no solo preamps locales). verificar=true: cifra a contrastar con la configuracion/licencia concreta."
+ },
+ "items": [
+  {
+   "id": "digico-sd9",
+   "fabricante": "DiGiCo",
+   "modelo": "SD9",
+   "entradas": 48,
+   "buses": 24,
+   "fader_bank": 24,
+   "protocolos": [
+    "Optocore",
+    "AES/EBU",
+    "MADI",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "digico-sd12",
+   "fabricante": "DiGiCo",
+   "modelo": "SD12",
+   "entradas": 72,
+   "buses": 36,
+   "protocolos": [
+    "Optocore",
+    "AES/EBU",
+    "MADI",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "FOH",
+    "monitores"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "digico-sd7",
+   "fabricante": "DiGiCo",
+   "modelo": "SD7",
+   "entradas": 253,
+   "protocolos": [
+    "Optocore",
+    "MADI",
+    "AES/EBU",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "gira grande",
+    "festival"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "digico-quantum7",
+   "fabricante": "DiGiCo",
+   "modelo": "Quantum 7",
+   "entradas": 256,
+   "protocolos": [
+    "Optocore",
+    "MADI",
+    "AES/EBU",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "gira grande",
+    "festival"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "digico-s21",
+   "fabricante": "DiGiCo",
+   "modelo": "S21",
+   "entradas": 48,
+   "protocolos": [
+    "Optocore",
+    "AES/EBU",
+    "MADI"
+   ],
+   "usos": [
+    "concierto",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "digico-s31",
+   "fabricante": "DiGiCo",
+   "modelo": "S31",
+   "entradas": 48,
+   "protocolos": [
+    "Optocore",
+    "AES/EBU",
+    "MADI"
+   ],
+   "usos": [
+    "concierto",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "yamaha-cl1",
+   "fabricante": "Yamaha",
+   "modelo": "CL1",
+   "entradas": 48,
+   "buses": 24,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ]
+  },
+  {
+   "id": "yamaha-cl3",
+   "fabricante": "Yamaha",
+   "modelo": "CL3",
+   "entradas": 64,
+   "buses": 24,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ]
+  },
+  {
+   "id": "yamaha-cl5",
+   "fabricante": "Yamaha",
+   "modelo": "CL5",
+   "entradas": 72,
+   "buses": 24,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "concierto",
+    "gira",
+    "FOH"
+   ]
+  },
+  {
+   "id": "yamaha-ql1",
+   "fabricante": "Yamaha",
+   "modelo": "QL1",
+   "entradas": 32,
+   "buses": 16,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ]
+  },
+  {
+   "id": "yamaha-ql5",
+   "fabricante": "Yamaha",
+   "modelo": "QL5",
+   "entradas": 64,
+   "buses": 16,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ]
+  },
+  {
+   "id": "yamaha-tf1",
+   "fabricante": "Yamaha",
+   "modelo": "TF1",
+   "entradas": 40,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "club",
+    "iglesia",
+    "conferencia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "yamaha-tf3",
+   "fabricante": "Yamaha",
+   "modelo": "TF3",
+   "entradas": 40,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "club",
+    "iglesia",
+    "conferencia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "yamaha-tf5",
+   "fabricante": "Yamaha",
+   "modelo": "TF5",
+   "entradas": 40,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "club",
+    "iglesia",
+    "conferencia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "yamaha-rivage-pm7",
+   "fabricante": "Yamaha",
+   "modelo": "Rivage PM7",
+   "entradas": 144,
+   "protocolos": [
+    "TWINLANe",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "gira grande",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "yamaha-rivage-pm10",
+   "fabricante": "Yamaha",
+   "modelo": "Rivage PM10",
+   "entradas": 144,
+   "protocolos": [
+    "TWINLANe",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "gira grande",
+    "festival"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "avid-s6l-24c",
+   "fabricante": "Avid",
+   "modelo": "VENUE S6L-24C",
+   "entradas": 144,
+   "protocolos": [
+    "AVB",
+    "MADI",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "gira",
+    "festival",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "avid-s6l-32d",
+   "fabricante": "Avid",
+   "modelo": "VENUE S6L-32D",
+   "entradas": 192,
+   "protocolos": [
+    "AVB",
+    "MADI",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "gira",
+    "festival"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "avid-s3l-x",
+   "fabricante": "Avid",
+   "modelo": "VENUE S3L-X",
+   "entradas": 64,
+   "protocolos": [
+    "AVB",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "teatro",
+    "iglesia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-sq5",
+   "fabricante": "Allen & Heath",
+   "modelo": "SQ-5",
+   "entradas": 48,
+   "buses": 12,
+   "protocolos": [
+    "DX",
+    "Dante (opcional)",
+    "gigaACE"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-sq6",
+   "fabricante": "Allen & Heath",
+   "modelo": "SQ-6",
+   "entradas": 48,
+   "buses": 12,
+   "protocolos": [
+    "DX",
+    "Dante (opcional)",
+    "gigaACE"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-sq7",
+   "fabricante": "Allen & Heath",
+   "modelo": "SQ-7",
+   "entradas": 48,
+   "buses": 12,
+   "protocolos": [
+    "DX",
+    "Dante (opcional)",
+    "gigaACE"
+   ],
+   "usos": [
+    "concierto",
+    "FOH"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-avantis",
+   "fabricante": "Allen & Heath",
+   "modelo": "Avantis",
+   "entradas": 64,
+   "protocolos": [
+    "DX",
+    "Dante (opcional)",
+    "gigaACE"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-dlive-s3000",
+   "fabricante": "Allen & Heath",
+   "modelo": "dLive S3000",
+   "entradas": 128,
+   "protocolos": [
+    "gigaACE",
+    "Dante (opcional)",
+    "MADI"
+   ],
+   "usos": [
+    "gira",
+    "FOH",
+    "festival"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-dlive-s5000",
+   "fabricante": "Allen & Heath",
+   "modelo": "dLive S5000",
+   "entradas": 128,
+   "protocolos": [
+    "gigaACE",
+    "Dante (opcional)",
+    "MADI"
+   ],
+   "usos": [
+    "gira",
+    "FOH",
+    "festival"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-dlive-c2500",
+   "fabricante": "Allen & Heath",
+   "modelo": "dLive C2500",
+   "entradas": 128,
+   "protocolos": [
+    "gigaACE",
+    "Dante (opcional)",
+    "MADI"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-wing",
+   "fabricante": "Allen & Heath",
+   "modelo": "WING",
+   "entradas": 48,
+   "protocolos": [
+    "AES50",
+    "Dante (opcional)",
+    "MADI"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "midas-m32",
+   "fabricante": "Midas",
+   "modelo": "M32",
+   "entradas": 40,
+   "buses": 16,
+   "protocolos": [
+    "AES50",
+    "USB"
+   ],
+   "usos": [
+    "concierto",
+    "club",
+    "iglesia"
+   ]
+  },
+  {
+   "id": "midas-m32r",
+   "fabricante": "Midas",
+   "modelo": "M32R",
+   "entradas": 40,
+   "buses": 16,
+   "protocolos": [
+    "AES50",
+    "USB"
+   ],
+   "usos": [
+    "concierto",
+    "club",
+    "monitores"
+   ]
+  },
+  {
+   "id": "midas-pro1",
+   "fabricante": "Midas",
+   "modelo": "PRO1",
+   "entradas": 48,
+   "protocolos": [
+    "AES50",
+    "DL371"
+   ],
+   "usos": [
+    "concierto",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "midas-pro2",
+   "fabricante": "Midas",
+   "modelo": "PRO2",
+   "entradas": 64,
+   "protocolos": [
+    "AES50",
+    "DL371"
+   ],
+   "usos": [
+    "concierto",
+    "gira"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "midas-pro9",
+   "fabricante": "Midas",
+   "modelo": "PRO9",
+   "entradas": 96,
+   "protocolos": [
+    "AES50",
+    "DL371"
+   ],
+   "usos": [
+    "gira",
+    "FOH"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "behringer-x32",
+   "fabricante": "Behringer",
+   "modelo": "X32",
+   "entradas": 40,
+   "buses": 16,
+   "protocolos": [
+    "AES50",
+    "USB"
+   ],
+   "usos": [
+    "concierto",
+    "club",
+    "iglesia"
+   ],
+   "fuente_url": "https://www.behringer.com/en/products/0603-ACE",
+   "fecha_verificacion": "2026-12-02",
+   "puertos_aes50": 2,
+   "aes50_senales_por_puerto": 48,
+   "campos_verificados": [
+    "puertos_aes50"
+   ],
+   "notas": "2 puertos AES50 (Klark Teknik SuperMAC), 96 x 96 senales entre ambos; el resto de cifras no se han contrastado"
+  },
+  {
+   "id": "behringer-x32-compact",
+   "fabricante": "Behringer",
+   "modelo": "X32 Compact",
+   "entradas": 40,
+   "buses": 16,
+   "protocolos": [
+    "AES50",
+    "USB"
+   ],
+   "usos": [
+    "concierto",
+    "club",
+    "monitores"
+   ],
+   "fuente_url": "https://www.behringer.com/en/products/0603-AAB",
+   "fecha_verificacion": "2026-12-02",
+   "puertos_aes50": 2,
+   "aes50_senales_por_puerto": 48,
+   "campos_verificados": [
+    "puertos_aes50"
+   ],
+   "notas": "2 puertos AES50 (SuperMAC), 96 x 96 senales; el resto de cifras no se han contrastado"
+  },
+  {
+   "id": "behringer-x32-producer",
+   "fabricante": "Behringer",
+   "modelo": "X32 Producer",
+   "entradas": 40,
+   "buses": 16,
+   "protocolos": [
+    "AES50",
+    "USB"
+   ],
+   "usos": [
+    "club",
+    "iglesia"
+   ]
+  },
+  {
+   "id": "behringer-x32-rack",
+   "fabricante": "Behringer",
+   "modelo": "X32 Rack",
+   "entradas": 40,
+   "buses": 16,
+   "protocolos": [
+    "AES50",
+    "USB"
+   ],
+   "usos": [
+    "rack",
+    "monitores",
+    "instalacion"
+   ]
+  },
+  {
+   "id": "behringer-wing",
+   "fabricante": "Behringer",
+   "modelo": "WING",
+   "entradas": 48,
+   "protocolos": [
+    "AES50",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "soundcraft-si-impact",
+   "fabricante": "Soundcraft",
+   "modelo": "Si Impact",
+   "entradas": 40,
+   "protocolos": [
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "soundcraft-si-performer-3",
+   "fabricante": "Soundcraft",
+   "modelo": "Si Performer 3",
+   "entradas": 64,
+   "protocolos": [
+    "Dante (opcional)",
+    "MADI (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "soundcraft-vi3000",
+   "fabricante": "Soundcraft",
+   "modelo": "Vi3000",
+   "entradas": 96,
+   "protocolos": [
+    "MADI",
+    "Dante (opcional)"
+   ],
+   "usos": [
+    "concierto",
+    "gira"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "soundcraft-ui24r",
+   "fabricante": "Soundcraft",
+   "modelo": "Ui24R",
+   "entradas": 24,
+   "protocolos": [
+    "USB",
+    "WiFi"
+   ],
+   "usos": [
+    "rack con control remoto",
+    "conferencia",
+    "iglesia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "soundcraft-ui16",
+   "fabricante": "Soundcraft",
+   "modelo": "Ui16",
+   "entradas": 16,
+   "protocolos": [
+    "WiFi"
+   ],
+   "usos": [
+    "rack con control remoto",
+    "conferencia pequena"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "presonus-studiolive-32s",
+   "fabricante": "PreSonus",
+   "modelo": "StudioLive 32S",
+   "entradas": 32,
+   "protocolos": [
+    "AVB",
+    "USB"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "presonus-studiolive-64s",
+   "fabricante": "PreSonus",
+   "modelo": "StudioLive 64S",
+   "entradas": 64,
+   "protocolos": [
+    "AVB",
+    "USB"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "mackie-dl32r",
+   "fabricante": "Mackie",
+   "modelo": "DL32R",
+   "entradas": 32,
+   "protocolos": [
+    "WiFi",
+    "Thunderbolt"
+   ],
+   "usos": [
+    "rack con control remoto",
+    "iglesia",
+    "corporativo"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "mackie-dl16s",
+   "fabricante": "Mackie",
+   "modelo": "DL16S",
+   "entradas": 16,
+   "protocolos": [
+    "WiFi"
+   ],
+   "usos": [
+    "rack con control remoto",
+    "pequeno formato"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "behringer-xr18",
+   "fabricante": "Behringer",
+   "modelo": "XR18",
+   "entradas": 18,
+   "protocolos": [
+    "USB",
+    "WiFi"
+   ],
+   "usos": [
+    "rack con control remoto",
+    "conferencia pequena",
+    "monitores"
+   ]
+  },
+  {
+   "id": "behringer-xr12",
+   "fabricante": "Behringer",
+   "modelo": "XR12",
+   "entradas": 12,
+   "protocolos": [
+    "USB",
+    "WiFi"
+   ],
+   "usos": [
+    "rack con control remoto",
+    "conferencia pequena"
+   ]
+  },
+  {
+   "id": "generico-analogica-16",
+   "fabricante": "Generico",
+   "modelo": "Consola analogica 16 canales",
+   "entradas": 16,
+   "protocolos": [
+    "analogico"
+   ],
+   "usos": [
+    "conferencia pequena",
+    "bar",
+    "ensayo"
+   ]
+  },
+  {
+   "id": "generico-analogica-32",
+   "fabricante": "Generico",
+   "modelo": "Consola analogica 32 canales",
+   "entradas": 32,
+   "protocolos": [
+    "analogico"
+   ],
+   "usos": [
+    "concierto pequeno",
+    "iglesia"
+   ]
+  },
+  {
+   "id": "generico-digital-48",
+   "fabricante": "Generico",
+   "modelo": "Consola digital 48 canales",
+   "entradas": 48,
+   "protocolos": [
+    "Dante"
+   ],
+   "usos": [
+    "concierto",
+    "iglesia",
+    "corporativo"
+   ]
+  },
+  {
+   "id": "generico-digital-96",
+   "fabricante": "Generico",
+   "modelo": "Consola digital 96 canales",
+   "entradas": 96,
+   "protocolos": [
+    "Dante",
+    "MADI"
+   ],
+   "usos": [
+    "gira",
+    "festival"
+   ]
+  }
+ ]
+}

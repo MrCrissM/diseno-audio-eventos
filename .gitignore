@@ -1,0 +1,20 @@
+
+# graphify-axet
+.graphify/
+
+# video renderer deps
+tools/video/node_modules/
+
+# local TTS (entorno y modelos, se regeneran con tools/tts/instalar.py)
+tools/tts/.venv/
+tools/tts/models/
+_voces/
+tools/video/dist/
+_t3d/
+
+# salidas pesadas regenerables (los MP4 se publican desde docs_site/)
+proyectos/**/narracion/
+proyectos/**/*.wav
+proyectos/**/*.mp4
+.pytest_cache/
+__pycache__/

@@ -1,0 +1,22 @@
+{
+  "_meta": {"categoria": "redes", "nota": "Protocolos y equipos de red de audio. Limites orientativos; verificar con el fabricante."},
+  "items": [
+    {"id": "dante", "modelo": "Dante (Audinate)", "medio": "CAT5e/CAT6 o fibra", "canales_max_1g": 512, "latencia_min_ms": 0.15, "distancia_cobre_m": 100, "usos": ["consolas", "stageboxes", "amplificadores", "instalacion"], "notas": "red Gigabit dedicada; 100 Mb solo hasta 48 canales a 48 kHz"},
+    {"id": "avb-milan", "modelo": "AVB / Milan", "medio": "CAT5e/CAT6 o fibra", "canales_max_1g": 128, "latencia_min_ms": 0.25, "distancia_cobre_m": 100, "usos": ["consolas", "stageboxes", "instalacion"], "notas": "requiere switches compatibles con AVB"},
+    {"id": "aes50", "modelo": "AES50", "medio": "CAT5e apantallado", "canales_max": 48, "latencia_min_ms": 0.0625, "distancia_cobre_m": 100, "usos": ["consolas Midas/Behringer", "stageboxes"], "notas": "punto a punto; no usa switches estandar"},
+    {"id": "madi", "modelo": "MADI (AES10)", "medio": "coaxial BNC o fibra", "canales_max": 64, "latencia_min_ms": 0.1, "distancia_cobre_m": 100, "usos": ["consolas", "grabacion"], "notas": "64 canales a 48 kHz por enlace"},
+    {"id": "optocore", "modelo": "Optocore", "medio": "fibra", "canales_max": 512, "usos": ["consolas DiGiCo", "stageboxes"], "notas": "red en anillo; redundancia nativa"},
+    {"id": "gigaace", "modelo": "gigaACE", "medio": "CAT5e/CAT6", "canales_max": 128, "usos": ["consolas Allen & Heath dLive"], "notas": "punto a punto"},
+    {"id": "dx-link", "modelo": "DX Link", "medio": "CAT5e/CAT6", "canales_max": 128, "usos": ["consolas Allen & Heath SQ/Avantis"], "notas": "punto a punto"},
+    {"id": "twinlane", "modelo": "TWINLANe", "medio": "CAT5e o fibra", "canales_max": 400, "usos": ["consolas Yamaha Rivage"], "notas": "red en anillo"},
+    {"id": "ravenna-aes67", "modelo": "RAVENNA / AES67", "medio": "CAT5e/CAT6 o fibra", "canales_max": 128, "usos": ["interoperabilidad entre fabricantes", "broadcast"], "notas": "AES67 permite interoperar con Dante"},
+    {"id": "q-lan", "modelo": "Q-LAN (QSC)", "medio": "CAT5e/CAT6 o fibra", "canales_max": 512, "usos": ["instalacion", "conferencia"], "notas": "QoS requerido"},
+    {"id": "cobranet", "modelo": "CobraNet", "medio": "CAT5e", "canales_max": 64, "usos": ["instalaciones antiguas"], "notas": "heredado"},
+    {"id": "blu-link", "modelo": "BLU link (BSS)", "medio": "CAT5e", "canales_max": 256, "usos": ["instalacion con BSS"], "notas": "punto a punto"},
+    {"id": "switch-gigabit-gestionado", "modelo": "Switch Gigabit gestionado (audio)", "medio": "CAT5e/CAT6", "usos": ["Dante", "AVB", "Q-LAN"], "notas": "con QoS, IGMP snooping y EEE desactivado"},
+    {"id": "switch-poe", "modelo": "Switch PoE gestionado", "medio": "CAT5e/CAT6", "usos": ["microfonos de techo PoE", "paneles de control"], "notas": "presupuesto PoE segun dispositivos"},
+    {"id": "router-wifi", "modelo": "Router WiFi (control remoto)", "medio": "WiFi/Ethernet", "usos": ["control remoto de consola y DSP"], "notas": "red separada de la de audio"},
+    {"id": "conversor-fibra", "modelo": "Conversor cobre-fibra / SFP", "medio": "fibra", "usos": ["enlace entre stage y FOH", "distancias largas"]},
+    {"id": "word-clock", "modelo": "Word clock / reloj maestro", "medio": "BNC 75 ohm", "usos": ["sincronizacion de consolas, interfaces y conversores"]}
+  ]
+}

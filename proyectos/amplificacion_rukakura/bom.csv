@@ -1,0 +1,37 @@
+Categoria,Descripcion,Cantidad,Unidad,Notas
+Microfono,RODE M3,5,ud,
+Microfono,Sennheiser ew 100 G3 (mano),1,ud,
+Microfono,Shure GLX-D con diadema,1,ud,
+Microfono,Shure PGA52,1,ud,
+Microfono,Shure PGA56,3,ud,
+Microfono,Shure PGA57,1,ud,
+Microfono,Shure SM57,2,ud,
+Microfono,Shure SM58,5,ud,
+DI,Aguilar Tone Hammer,1,ud,
+DI,Generico DI pasiva,6,ud,
+Consola,X32 (FOH),1,ud,
+Consola,X32 Compact (transmision en vivo),1,ud,recibe copia de la X32 FOH por AES50 B
+Stagebox,S32,1,ud,
+Stagebox,SD8 (bateria),1,ud,enlace AES50 desde S32 B
+Amplificador de auriculares,Behringer HA8000,1,ud,8 mezclas
+Amplificador de auriculares,Amplificador de auriculares individual (modelo por confirmar),2,ud,1 mezcla cada uno
+UPS,UPS Forza (X32 FOH),1,ud,alimenta la X32 FOH
+UPS,UPS Forza (S32 escenario),1,ud,alimenta la S32
+Accesorio,Fuente de 18 V para Aguilar Tone Hammer,1,ud,el Tone Hammer opera a 18 V (pagina del fabricante); modelo de fuente por definir
+Amplificador,Crest Audio Crest 2 canales (modelo por confirmar),1,ud,AMP-SUB
+Altavoz,JBL EON615 (autoamplificado),1,ud,MAIN-L (main)
+Altavoz,JBL EON612 (autoamplificado),1,ud,PEG-L (main)
+Altavoz,JBL EON612 (autoamplificado),1,ud,LAT-L (out_fill)
+Altavoz,JBL EON510 (autoamplificado),1,ud,EXT-L (out_fill)
+Altavoz,JBL EON615 (autoamplificado),1,ud,MAIN-R (main)
+Altavoz,JBL EON612 (autoamplificado),1,ud,PEG-R (main)
+Altavoz,JBL EON612 (autoamplificado),1,ud,LAT-R (out_fill)
+Altavoz,JBL EON510 (autoamplificado),1,ud,EXT-R (out_fill)
+Altavoz,Wharfedale Pro Impact X18B (sub pasivo),1,ud,SUB-L (sub)
+Altavoz,Wharfedale Pro Impact X18B (sub pasivo),1,ud,SUB-R (sub)
+Cable,"Alimentacion 3x1,5 mm2 Schuko-IEC",4,ud,24 m en total
+Cable,"Altavoz 2x2,5 mm2 con Speakon NL2",2,ud,30 m en total
+Cable,CAT5e RJ45,3,ud,40 m en total
+Cable,Cable instrumento TS-TS,7,ud,14 m en total
+Cable,Cable linea TRS-XLR balanceado,10,ud,100 m en total
+Cable,Cable microfono XLR3-XLR3 balanceado,36,ud,390 m en total

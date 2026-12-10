@@ -1,0 +1,541 @@
+{
+ "_meta": {
+  "categoria": "inalambricos",
+  "nota": "Micros inalambricos de mano, petaca y sistemas de distribucion de antena. Bandas orientativas; coordinar y autorizar frecuencias segun normativa local."
+ },
+ "items": [
+  {
+   "id": "shure-qlxd24-sm58",
+   "fabricante": "Shure",
+   "modelo": "QLX-D24/SM58",
+   "tipo": "mano",
+   "capsula": "SM58",
+   "banda_mhz": "470-698",
+   "canales_max_banda": 17,
+   "verificar": true
+  },
+  {
+   "id": "shure-qlxd14-wl93",
+   "fabricante": "Shure",
+   "modelo": "QLX-D14/93",
+   "tipo": "petaca",
+   "capsula": "WL93",
+   "banda_mhz": "470-698",
+   "canales_max_banda": 17,
+   "verificar": true
+  },
+  {
+   "id": "shure-qlxd24-beta58",
+   "fabricante": "Shure",
+   "modelo": "QLX-D24/B58",
+   "tipo": "mano",
+   "capsula": "Beta 58A",
+   "banda_mhz": "470-698",
+   "canales_max_banda": 17,
+   "verificar": true
+  },
+  {
+   "id": "shure-ulxd24-sm58",
+   "fabricante": "Shure",
+   "modelo": "ULX-D24/SM58",
+   "tipo": "mano",
+   "capsula": "SM58",
+   "banda_mhz": "470-698",
+   "canales_max_banda": 17,
+   "verificar": true
+  },
+  {
+   "id": "shure-ulxd14-wl185",
+   "fabricante": "Shure",
+   "modelo": "ULX-D14/85",
+   "tipo": "petaca",
+   "capsula": "WL185",
+   "banda_mhz": "470-698",
+   "canales_max_banda": 17,
+   "verificar": true
+  },
+  {
+   "id": "shure-axient-ad4d",
+   "fabricante": "Shure",
+   "modelo": "Axient Digital AD4D",
+   "tipo": "receptor",
+   "banda_mhz": "470-698",
+   "canales_max_banda": 17,
+   "verificar": true,
+   "notas": "receptor doble; axient"
+  },
+  {
+   "id": "shure-axient-ad2-ksm9",
+   "fabricante": "Shure",
+   "modelo": "Axient Digital AD2/KSM9",
+   "tipo": "mano",
+   "capsula": "KSM9",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "shure-slxd24-sm58",
+   "fabricante": "Shure",
+   "modelo": "SLX-D24/SM58",
+   "tipo": "mano",
+   "capsula": "SM58",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "shure-blx24-sm58",
+   "fabricante": "Shure",
+   "modelo": "BLX24/SM58",
+   "tipo": "mano",
+   "capsula": "SM58",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "shure-ulxp24-p24",
+   "fabricante": "Shure",
+   "modelo": "ULX-P24",
+   "tipo": "mano",
+   "capsula": "SM58",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-d-sk",
+   "fabricante": "Sennheiser",
+   "modelo": "EW-D SK (petaca)",
+   "tipo": "petaca",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-d-skm-s",
+   "fabricante": "Sennheiser",
+   "modelo": "EW-D SKM-S (mano)",
+   "tipo": "mano",
+   "capsula": "evolution",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-dx-skm",
+   "fabricante": "Sennheiser",
+   "modelo": "EW-DX SKM (mano)",
+   "tipo": "mano",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-dx-sk",
+   "fabricante": "Sennheiser",
+   "modelo": "EW-DX SK (petaca)",
+   "tipo": "petaca",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-100-g4",
+   "fabricante": "Sennheiser",
+   "modelo": "ew 100 G4",
+   "tipo": "mano",
+   "banda_mhz": "470-865 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-500-g4",
+   "fabricante": "Sennheiser",
+   "modelo": "ew 500 G4",
+   "tipo": "mano",
+   "banda_mhz": "470-865 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-skm-6000",
+   "fabricante": "Sennheiser",
+   "modelo": "SKM 6000",
+   "tipo": "mano",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-skm-9000",
+   "fabricante": "Sennheiser",
+   "modelo": "SKM 9000",
+   "tipo": "mano",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-sk-6000",
+   "fabricante": "Sennheiser",
+   "modelo": "SK 6000",
+   "tipo": "petaca",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-sk-9000",
+   "fabricante": "Sennheiser",
+   "modelo": "SK 9000",
+   "tipo": "petaca",
+   "banda_mhz": "470-1075 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "audio-technica-atw-3212",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATW-3212 (3000 Series)",
+   "tipo": "mano",
+   "banda_mhz": "470-860 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "audio-technica-atw-1102",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATW-1102 (System 10)",
+   "tipo": "mano",
+   "banda_mhz": "2400-2483",
+   "verificar": true
+  },
+  {
+   "id": "audio-technica-atw-3141",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATW-3141 (3000 Series)",
+   "tipo": "petaca",
+   "banda_mhz": "470-860 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "audio-technica-serie-5000",
+   "fabricante": "Audio-Technica",
+   "modelo": "Serie 5000",
+   "tipo": "mano",
+   "banda_mhz": "470-870 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "audio-technica-atw-r5200",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATW-R5200",
+   "tipo": "receptor",
+   "banda_mhz": "470-870 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "lectrosonics-dcr822",
+   "fabricante": "Lectrosonics",
+   "modelo": "DCR822",
+   "tipo": "receptor",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "lectrosonics-dsr",
+   "fabricante": "Lectrosonics",
+   "modelo": "DSR (receptor)",
+   "tipo": "receptor",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "lectrosonics-ucr411a",
+   "fabricante": "Lectrosonics",
+   "modelo": "UCR411A (receptor)",
+   "tipo": "receptor",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "lectrosonics-lt",
+   "fabricante": "Lectrosonics",
+   "modelo": "LT (transmisor petaca)",
+   "tipo": "petaca",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "wisycom-mcr42",
+   "fabricante": "Wisycom",
+   "modelo": "MCR42",
+   "tipo": "receptor",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "wisycom-mtp40s",
+   "fabricante": "Wisycom",
+   "modelo": "MTP40S",
+   "tipo": "petaca",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "wisycom-mth400",
+   "fabricante": "Wisycom",
+   "modelo": "MTH400",
+   "tipo": "mano",
+   "banda_mhz": "470-698 (segun banda)",
+   "verificar": true
+  },
+  {
+   "id": "akg-dms800",
+   "fabricante": "AKG",
+   "modelo": "DMS800",
+   "tipo": "receptor",
+   "banda_mhz": "2400-2483",
+   "verificar": true
+  },
+  {
+   "id": "akg-dms300",
+   "fabricante": "AKG",
+   "modelo": "DMS300",
+   "tipo": "receptor",
+   "banda_mhz": "2400-2483",
+   "verificar": true
+  },
+  {
+   "id": "akg-wms40-pro",
+   "fabricante": "AKG",
+   "modelo": "WMS40 Pro",
+   "tipo": "mano",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "akg-wms470",
+   "fabricante": "AKG",
+   "modelo": "WMS470",
+   "tipo": "mano",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "akg-dms100",
+   "fabricante": "AKG",
+   "modelo": "DMS100",
+   "tipo": "mano",
+   "banda_mhz": "2400-2483",
+   "verificar": true
+  },
+  {
+   "id": "electrovoice-re3",
+   "fabricante": "Electro-Voice",
+   "modelo": "RE3-ND86",
+   "tipo": "mano",
+   "capsula": "ND86",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "electrovoice-re3-bpgc",
+   "fabricante": "Electro-Voice",
+   "modelo": "RE3-BPGC",
+   "tipo": "petaca",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "electrovoice-re3-nd96",
+   "fabricante": "Electro-Voice",
+   "modelo": "RE3-ND96",
+   "tipo": "mano",
+   "capsula": "ND96",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "electrovoice-r300-hd",
+   "fabricante": "Electro-Voice",
+   "modelo": "R300-HD",
+   "tipo": "mano",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "electrovoice-r300-e",
+   "fabricante": "Electro-Voice",
+   "modelo": "R300-E",
+   "tipo": "mano",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "mipro-act-818",
+   "fabricante": "MIPRO",
+   "modelo": "ACT-818",
+   "tipo": "receptor",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "mipro-act-72",
+   "fabricante": "MIPRO",
+   "modelo": "ACT-72",
+   "tipo": "receptor",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "mipro-act-707",
+   "fabricante": "MIPRO",
+   "modelo": "ACT-707",
+   "tipo": "receptor",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "mipro-act-30",
+   "fabricante": "MIPRO",
+   "modelo": "ACT-30",
+   "tipo": "mano",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "mipro-act-70",
+   "fabricante": "MIPRO",
+   "modelo": "ACT-70",
+   "tipo": "mano",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "shure-ua844",
+   "fabricante": "Shure",
+   "modelo": "UA844+SWB (distribucion de antena)",
+   "tipo": "distribucion_antena",
+   "banda_mhz": "470-1100",
+   "notas": "reparte antena a 4 receptores y alimenta antenas activas",
+   "verificar": true
+  },
+  {
+   "id": "shure-ua845",
+   "fabricante": "Shure",
+   "modelo": "UA845 (distribucion de antena)",
+   "tipo": "distribucion_antena",
+   "banda_mhz": "470-1100",
+   "verificar": true
+  },
+  {
+   "id": "shure-ua874",
+   "fabricante": "Shure",
+   "modelo": "UA874 (antena activa direccional)",
+   "tipo": "antena",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "shure-ua860",
+   "fabricante": "Shure",
+   "modelo": "UA860 (antena omni)",
+   "tipo": "antena",
+   "banda_mhz": "470-698",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-a5000-cp",
+   "fabricante": "Sennheiser",
+   "modelo": "A 5000-CP (antena helicoidal pasiva)",
+   "tipo": "antena",
+   "banda_mhz": "470-1075",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-a-2003",
+   "fabricante": "Sennheiser",
+   "modelo": "A 2003-UHF (antena direccional pasiva)",
+   "tipo": "antena",
+   "banda_mhz": "470-1075",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-asa-214",
+   "fabricante": "Sennheiser",
+   "modelo": "ASA 214 (distribucion de antena)",
+   "tipo": "distribucion_antena",
+   "banda_mhz": "470-1075",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-asa-3000",
+   "fabricante": "Sennheiser",
+   "modelo": "ASA 3000 (distribucion de antena)",
+   "tipo": "distribucion_antena",
+   "banda_mhz": "470-1075",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-a-1031-u",
+   "fabricante": "Sennheiser",
+   "modelo": "A 1031-U (antena omni)",
+   "tipo": "antena",
+   "banda_mhz": "470-1075",
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-aw-2",
+   "fabricante": "Sennheiser",
+   "modelo": "AW 2 (antena)",
+   "tipo": "antena",
+   "banda_mhz": "470-1075",
+   "verificar": true
+  },
+  {
+   "id": "generico-antena-paddle",
+   "fabricante": "Generico",
+   "modelo": "Antena paddle direccional",
+   "tipo": "antena",
+   "banda_mhz": "470-698",
+   "notas": "orientar hacia escenario; mantener linea de vista"
+  },
+  {
+   "id": "generico-antena-helicoidal",
+   "fabricante": "Generico",
+   "modelo": "Antena helicoidal circular",
+   "tipo": "antena",
+   "banda_mhz": "470-698",
+   "notas": "para escenarios con movimiento"
+  },
+  {
+   "id": "generico-antena-omni",
+   "fabricante": "Generico",
+   "modelo": "Antena omni de varilla",
+   "tipo": "antena",
+   "banda_mhz": "470-698",
+   "notas": "uso en sala pequena"
+  },
+  {
+   "id": "generico-combinador-iem",
+   "fabricante": "Generico",
+   "modelo": "Combinador de transmisores IEM",
+   "tipo": "combinador",
+   "notas": "combina transmisores IEM en una antena"
+  },
+  {
+   "id": "generico-rack-rf",
+   "fabricante": "Generico",
+   "modelo": "Rack RF inalambricos 4 canales",
+   "tipo": "rack",
+   "notas": "receptor + distribucion de antena"
+  },
+  {
+   "id": "sennheiser-ew100-g3-mano",
+   "fabricante": "Sennheiser",
+   "modelo": "ew 100 G3 (mano)",
+   "tipo": "mano",
+   "banda_mhz": "segun banda (A1 470-516)",
+   "verificar": true,
+   "notas": "salida de receptor: conectores por confirmar"
+  },
+  {
+   "id": "shure-glxd14-diadema",
+   "fabricante": "Shure",
+   "modelo": "GLX-D14 con diadema",
+   "tipo": "petaca",
+   "capsula": "diadema (modelo por confirmar)",
+   "banda_mhz": "2400-2483",
+   "verificar": true,
+   "notas": "salida de receptor y modelo de diadema por confirmar"
+  }
+ ]
+}

@@ -1,0 +1,12 @@
+{
+  "name": "audiodesign-video",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Renderizador de video del proyecto (captura cuadro a cuadro con Chromium y codifica con ffmpeg)",
+  "type": "module",
+  "dependencies": {
+    "esbuild": "^0.28.2",
+    "playwright-core": "1.60.0",
+    "three": "^0.187.0"
+  }
+}

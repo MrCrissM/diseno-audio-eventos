@@ -1,0 +1,335 @@
+{
+ "_meta": {
+  "categoria": "procesadores",
+  "nota": "DSP / controladores de sistema. Entradas/salidas orientativas; verificar contra el fabricante."
+ },
+ "items": [
+  {
+   "id": "generico-dsp-2x4",
+   "fabricante": "Generico",
+   "modelo": "DSP 2 in / 4 out",
+   "entradas": 2,
+   "salidas": 4,
+   "usos": [
+    "crossover",
+    "limitador",
+    "alineacion"
+   ]
+  },
+  {
+   "id": "generico-dsp-4x8",
+   "fabricante": "Generico",
+   "modelo": "DSP 4 in / 8 out",
+   "entradas": 4,
+   "salidas": 8,
+   "usos": [
+    "sistema main + sub + fills"
+   ]
+  },
+  {
+   "id": "generico-dsp-8x16",
+   "fabricante": "Generico",
+   "modelo": "DSP 8 in / 16 out",
+   "entradas": 8,
+   "salidas": 16,
+   "usos": [
+    "sistema grande con zonas"
+   ]
+  },
+  {
+   "id": "generico-dsp-dante-16x16",
+   "fabricante": "Generico",
+   "modelo": "DSP Dante 16x16",
+   "entradas": 16,
+   "salidas": 16,
+   "protocolo": "Dante",
+   "usos": [
+    "instalacion",
+    "conferencia"
+   ]
+  },
+  {
+   "id": "dbx-driverack-pa2",
+   "fabricante": "dbx",
+   "modelo": "DriveRack PA2",
+   "entradas": 2,
+   "salidas": 6,
+   "usos": [
+    "procesador de PA",
+    "crossover",
+    "ecualizacion"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "dbx-driverack-venu360",
+   "fabricante": "dbx",
+   "modelo": "DriveRack VENU360",
+   "entradas": 2,
+   "salidas": 6,
+   "usos": [
+    "procesador de PA"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "dbx-driverack-4800",
+   "fabricante": "dbx",
+   "modelo": "DriveRack 4800",
+   "entradas": 4,
+   "salidas": 8,
+   "protocolo": "BLU link",
+   "usos": [
+    "procesador de sistema"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "xilica-solaro-fr1",
+   "fabricante": "Xilica",
+   "modelo": "Solaro FR1",
+   "entradas": 8,
+   "salidas": 8,
+   "protocolo": "Dante",
+   "usos": [
+    "instalacion",
+    "conferencia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "biamp-tesira-forte-ci",
+   "fabricante": "Biamp",
+   "modelo": "TesiraFORTE CI",
+   "entradas": 12,
+   "salidas": 8,
+   "protocolo": "AVB",
+   "usos": [
+    "conferencia",
+    "AEC"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "biamp-tesira-forte-ai",
+   "fabricante": "Biamp",
+   "modelo": "TesiraFORTE AI",
+   "entradas": 12,
+   "salidas": 8,
+   "protocolo": "AVB",
+   "usos": [
+    "conferencia",
+    "AEC"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "qsc-core-110f",
+   "fabricante": "QSC",
+   "modelo": "Core 110f",
+   "entradas": 8,
+   "salidas": 8,
+   "protocolo": "Q-LAN",
+   "usos": [
+    "conferencia",
+    "instalacion",
+    "AEC"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "qsc-core-nano",
+   "fabricante": "QSC",
+   "modelo": "Core Nano",
+   "entradas": 8,
+   "salidas": 8,
+   "protocolo": "Q-LAN",
+   "usos": [
+    "conferencia",
+    "AEC"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "symetrix-solus-nx-4x4",
+   "fabricante": "Symetrix",
+   "modelo": "Solus NX 4x4",
+   "entradas": 4,
+   "salidas": 4,
+   "usos": [
+    "conferencia",
+    "instalacion"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "symetrix-edge",
+   "fabricante": "Symetrix",
+   "modelo": "Edge",
+   "entradas": 12,
+   "salidas": 8,
+   "usos": [
+    "instalacion",
+    "conferencia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "bss-blu-806",
+   "fabricante": "BSS Audio",
+   "modelo": "Soundweb London BLU-806",
+   "entradas": 8,
+   "salidas": 8,
+   "protocolo": "BLU link",
+   "usos": [
+    "instalacion",
+    "conferencia"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "bss-blu-160",
+   "fabricante": "BSS Audio",
+   "modelo": "BLU-160",
+   "entradas": 16,
+   "salidas": 16,
+   "protocolo": "BLU link",
+   "usos": [
+    "instalacion grande"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "klark-dn9344",
+   "fabricante": "Klark Teknik",
+   "modelo": "DN9344",
+   "entradas": 4,
+   "salidas": 4,
+   "usos": [
+    "procesador de sistema"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "meyer-galileo-galaxy-408",
+   "fabricante": "Meyer Sound",
+   "modelo": "Galileo GALAXY 408",
+   "entradas": 8,
+   "salidas": 8,
+   "usos": [
+    "procesador de sistema Meyer"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "meyer-galileo-galaxy-816",
+   "fabricante": "Meyer Sound",
+   "modelo": "Galileo GALAXY 816",
+   "entradas": 8,
+   "salidas": 16,
+   "usos": [
+    "procesador de sistema Meyer"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "lacoustics-p1",
+   "fabricante": "L-Acoustics",
+   "modelo": "P1",
+   "entradas": 8,
+   "salidas": 8,
+   "protocolo": "AVB / AES/EBU / Milan",
+   "usos": [
+    "procesador de sistema L-Acoustics",
+    "analizador"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "labgruppen-lake-lm44",
+   "fabricante": "Lab.gruppen",
+   "modelo": "Lake LM 44",
+   "entradas": 4,
+   "salidas": 4,
+   "protocolo": "AES/EBU / Dante",
+   "usos": [
+    "procesador de sistema"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "labgruppen-lake-lm26",
+   "fabricante": "Lab.gruppen",
+   "modelo": "Lake LM 26",
+   "entradas": 2,
+   "salidas": 6,
+   "protocolo": "AES/EBU",
+   "usos": [
+    "procesador de sistema"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "dbaudio-ds100",
+   "fabricante": "d&b audiotechnik",
+   "modelo": "DS100 (Soundscape)",
+   "entradas": 64,
+   "salidas": 64,
+   "protocolo": "Dante / AES70",
+   "usos": [
+    "audio inmersivo",
+    "matriz"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "dbaudio-ds10",
+   "fabricante": "d&b audiotechnik",
+   "modelo": "DS10 (Audio Network Bridge)",
+   "entradas": 2,
+   "salidas": 2,
+   "protocolo": "Dante / AES/EBU",
+   "usos": [
+    "convertidor AES3 a Dante para amplificadores d&b"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "meyer-galileo-callisto",
+   "fabricante": "Meyer Sound",
+   "modelo": "Galileo Callisto",
+   "entradas": 8,
+   "salidas": 8,
+   "protocolo": "AES/EBU / Milan",
+   "usos": [
+    "procesador de sistema Meyer"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "nexo-nxamp-4x4",
+   "fabricante": "Nexo",
+   "modelo": "NXAMP4x4",
+   "entradas": 4,
+   "salidas": 4,
+   "protocolo": "Dante (opcional) / AES/EBU",
+   "usos": [
+    "amplificador y controlador Nexo"
+   ],
+   "verificar": true,
+   "notas": "incluye amplificador: ver tambien amplificadores"
+  },
+  {
+   "id": "martin-audio-ik42",
+   "fabricante": "Martin Audio",
+   "modelo": "iKON iK42",
+   "entradas": 4,
+   "salidas": 4,
+   "protocolo": "VNet",
+   "usos": [
+    "amplificador y controlador Martin Audio"
+   ],
+   "verificar": true
+  }
+ ]
+}

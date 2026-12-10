@@ -1,0 +1,22 @@
+```mermaid
+flowchart LR
+    CH1_Bombo_in["CH1 Bombo in"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_1["Stagebox 32/16 IN 1"]
+    CH2_Bombo_out["CH2 Bombo out"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_2["Stagebox 32/16 IN 2"]
+    CH3_Caja["CH3 Caja"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_3["Stagebox 32/16 IN 3"]
+    CH4_OH_L["CH4 OH L"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_4["Stagebox 32/16 IN 4"]
+    CH5_OH_R["CH5 OH R"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_5["Stagebox 32/16 IN 5"]
+    CH6_Bajo_DI["CH6 Bajo DI"] -->|"instrumento-ts, 2 m"| Radial_JDI__CH6_["Radial JDI (CH6)"]
+    Radial_JDI__CH6_["Radial JDI (CH6)"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_6["Stagebox 32/16 IN 6"]
+    CH7_Guitarra["CH7 Guitarra"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_7["Stagebox 32/16 IN 7"]
+    CH8_Voz_principal["CH8 Voz principal"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_8["Stagebox 32/16 IN 8"]
+    CH9_Coro_1["CH9 Coro 1"] -->|"mic-xlr-balanceado, 10 m"| Stagebox_32_16_IN_9["Stagebox 32/16 IN 9"]
+    Stagebox_32_16["Stagebox 32/16"] -->|"cat6-ethercon, 50 m"| Digico_SD9__FOH_["Digico SD9 (FOH)"]
+    Digico_SD9__FOH_["Digico SD9 (FOH)"] -->|"aes-ebu-xlr, 5 m"| Procesador___DSP["Procesador / DSP"]
+    Procesador___DSP["Procesador / DSP"] -->|"mic-xlr-balanceado x4, 5 m"| AMP_MAIN["AMP-MAIN"]
+    Procesador___DSP["Procesador / DSP"] -->|"mic-xlr-balanceado x2, 5 m"| AMP_SUB["AMP-SUB"]
+    Procesador___DSP["Procesador / DSP"] -->|"mic-xlr-balanceado x4, 5 m"| AMP_MON["AMP-MON"]
+    AMP_MAIN["AMP-MAIN"] -->|"altavoz-8x4-nl8, 30 m"| MAIN_L__Line_array_8_cajas_["MAIN-L (Line array 8 cajas)"]
+    AMP_SUB["AMP-SUB"] -->|"altavoz-4x6-nl4, 25 m"| SUB_L__Sub_18___doble_["SUB-L (Sub 18'' doble)"]
+    AMP_MON["AMP-MON"] -->|"altavoz-2x2.5-nl2, 15 m"| FF_1__Front_fill_compacto_["FF-1 (Front fill compacto)"]
+    AMP_MON["AMP-MON"] -->|"altavoz-8x2.5-nl8, 15 m"| WEDGE_1__Wedge_12___["WEDGE-1 (Wedge 12'')"]
+```

@@ -1,0 +1,505 @@
+{
+ "_meta": {
+  "categoria": "di",
+  "nota": "Cajas de inyeccion directa y aisladores. Datos orientativos; contrastar con el fabricante."
+ },
+ "items": [
+  {
+   "id": "radial-jdi",
+   "fabricante": "Radial",
+   "modelo": "JDI",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados",
+    "guitarra acustica",
+    "ordenador"
+   ],
+   "notas": "pasiva con transformador Jensen"
+  },
+  {
+   "id": "radial-jdv",
+   "fabricante": "Radial",
+   "modelo": "JDV Mk5",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "guitarra acustica",
+    "teclados"
+   ],
+   "notas": "activa con transformador Jensen"
+  },
+  {
+   "id": "radial-jdi-duplex",
+   "fabricante": "Radial",
+   "modelo": "JDI Duplex",
+   "activo": false,
+   "phantom": false,
+   "entradas": "2 x 1/4\" / RCA",
+   "salidas": "2 x XLR",
+   "usos": [
+    "teclados estereo",
+    "ordenador",
+    "playback"
+   ]
+  },
+  {
+   "id": "radial-j48",
+   "fabricante": "Radial",
+   "modelo": "J48 Stereo",
+   "activo": true,
+   "phantom": true,
+   "entradas": "2 x 1/4\"",
+   "salidas": "2 x XLR",
+   "usos": [
+    "teclados",
+    "guitarra acustica"
+   ],
+   "notas": "requiere +48 V"
+  },
+  {
+   "id": "radial-prodi",
+   "fabricante": "Radial",
+   "modelo": "ProDI",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "radial-prod2",
+   "fabricante": "Radial",
+   "modelo": "ProD2",
+   "activo": false,
+   "phantom": false,
+   "entradas": "2 x 1/4\" + THRU",
+   "salidas": "2 x XLR",
+   "usos": [
+    "teclados estereo"
+   ]
+  },
+  {
+   "id": "radial-jdx",
+   "fabricante": "Radial",
+   "modelo": "JDX Reactor",
+   "activo": true,
+   "phantom": false,
+   "entradas": "salida de altavoz de guitarra + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "captacion de amplificador de guitarra sin micro"
+   ]
+  },
+  {
+   "id": "radial-pz-di",
+   "fabricante": "Radial",
+   "modelo": "PZ-DI",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "guitarra acustica con piezo"
+   ]
+  },
+  {
+   "id": "radial-pz-pre",
+   "fabricante": "Radial",
+   "modelo": "PZ-Pre",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "guitarra acustica",
+    "contrabajo",
+    "preamp de piezo"
+   ]
+  },
+  {
+   "id": "radial-jpc",
+   "fabricante": "Radial",
+   "modelo": "JPC",
+   "activo": false,
+   "phantom": false,
+   "entradas": "2 x 1/4\" / 3.5 mm",
+   "salidas": "2 x XLR",
+   "usos": [
+    "ordenador",
+    "playback"
+   ]
+  },
+  {
+   "id": "radial-proav1",
+   "fabricante": "Radial",
+   "modelo": "ProAV1",
+   "activo": false,
+   "phantom": false,
+   "entradas": "3.5 mm / RCA / 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "conferencia",
+    "ordenador"
+   ]
+  },
+  {
+   "id": "radial-proav2",
+   "fabricante": "Radial",
+   "modelo": "ProAV2",
+   "activo": false,
+   "phantom": false,
+   "entradas": "3.5 mm / RCA / 1/4\" estereo",
+   "salidas": "2 x XLR",
+   "usos": [
+    "conferencia",
+    "ordenador",
+    "reproductor"
+   ]
+  },
+  {
+   "id": "radial-usb-pro",
+   "fabricante": "Radial",
+   "modelo": "USB-Pro",
+   "activo": true,
+   "phantom": false,
+   "entradas": "USB",
+   "salidas": "2 x XLR",
+   "usos": [
+    "ordenador",
+    "videoconferencia"
+   ]
+  },
+  {
+   "id": "radial-x-amp",
+   "fabricante": "Radial",
+   "modelo": "X-Amp",
+   "activo": true,
+   "phantom": false,
+   "entradas": "XLR",
+   "salidas": "1/4\"",
+   "usos": [
+    "reamplificacion"
+   ]
+  },
+  {
+   "id": "behringer-di100",
+   "fabricante": "Behringer",
+   "modelo": "ULTRA-DI DI100",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados",
+    "guitarra acustica"
+   ],
+   "notas": "activa; phantom o pila"
+  },
+  {
+   "id": "behringer-di400p",
+   "fabricante": "Behringer",
+   "modelo": "ULTRA-DI DI400P",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ],
+   "notas": "pasiva"
+  },
+  {
+   "id": "behringer-di800",
+   "fabricante": "Behringer",
+   "modelo": "ULTRA-DI DI800",
+   "activo": true,
+   "phantom": true,
+   "entradas": "8 x 1/4\"",
+   "salidas": "8 x XLR",
+   "usos": [
+    "teclados",
+    "playbacks",
+    "multitrack"
+   ]
+  },
+  {
+   "id": "behringer-di20",
+   "fabricante": "Behringer",
+   "modelo": "ULTRA-DI DI20",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "behringer-di120",
+   "fabricante": "Behringer",
+   "modelo": "ULTRA-DI DI120",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "behringer-hd400",
+   "fabricante": "Behringer",
+   "modelo": "HD400 Hum Destroyer",
+   "activo": false,
+   "phantom": false,
+   "entradas": "XLR",
+   "salidas": "XLR",
+   "usos": [
+    "aislador de linea",
+    "zumbido por lazo de tierra"
+   ],
+   "notas": "aislador, no DI"
+  },
+  {
+   "id": "klark-teknik-dn100",
+   "fabricante": "Klark Teknik",
+   "modelo": "DN100",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "klark-teknik-dn200",
+   "fabricante": "Klark Teknik",
+   "modelo": "DN200",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "bss-ar133",
+   "fabricante": "BSS Audio",
+   "modelo": "AR-133",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados",
+    "guitarra acustica",
+    "ordenador"
+   ]
+  },
+  {
+   "id": "bss-ar116",
+   "fabricante": "BSS Audio",
+   "modelo": "AR-116",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados",
+    "guitarra acustica"
+   ]
+  },
+  {
+   "id": "countryman-type85",
+   "fabricante": "Countryman",
+   "modelo": "Type 85",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "guitarra acustica",
+    "teclados"
+   ]
+  },
+  {
+   "id": "avalon-u5",
+   "fabricante": "Avalon Design",
+   "modelo": "U5",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "guitarra acustica",
+    "teclados"
+   ]
+  },
+  {
+   "id": "palmer-pan01",
+   "fabricante": "Palmer",
+   "modelo": "PAN 01",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "whirlwind-pcdi",
+   "fabricante": "Whirlwind",
+   "modelo": "pcDI",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" / 3.5 mm",
+   "salidas": "XLR",
+   "usos": [
+    "ordenador",
+    "playback"
+   ]
+  },
+  {
+   "id": "whirlwind-imp2",
+   "fabricante": "Whirlwind",
+   "modelo": "IMP 2",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "whirlwind-director",
+   "fabricante": "Whirlwind",
+   "modelo": "Director",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "ebtech-hum-x",
+   "fabricante": "Ebtech",
+   "modelo": "Hum X",
+   "activo": false,
+   "phantom": false,
+   "entradas": "XLR",
+   "salidas": "XLR",
+   "usos": [
+    "eliminar zumbido por lazo de tierra"
+   ],
+   "notas": "aislador de linea"
+  },
+  {
+   "id": "rupert-neve-rndi",
+   "fabricante": "Rupert Neve Designs",
+   "modelo": "RNDI",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados",
+    "estudio"
+   ],
+   "notas": "pasiva con transformador"
+  },
+  {
+   "id": "generico-di-pasiva",
+   "fabricante": "Generico",
+   "modelo": "DI pasiva",
+   "activo": false,
+   "phantom": false,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "generico-di-activa",
+   "fabricante": "Generico",
+   "modelo": "DI activa",
+   "activo": true,
+   "phantom": true,
+   "entradas": "1 x 1/4\" + THRU",
+   "salidas": "XLR",
+   "usos": [
+    "guitarra acustica",
+    "bajo",
+    "teclados"
+   ]
+  },
+  {
+   "id": "generico-splitter-transformador",
+   "fabricante": "Generico",
+   "modelo": "Splitter pasivo 1:2 con transformador",
+   "activo": false,
+   "phantom": false,
+   "entradas": "XLR",
+   "salidas": "2 x XLR (directa + aislada)",
+   "usos": [
+    "compartir micros entre FOH y monitores"
+   ],
+   "notas": "la salida aislada bloquea +48 V; el phantom lo da la consola de la salida directa"
+  },
+  {
+   "id": "aguilar-tonehammer",
+   "fabricante": "Aguilar",
+   "modelo": "Tone Hammer",
+   "activo": true,
+   "phantom": false,
+   "entradas": "1 x 1/4\"",
+   "salidas": "XLR",
+   "usos": [
+    "bajo"
+   ],
+   "notas": "pedal/preamp con DI; opera a 18 V, la pagina no indica alimentacion phantom; prever fuente de 18 V",
+   "fuente_url": "https://aguilaramp.com/en-int/products/tone-hammer-preamp",
+   "fecha_verificacion": "2026-12-02",
+   "alimentacion": "18 V (fuente externa)",
+   "salida_xlr": "XLR balanceada, nominal +14 dBu",
+   "salida_jack": "1 x 1/4\" desbalanceada",
+   "ground_lift": true,
+   "campos_verificados": [
+    "alimentacion",
+    "salida_xlr",
+    "ground_lift"
+   ]
+  }
+ ]
+}

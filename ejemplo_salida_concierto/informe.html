@@ -1,0 +1,276 @@
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Concierto Rock - Sala 3000 pax</title><style>
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:#0f172a;background:#f1f5f9}
+nav{position:fixed;top:0;left:0;bottom:0;width:230px;background:#0f172a;color:#cbd5e1;padding:18px 14px;overflow:auto}
+nav h2{font-size:13px;color:#fff;margin:0 0 10px}nav a{display:block;color:#cbd5e1;text-decoration:none;padding:4px 8px;border-radius:4px;font-size:13px}
+nav a:hover{background:#1e293b;color:#fff}
+main{margin-left:230px;padding:26px 34px;max-width:1500px}
+h1{margin:0 0 4px;font-size:26px}h2{margin:34px 0 10px;font-size:20px;border-bottom:2px solid #cbd5e1;padding-bottom:4px}
+.sub{color:#475569;margin-bottom:18px}
+.cards{display:flex;flex-wrap:wrap;gap:12px;margin:16px 0}.card{background:#fff;border-radius:8px;padding:12px 18px;min-width:130px;box-shadow:0 1px 3px #0002}
+.card b{display:block;font-size:24px}.card span{color:#64748b;font-size:12px}
+.err b{color:#b91c1c}.warn b{color:#b45309}.ok b{color:#15803d}
+table{border-collapse:collapse;width:100%;background:#fff;box-shadow:0 1px 3px #0002;font-size:13px}
+th{background:#1e293b;color:#fff;text-align:left;padding:6px 9px;position:sticky;top:0}td{padding:5px 9px;border-top:1px solid #e2e8f0;vertical-align:top}
+tr:nth-child(even) td{background:#f8fafc}
+.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
+.b-OK{background:#16a34a}.b-AVISO{background:#d97706}.b-ERROR{background:#dc2626}
+.b-verificado{background:#16a34a}.b-a_verificar{background:#d97706}.b-orientativo{background:#64748b}
+.fig{background:#fff;border-radius:8px;box-shadow:0 1px 3px #0002;padding:10px;overflow:auto;max-height:900px}
+.note{background:#fef3c7;border-left:4px solid #d97706;padding:8px 12px;margin:10px 0;font-size:13px}
+ul.pend li{margin:3px 0}code{background:#e2e8f0;padding:0 4px;border-radius:3px}
+@media print{nav{display:none}main{margin:0;padding:0}.fig{max-height:none}}
+</style></head><body><nav><h2>Contenido</h2><a href="#resumen">Resumen</a><a href="#hallazgos">Hallazgos</a><a href="#planta">Planta del local</a><a href="#bloques">Diagrama de bloques</a><a href="#senal">Conexionado de senal</a><a href="#red">Red de audio</a><a href="#potencia">Distribucion electrica</a><a href="#escenario">Stage plot</a><a href="#retardos">Retardos</a><a href="#altavoces">Altavoces</a><a href="#inputs">Input list</a><a href="#patch">Patch list</a><a href="#cables">Lista de cables</a><a href="#bom">BOM</a><a href="#catalogo">Estado de los datos</a></nav><main><h1>Concierto Rock - Sala 3000 pax</h1><div class="sub">Tipo: <b>concierto</b> &middot; Fecha: 2026-01-12 &middot; Version: 1.0 &middot; Informe generado automaticamente</div><h2 id="resumen">Resumen</h2><div class="cards"><div class="card "><b>9</b><span>canales de entrada</span></div><div class="card "><b>20</b><span>altavoces</span></div><div class="card "><b>0</b><span>mezclas de retorno</span></div><div class="card ok"><b>11</b><span>OK</span></div><div class="card warn"><b>2</b><span>avisos</span></div><div class="card err"><b>0</b><span>errores</span></div></div><h2 id="hallazgos">Hallazgos</h2><table><thead><tr><th>Nivel</th><th>Area</th><th>Detalle</th></tr></thead><tbody><tr><td><span class="badge b-AVISO">AVISO</span></td><td>cable MAIN-L</td><td>perdida 0.54 dB (30 m, 4 mm2, 4.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-AVISO">AVISO</span></td><td>RF</td><td>4 canales RF: realizar coordinacion de frecuencias in situ</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz MAIN-L</td><td>1000 W por altavoz vs RMS 600 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz SUB-L</td><td>4000 W por altavoz vs RMS 1600 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cable SUB-L</td><td>perdida 0.31 dB (25 m, 6 mm2, 4.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz FF-1</td><td>600 W por altavoz vs RMS 300 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cable FF-1</td><td>perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz WEDGE-1</td><td>600 W por altavoz vs RMS 400 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cable WEDGE-1</td><td>perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>energia</td><td>demanda estimada 21277 W vs capacidad (80 %) 23552 W en 4 circuito(s)</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>tierra</td><td>resistencia de tierra 3.5 ohm (objetivo &lt;= 5)</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>consola</td><td>9/48 entradas usadas</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cobertura main</td><td>a 35 m: SPL pico alcanzable 108.9 dB vs objetivo 100+8 dB headroom (potencia necesaria 966 W por caja, 8 cajas)</td></tr></tbody></table><h2 id="planta">Planta del local</h2><p class="note">Define recinto.ancho_m y recinto.fondo_m para ver la planta.</p><h2 id="bloques">Diagrama de bloques</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="1176" height="258" viewBox="0 0 1176 258" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M125.4,164.8 C160.4,164.8 160.4,164.8 195.4,164.8" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M300.8,164.8 C335.8,164.8 335.8,164.8 370.8,164.8" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M488.4,164.8 C523.4,164.8 523.4,104.2 558.4,104.2" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M718.7,104.2 C753.7,104.2 753.7,40.0 788.7,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M718.7,104.2 C753.7,104.2 753.7,96.0 788.7,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M718.7,104.2 C753.7,104.2 753.7,176.5 788.7,176.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,40.0 C938.8,40.0 938.8,40.0 977.3,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,96.0 C938.8,96.0 938.8,96.0 977.3,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,176.5 C938.8,176.5 938.8,152.0 977.3,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,176.5 C938.8,176.5 938.8,201.0 977.3,201.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M488.4,164.8 C523.4,164.8 523.4,225.5 558.4,225.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M700.4,225.5 C744.5,225.5 744.5,225.5 788.7,225.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="151.8" width="105.4" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="72.7" y="168.8" font-size="11" text-anchor="middle" fill="#0f172a">Fuentes (9 CH)</text>
+</g>
+<g class="n" data-l="1"><rect x="195.4" y="151.8" width="105.4" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="248.1" y="168.8" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<g class="n" data-l="2"><rect x="370.8" y="151.8" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="429.6" y="168.8" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<g class="n" data-l="3"><rect x="558.4" y="84.2" width="160.3" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="638.5" y="101.2" font-size="11" text-anchor="middle" fill="#0f172a">Procesador de sistema /</text>
+<text x="638.5" y="115.2" font-size="11" text-anchor="middle" fill="#0f172a">DSP</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="20.0" width="111.5" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="844.4" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Ampli 4 canales</text>
+<text x="844.4" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">4x2000W@4ohm</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="76.0" width="111.5" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="844.4" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">Ampli 2 canales</text>
+<text x="844.4" y="107.0" font-size="11" text-anchor="middle" fill="#0f172a">2x4000W@4ohm</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="156.5" width="111.5" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="844.4" y="173.5" font-size="11" text-anchor="middle" fill="#0f172a">Ampli 4 canales</text>
+<text x="844.4" y="187.5" font-size="11" text-anchor="middle" fill="#0f172a">4x1000W@8ohm</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="20.0" width="178.6" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1066.6" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-L: Line array 8 cajas</text>
+<text x="1066.6" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">x8</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="83.0" width="166.4" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1060.5" y="100.0" font-size="11" text-anchor="middle" fill="#0f172a">SUB-L: Sub 18&#x27;&#x27; doble x4</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="132.0" width="172.5" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1063.5" y="149.0" font-size="11" text-anchor="middle" fill="#0f172a">FF-1: Front fill compacto</text>
+<text x="1063.5" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">x4</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="188.0" width="154.2" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1054.4" y="205.0" font-size="11" text-anchor="middle" fill="#0f172a">WEDGE-1: Wedge 12&#x27;&#x27; x4</text>
+</g>
+<g class="n" data-l="3"><rect x="558.4" y="212.5" width="142.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="629.4" y="229.5" font-size="11" text-anchor="middle" fill="#0f172a">Consola de monitores</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="212.5" width="74.9" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="826.1" y="229.5" font-size="11" text-anchor="middle" fill="#0f172a">IEM RF x4</text>
+</g>
+<text class="el" data-l="2" x="335.8" y="161.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Dante</text>
+<text class="el" data-l="4" x="753.7" y="69.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="4" x="753.7" y="97.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="4" x="753.7" y="137.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="5" x="938.8" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="5" x="938.8" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="5" x="938.8" y="161.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="5" x="938.8" y="185.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+</svg></div><h2 id="senal">Conexionado de senal (cable y longitud por tramo)</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="1884" height="463" viewBox="0 0 1884 463" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<path class="e" data-l="2" pathLength="1" d="M113.2,93.7 C391.6,93.7 391.5,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M119.3,177.7 C394.6,177.7 394.6,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M90.0,219.7 C379.9,219.7 379.9,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M90.0,261.7 C379.9,261.7 379.9,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M90.0,303.7 C379.9,303.7 379.9,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M107.1,135.7 C227.6,135.7 227.6,93.7 348.0,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M465.6,93.7 C567.8,93.7 567.8,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M113.2,345.7 C391.6,345.7 391.5,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M143.7,387.7 C406.8,387.7 406.8,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M101.0,429.7 C385.4,429.7 385.4,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M775.3,93.7 C845.6,93.7 845.6,93.7 916.0,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M1033.6,93.7 C1096.0,93.7 1096.0,93.7 1158.4,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M1276.0,93.7 C1364.9,93.7 1364.9,40.0 1453.8,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M1276.0,93.7 C1364.9,93.7 1364.9,89.0 1453.8,89.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M1276.0,93.7 C1364.9,93.7 1364.9,152.0 1453.8,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,40.0 C1604.8,40.0 1604.8,40.0 1685.7,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,89.0 C1604.8,89.0 1604.8,89.0 1685.7,89.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,152.0 C1604.8,152.0 1604.8,131.0 1685.7,131.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,152.0 C1604.8,152.0 1604.8,173.0 1685.7,173.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="80.7" width="93.2" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="66.6" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">CH1 Bombo in</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="164.7" width="99.3" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="69.7" y="181.7" font-size="11" text-anchor="middle" fill="#0f172a">CH2 Bombo out</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="206.7" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="223.7" font-size="11" text-anchor="middle" fill="#0f172a">CH3 Caja</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="248.7" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="265.7" font-size="11" text-anchor="middle" fill="#0f172a">CH4 OH L</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="290.7" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="307.7" font-size="11" text-anchor="middle" fill="#0f172a">CH5 OH R</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="122.7" width="87.1" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="63.5" y="139.7" font-size="11" text-anchor="middle" fill="#0f172a">CH6 Bajo DI</text>
+</g>
+<g class="n" data-l="1"><rect x="348.0" y="80.7" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="406.8" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Radial JDI (CH6)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="332.7" width="93.2" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="66.6" y="349.7" font-size="11" text-anchor="middle" fill="#0f172a">CH7 Guitarra</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="374.7" width="123.7" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="81.8" y="391.7" font-size="11" text-anchor="middle" fill="#0f172a">CH8 Voz principal</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="416.7" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="433.7" font-size="11" text-anchor="middle" fill="#0f172a">CH9 Coro 1</text>
+</g>
+<g class="n" data-l="2"><rect x="669.9" y="80.7" width="105.4" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="722.6" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<g class="n" data-l="3"><rect x="916.0" y="80.7" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="974.8" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<g class="n" data-l="4"><rect x="1158.4" y="80.7" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1217.2" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Procesador / DSP</text>
+</g>
+<g class="n" data-l="5"><rect x="1453.8" y="27.0" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1488.8" y="44.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MAIN</text>
+</g>
+<g class="n" data-l="5"><rect x="1453.8" y="76.0" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1488.8" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-SUB</text>
+</g>
+<g class="n" data-l="5"><rect x="1453.8" y="139.0" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1488.8" y="156.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MON</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="20.0" width="142.0" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1756.7" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-L (Line array 8</text>
+<text x="1756.7" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">cajas)</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="76.0" width="154.2" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1762.8" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">SUB-L (Sub 18&#x27;&#x27; doble)</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="118.0" width="178.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1775.0" y="135.0" font-size="11" text-anchor="middle" fill="#0f172a">FF-1 (Front fill compacto)</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="160.0" width="142.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1756.7" y="177.0" font-size="11" text-anchor="middle" fill="#0f172a">WEDGE-1 (Wedge 12&#x27;&#x27;)</text>
+</g>
+<text class="el" data-l="2" x="391.5" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 1</text>
+<text class="el" data-l="2" x="394.6" y="132.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 2</text>
+<text class="el" data-l="2" x="379.9" y="153.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 3</text>
+<text class="el" data-l="2" x="379.9" y="174.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 4</text>
+<text class="el" data-l="2" x="379.9" y="195.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 5</text>
+<text class="el" data-l="1" x="227.6" y="111.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="567.8" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 6</text>
+<text class="el" data-l="2" x="391.5" y="216.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 7</text>
+<text class="el" data-l="2" x="406.8" y="237.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 8</text>
+<text class="el" data-l="2" x="385.4" y="258.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 9</text>
+<text class="el" data-l="3" x="845.6" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 50 m</text>
+<text class="el" data-l="4" x="1096.0" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">aes-ebu-xlr, 5 m</text>
+<text class="el" data-l="5" x="1364.9" y="63.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x4, 5 m</text>
+<text class="el" data-l="5" x="1364.9" y="88.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x2, 5 m</text>
+<text class="el" data-l="5" x="1364.9" y="119.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x4, 5 m</text>
+<text class="el" data-l="6" x="1604.8" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-8x4-nl8, 30 m</text>
+<text class="el" data-l="6" x="1604.8" y="86.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-4x6-nl4, 25 m</text>
+<text class="el" data-l="6" x="1604.8" y="138.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-2x2.5-nl2, 15 m</text>
+<text class="el" data-l="6" x="1604.8" y="159.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-8x2.5-nl8, 15 m</text>
+</svg></div><h2 id="red">Red de audio</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="638" height="66" viewBox="0 0 638 66" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M125.4,33.0 C193.1,33.0 193.1,33.0 260.8,33.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M360.1,33.0 C430.4,33.0 430.4,33.0 500.8,33.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="20.0" width="105.4" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="72.7" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<g class="n" data-l="1"><rect x="260.8" y="20.0" width="99.3" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="310.4" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Switch de red</text>
+</g>
+<g class="n" data-l="2"><rect x="500.8" y="20.0" width="117.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="559.6" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<text class="el" data-l="1" x="193.1" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 5 m</text>
+<text class="el" data-l="2" x="430.4" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 50 m</text>
+</svg></div><h2 id="potencia">Distribucion electrica</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="692" height="234" viewBox="0 0 692 234" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M94.9,117.0 C178.5,117.0 178.5,117.0 262.1,117.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,33.0 554.3,33.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,75.0 554.3,75.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,117.0 554.3,117.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,159.0 554.3,159.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,201.0 554.3,201.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="104.0" width="74.9" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="57.5" y="121.0" font-size="11" text-anchor="middle" fill="#0f172a">Acometida</text>
+</g>
+<g class="n" data-l="1"><rect x="262.1" y="104.0" width="93.2" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="308.7" y="121.0" font-size="11" text-anchor="middle" fill="#0f172a">Distribucion</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="20.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="589.3" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MAIN</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="62.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="589.3" y="79.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-SUB</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="104.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="589.3" y="121.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MON</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="146.0" width="117.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="613.1" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="188.0" width="105.4" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="607.0" y="205.0" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<text class="el" data-l="1" x="178.5" y="114.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-5x6-cee32, 20 m</text>
+<text class="el" data-l="2" x="454.8" y="72.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko x2, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko x2, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="114.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="135.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="156.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
+</svg></div><h2 id="escenario">Stage plot</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect x="10" y="10" width="780" height="440" fill="#fafafa" stroke="#333"/>
+<text x="400.0" y="480" text-anchor="middle" font-family="sans-serif" font-size="14">PUBLICO</text>
+<circle cx="400" cy="83" r="12" fill="#1f77b4"/>
+<text x="400" y="87" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">1</text>
+<text x="400" y="109" text-anchor="middle" font-size="10" font-family="sans-serif">Bombo in</text>
+<circle cx="415" cy="104" r="12" fill="#1f77b4"/>
+<text x="415" y="108" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">2</text>
+<text x="415" y="130" text-anchor="middle" font-size="10" font-family="sans-serif">Bombo out</text>
+<circle cx="370" cy="104" r="12" fill="#1f77b4"/>
+<text x="370" y="108" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">3</text>
+<text x="370" y="130" text-anchor="middle" font-size="10" font-family="sans-serif">Caja</text>
+<circle cx="339" cy="70" r="12" fill="#1f77b4"/>
+<text x="339" y="74" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">4</text>
+<text x="339" y="96" text-anchor="middle" font-size="10" font-family="sans-serif">OH L</text>
+<circle cx="461" cy="70" r="12" fill="#1f77b4"/>
+<text x="461" y="74" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">5</text>
+<text x="461" y="96" text-anchor="middle" font-size="10" font-family="sans-serif">OH R</text>
+<circle cx="628" cy="146" r="12" fill="#2ca02c"/>
+<text x="628" y="150" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">6</text>
+<text x="628" y="172" text-anchor="middle" font-size="10" font-family="sans-serif">Bajo DI</text>
+<circle cx="172" cy="146" r="12" fill="#1f77b4"/>
+<text x="172" y="150" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">7</text>
+<text x="172" y="172" text-anchor="middle" font-size="10" font-family="sans-serif">Guitarra</text>
+<circle cx="400" cy="335" r="12" fill="#1f77b4"/>
+<text x="400" y="339" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">8</text>
+<text x="400" y="361" text-anchor="middle" font-size="10" font-family="sans-serif">Voz principal</text>
+<circle cx="248" cy="272" r="12" fill="#1f77b4"/>
+<text x="248" y="276" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">9</text>
+<text x="248" y="298" text-anchor="middle" font-size="10" font-family="sans-serif">Coro 1</text>
+<polygon points="82,240 110,240 96,220" fill="#d62728"/>
+<text x="96" y="254" text-anchor="middle" font-size="10" font-family="sans-serif">MAIN-L</text>
+<polygon points="196,408 224,408 210,388" fill="#d62728"/>
+<text x="210" y="422" text-anchor="middle" font-size="10" font-family="sans-serif">SUB-L</text>
+<polygon points="386,408 414,408 400,388" fill="#d62728"/>
+<text x="400" y="422" text-anchor="middle" font-size="10" font-family="sans-serif">WEDGE-1</text>
+</svg></div><h2 id="retardos">Retardos (alineacion de tiempo)</h2><table><thead><tr><th>ID</th><th>Rol</th><th>Dist. m</th><th>Delay ms</th><th>Nota</th></tr></thead><tbody><tr><td>FF-1</td><td>front_fill</td><td>3</td><td>8.7</td><td>sin offset Haas; ajustar a oido/medicion</td></tr><tr><td>subs</td><td>sub</td><td>6.02</td><td>17.5</td><td>alineacion sub-main (verificar con medicion de fase)</td></tr></tbody></table><h2 id="altavoces">Altavoces y amplificacion</h2><table><thead><tr><th>ID</th><th>Rol</th><th>Modelo</th><th>Cant.</th><th>Sens. dB</th><th>RMS W</th><th>Ohm</th><th>Ampli</th></tr></thead><tbody><tr><td>MAIN-L</td><td>main</td><td>Line array 8 cajas</td><td>8</td><td>100</td><td>600</td><td>8</td><td>AMP-MAIN</td></tr><tr><td>SUB-L</td><td>sub</td><td>Sub 18&#x27;&#x27; doble</td><td>4</td><td>98</td><td>1600</td><td>4</td><td>AMP-SUB</td></tr><tr><td>FF-1</td><td>front_fill</td><td>Front fill compacto</td><td>4</td><td>95</td><td>300</td><td>8</td><td>AMP-MON</td></tr><tr><td>WEDGE-1</td><td>monitor</td><td>Wedge 12&#x27;&#x27;</td><td>4</td><td>97</td><td>400</td><td>8</td><td>AMP-MON</td></tr></tbody></table><h2 id="inputs">Input list</h2><table><thead><tr><th>CH</th><th>Fuente</th><th>Mic/DI</th><th>Tipo</th><th>48V</th><th>Soporte</th><th>Posicion</th><th>Notas</th></tr></thead><tbody><tr><td>1</td><td>Bombo in</td><td>Beta 91A</td><td>mic</td><td>+48</td><td>interno</td><td></td><td></td></tr><tr><td>2</td><td>Bombo out</td><td>Beta 52A</td><td>mic</td><td></td><td>corto</td><td></td><td></td></tr><tr><td>3</td><td>Caja</td><td>SM57</td><td>mic</td><td></td><td>clip</td><td></td><td></td></tr><tr><td>4</td><td>OH L</td><td>KSM137</td><td>mic_condensador</td><td>+48</td><td>jirafa</td><td></td><td></td></tr><tr><td>5</td><td>OH R</td><td>KSM137</td><td>mic_condensador</td><td>+48</td><td>jirafa</td><td></td><td></td></tr><tr><td>6</td><td>Bajo DI</td><td>Radial JDI</td><td>di</td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td>Guitarra</td><td>SM57</td><td>mic</td><td></td><td>corto</td><td></td><td></td></tr><tr><td>8</td><td>Voz principal</td><td>SM58 / Beta 58</td><td>mic</td><td></td><td>jirafa</td><td></td><td></td></tr><tr><td>9</td><td>Coro 1</td><td>SM58</td><td>mic</td><td></td><td>jirafa</td><td></td><td></td></tr></tbody></table><h2 id="patch">Patch list</h2><table><thead><tr><th>CH</th><th>Stagebox</th><th>Fuente</th><th>Consola</th></tr></thead><tbody><tr><td>1</td><td>Stagebox 32/16 IN 1</td><td>Bombo in</td><td>Digico SD9 (FOH) CH1</td></tr><tr><td>2</td><td>Stagebox 32/16 IN 2</td><td>Bombo out</td><td>Digico SD9 (FOH) CH2</td></tr><tr><td>3</td><td>Stagebox 32/16 IN 3</td><td>Caja</td><td>Digico SD9 (FOH) CH3</td></tr><tr><td>4</td><td>Stagebox 32/16 IN 4</td><td>OH L</td><td>Digico SD9 (FOH) CH4</td></tr><tr><td>5</td><td>Stagebox 32/16 IN 5</td><td>OH R</td><td>Digico SD9 (FOH) CH5</td></tr><tr><td>6</td><td>Stagebox 32/16 IN 6</td><td>Bajo DI</td><td>Digico SD9 (FOH) CH6</td></tr><tr><td>7</td><td>Stagebox 32/16 IN 7</td><td>Guitarra</td><td>Digico SD9 (FOH) CH7</td></tr><tr><td>8</td><td>Stagebox 32/16 IN 8</td><td>Voz principal</td><td>Digico SD9 (FOH) CH8</td></tr><tr><td>9</td><td>Stagebox 32/16 IN 9</td><td>Coro 1</td><td>Digico SD9 (FOH) CH9</td></tr></tbody></table><h2 id="cables">Lista de cables</h2><p class="note">Las longitudes no indicadas en el proyecto usan valores por defecto: confirmar en sitio.</p><table><thead><tr><th>Vista</th><th>Origen</th><th>Destino</th><th>Cable</th><th>Conector A</th><th>Conector B</th><th>Long. m</th><th>Uds</th><th>Notas</th></tr></thead><tbody><tr><td>senal</td><td>CH1 Bombo in</td><td>Stagebox 32/16 IN 1</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td>+48 V</td></tr><tr><td>senal</td><td>CH2 Bombo out</td><td>Stagebox 32/16 IN 2</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH3 Caja</td><td>Stagebox 32/16 IN 3</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH4 OH L</td><td>Stagebox 32/16 IN 4</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td>+48 V</td></tr><tr><td>senal</td><td>CH5 OH R</td><td>Stagebox 32/16 IN 5</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td>+48 V</td></tr><tr><td>senal</td><td>CH6 Bajo DI</td><td>Radial JDI (CH6)</td><td>Cable instrumento TS-TS</td><td>Jack 6,3 mm TS</td><td>Jack 6,3 mm TS</td><td>2</td><td>1</td><td></td></tr><tr><td>senal</td><td>Radial JDI (CH6)</td><td>Stagebox 32/16 IN 6</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH7 Guitarra</td><td>Stagebox 32/16 IN 7</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH8 Voz principal</td><td>Stagebox 32/16 IN 8</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH9 Coro 1</td><td>Stagebox 32/16 IN 9</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>red</td><td>Stagebox 32/16</td><td>Switch de red</td><td>CAT6 etherCON apantallado</td><td>etherCON (RJ45 robusto)</td><td>etherCON (RJ45 robusto)</td><td>5</td><td>1</td><td></td></tr><tr><td>red</td><td>Switch de red</td><td>Digico SD9 (FOH)</td><td>CAT6 etherCON apantallado</td><td>etherCON (RJ45 robusto)</td><td>etherCON (RJ45 robusto)</td><td>50</td><td>1</td><td></td></tr><tr><td>senal</td><td>Digico SD9 (FOH)</td><td>Procesador / DSP</td><td>Cable AES/EBU 110 ohm</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>1</td><td>AES/EBU</td></tr><tr><td>senal</td><td>Procesador / DSP</td><td>AMP-MAIN</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>4</td><td>4 canal(es)</td></tr><tr><td>senal</td><td>Procesador / DSP</td><td>AMP-SUB</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>2</td><td>2 canal(es)</td></tr><tr><td>senal</td><td>Procesador / DSP</td><td>AMP-MON</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>4</td><td>4 canal(es)</td></tr><tr><td>senal</td><td>AMP-MAIN</td><td>MAIN-L (Line array 8 cajas)</td><td>Altavoz 8x4 mm2 con Speakon NL8</td><td>Speakon NL8</td><td>Speakon NL8</td><td>30</td><td>1</td><td>4 canal(es)</td></tr><tr><td>senal</td><td>AMP-SUB</td><td>SUB-L (Sub 18&#x27;&#x27; doble)</td><td>Altavoz 4x6 mm2 con Speakon NL4</td><td>Speakon NL4</td><td>Speakon NL4</td><td>25</td><td>1</td><td>2 canal(es)</td></tr><tr><td>senal</td><td>AMP-MON</td><td>FF-1 (Front fill compacto)</td><td>Altavoz 2x2,5 mm2 con Speakon NL2</td><td>Speakon NL2</td><td>Speakon NL2</td><td>15</td><td>1</td><td>1 canal(es)</td></tr><tr><td>senal</td><td>AMP-MON</td><td>WEDGE-1 (Wedge 12&#x27;&#x27;)</td><td>Altavoz 8x2,5 mm2 con Speakon NL8</td><td>Speakon NL8</td><td>Speakon NL8</td><td>15</td><td>1</td><td>3 canal(es)</td></tr><tr><td>potencia</td><td>Acometida</td><td>Distribucion</td><td>Alimentacion 5x6 mm2 CEE 32 A trifasica</td><td>CEE 32 A trifasico</td><td>CEE 32 A trifasico</td><td>20</td><td>1</td><td>230 V / 32 A x 4 circuito(s)</td></tr><tr><td>potencia</td><td>Distribucion</td><td>AMP-MAIN</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>Schuko CEE 7/4</td><td>powerCON (azul, entrada)</td><td>10</td><td>2</td><td>~17.7 A por unidad</td></tr><tr><td>potencia</td><td>Distribucion</td><td>AMP-SUB</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>Schuko CEE 7/4</td><td>powerCON (azul, entrada)</td><td>10</td><td>2</td><td>~17.7 A por unidad</td></tr><tr><td>potencia</td><td>Distribucion</td><td>AMP-MON</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>Schuko CEE 7/4</td><td>powerCON (azul, entrada)</td><td>10</td><td>1</td><td>~8.8 A por unidad</td></tr><tr><td>potencia</td><td>Distribucion</td><td>Digico SD9 (FOH)</td><td>Alimentacion 3x1,5 mm2 Schuko-IEC</td><td>Schuko CEE 7/4</td><td>IEC C13/C14</td><td>10</td><td>1</td><td></td></tr><tr><td>potencia</td><td>Distribucion</td><td>Stagebox 32/16</td><td>Alimentacion 3x1,5 mm2 Schuko-IEC</td><td>Schuko CEE 7/4</td><td>IEC C13/C14</td><td>10</td><td>1</td><td></td></tr></tbody></table><h2 id="bom">BOM (lista de material)</h2><table><thead><tr><th>Categoria</th><th>Descripcion</th><th>Cantidad</th><th>Unidad</th><th>Notas</th></tr></thead><tbody><tr><td>Microfono</td><td>Beta 52A</td><td>1</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>Beta 91A</td><td>1</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>KSM137</td><td>2</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>SM57</td><td>2</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>SM58</td><td>1</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>SM58 / Beta 58</td><td>1</td><td>ud</td><td></td></tr><tr><td>DI</td><td>Radial JDI</td><td>1</td><td>ud</td><td></td></tr><tr><td>Soporte</td><td>Clip de aro de tambor</td><td>1</td><td>ud</td><td></td></tr><tr><td>Soporte</td><td>Pie de microfono corto/pequeno</td><td>2</td><td>ud</td><td></td></tr><tr><td>Soporte</td><td>Pie de microfono jirafa</td><td>4</td><td>ud</td><td></td></tr><tr><td>Consola</td><td>Digico SD9 (FOH)</td><td>1</td><td>ud</td><td></td></tr><tr><td>Stagebox</td><td>Stagebox 32/16</td><td>1</td><td>ud</td><td></td></tr><tr><td>Amplificador</td><td>Ampli 4 canales 4x2000W@4ohm</td><td>2</td><td>ud</td><td>AMP-MAIN</td></tr><tr><td>Amplificador</td><td>Ampli 2 canales 2x4000W@4ohm</td><td>2</td><td>ud</td><td>AMP-SUB</td></tr><tr><td>Amplificador</td><td>Ampli 4 canales 4x1000W@8ohm</td><td>1</td><td>ud</td><td>AMP-MON</td></tr><tr><td>Altavoz</td><td>Line array 8 cajas</td><td>8</td><td>ud</td><td>MAIN-L (main)</td></tr><tr><td>Altavoz</td><td>Sub 18&#x27;&#x27; doble</td><td>4</td><td>ud</td><td>SUB-L (sub)</td></tr><tr><td>Altavoz</td><td>Front fill compacto</td><td>4</td><td>ud</td><td>FF-1 (front_fill)</td></tr><tr><td>Altavoz</td><td>Wedge 12&#x27;&#x27;</td><td>4</td><td>ud</td><td>WEDGE-1 (monitor)</td></tr><tr><td>Cable</td><td>Alimentacion 3x1,5 mm2 Schuko-IEC</td><td>2</td><td>ud</td><td>20 m en total</td></tr><tr><td>Cable</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>5</td><td>ud</td><td>50 m en total</td></tr><tr><td>Cable</td><td>Alimentacion 5x6 mm2 CEE 32 A trifasica</td><td>1</td><td>ud</td><td>20 m en total</td></tr><tr><td>Cable</td><td>Altavoz 2x2,5 mm2 con Speakon NL2</td><td>1</td><td>ud</td><td>15 m en total</td></tr><tr><td>Cable</td><td>Altavoz 4x6 mm2 con Speakon NL4</td><td>1</td><td>ud</td><td>25 m en total</td></tr><tr><td>Cable</td><td>Altavoz 8x2,5 mm2 con Speakon NL8</td><td>1</td><td>ud</td><td>15 m en total</td></tr><tr><td>Cable</td><td>Altavoz 8x4 mm2 con Speakon NL8</td><td>1</td><td>ud</td><td>30 m en total</td></tr><tr><td>Cable</td><td>CAT6 etherCON apantallado</td><td>2</td><td>ud</td><td>55 m en total</td></tr><tr><td>Cable</td><td>Cable AES/EBU 110 ohm</td><td>1</td><td>ud</td><td>5 m en total</td></tr><tr><td>Cable</td><td>Cable instrumento TS-TS</td><td>1</td><td>ud</td><td>2 m en total</td></tr><tr><td>Cable</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>19</td><td>ud</td><td>140 m en total</td></tr></tbody></table><h2 id="catalogo">Estado de los datos de los equipos</h2><p class="note">Solo <b>verificado</b> indica que las cifras se contrastaron con la pagina oficial del fabricante (fuente y fecha). <b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos antes de especificar.</p><table><thead><tr><th>Categoria</th><th>Id</th><th>Equipo</th><th>Estado</th><th>Fuente</th><th>Campos verificados</th></tr></thead><tbody><tr><td>consolas</td><td>digico-sd9</td><td>DiGiCo SD9</td><td><span class="badge b-a_verificar">a_verificar</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-linearray-8</td><td>Generico Line array pasivo (caja tipica)</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-sub-18-doble</td><td>Generico Sub 2x18&quot; pasivo</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-frontfill</td><td>Generico Front fill compacto 2x5&quot;</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-wedge-12</td><td>Generico Wedge 12&quot; coaxial pasivo</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>amplificadores</td><td>generico-4x2000</td><td>Generico Ampli 4 canales 4x2000W@4ohm</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>amplificadores</td><td>generico-2x4000</td><td>Generico Ampli 2 canales 2x4000W@4ohm</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>amplificadores</td><td>generico-4x1000</td><td>Generico Ampli 4 canales 4x1000W@8ohm</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>di</td><td>radial-jdi</td><td>Radial JDI</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-beta91a</td><td>Shure Beta 91A</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-beta52a</td><td>Shure Beta 52A</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-ksm137</td><td>Shure KSM137</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>stageboxes</td><td>generico-stagebox-dante-32-16</td><td>Generico Stagebox Dante 32/16</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-sm57</td><td>Shure SM57</td><td><span class="badge b-verificado">verificado</span></td><td><a href="https://www.shure.com/en-US/products/microphones/sm57">https://www.shure.com/en-US/products/microphones/sm57</a> (2026-12-02)</td><td>tipo, patron</td></tr></tbody></table></main></body></html>

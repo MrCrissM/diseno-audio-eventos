@@ -1,0 +1,223 @@
+{
+ "_meta": {
+  "categoria": "iem",
+  "nota": "Sistemas de monitoreo personal (IEM). bandas orientativas segun region; coordinar frecuencias in situ y respetar normativa local."
+ },
+ "items": [
+  {
+   "id": "shure-psm1000-p10t",
+   "fabricante": "Shure",
+   "modelo": "PSM 1000 (P10T)",
+   "canales_estereo": 2,
+   "banda_mhz": "470-698 (segun banda)",
+   "usos": [
+    "concierto",
+    "gira"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "shure-psm900-p9t",
+   "fabricante": "Shure",
+   "modelo": "PSM 900 (P9T)",
+   "canales_estereo": 1,
+   "banda_mhz": "470-698 (segun banda)",
+   "usos": [
+    "concierto"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "shure-psm300-p3t",
+   "fabricante": "Shure",
+   "modelo": "PSM 300 (P3T)",
+   "canales_estereo": 1,
+   "banda_mhz": "470-698 (segun banda)",
+   "usos": [
+    "club",
+    "concierto pequeno"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-ew-iem-g4",
+   "fabricante": "Sennheiser",
+   "modelo": "ew IEM G4",
+   "canales_estereo": 1,
+   "banda_mhz": "470-865 (segun banda)",
+   "usos": [
+    "club",
+    "concierto"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-2000-iem",
+   "fabricante": "Sennheiser",
+   "modelo": "SR 2000 IEM",
+   "canales_estereo": 1,
+   "banda_mhz": "470-865 (segun banda)",
+   "usos": [
+    "concierto",
+    "gira"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-sr2050-iem",
+   "fabricante": "Sennheiser",
+   "modelo": "SR 2050 IEM",
+   "canales_estereo": 2,
+   "banda_mhz": "470-865 (segun banda)",
+   "usos": [
+    "concierto",
+    "gira"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "sennheiser-spectera",
+   "fabricante": "Sennheiser",
+   "modelo": "Spectera",
+   "canales_estereo": 32,
+   "banda_mhz": "470-1400 (segun region)",
+   "usos": [
+    "concierto",
+    "broadcast"
+   ],
+   "verificar": true,
+   "notas": "sistema de banda ancha; revisar disponibilidad por pais"
+  },
+  {
+   "id": "audio-technica-m3",
+   "fabricante": "Audio-Technica",
+   "modelo": "M3",
+   "canales_estereo": 1,
+   "banda_mhz": "470-798 (segun banda)",
+   "usos": [
+    "club",
+    "concierto pequeno"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "audio-technica-m3-esw",
+   "fabricante": "Audio-Technica",
+   "modelo": "M3 (con receptor ESW)",
+   "canales_estereo": 1,
+   "banda_mhz": "470-798 (segun banda)",
+   "usos": [
+    "club"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "behringer-p2",
+   "fabricante": "Behringer",
+   "modelo": "P2 (mezclador personal)",
+   "canales_estereo": 1,
+   "usos": [
+    "monitor personal cableado",
+    "mezcla de 16 canales"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "behringer-p16-m",
+   "fabricante": "Behringer",
+   "modelo": "P16-M",
+   "canales_estereo": 1,
+   "protocolo": "Ultranet",
+   "usos": [
+    "monitor personal cableado"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "behringer-p16-i",
+   "fabricante": "Behringer",
+   "modelo": "P16-I",
+   "canales_estereo": 1,
+   "protocolo": "Ultranet",
+   "usos": [
+    "distribuidor de monitores personales"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "aviom-a320",
+   "fabricante": "Aviom",
+   "modelo": "A320",
+   "canales_estereo": 1,
+   "protocolo": "A-Net",
+   "usos": [
+    "monitor personal cableado"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-me-1",
+   "fabricante": "Allen & Heath",
+   "modelo": "ME-1",
+   "canales_estereo": 1,
+   "protocolo": "DX / ME",
+   "usos": [
+    "monitor personal cableado"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "allen-heath-me-500",
+   "fabricante": "Allen & Heath",
+   "modelo": "ME-500",
+   "canales_estereo": 1,
+   "protocolo": "ME",
+   "usos": [
+    "monitor personal cableado",
+    "mezcla de 40 canales"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "generico-iem-hf-cableado",
+   "fabricante": "Generico",
+   "modelo": "IEM RF 1 canal estereo",
+   "canales_estereo": 1,
+   "usos": [
+    "monitoreo inalambrico generico"
+   ]
+  },
+  {
+   "id": "generico-iem-cableado",
+   "fabricante": "Generico",
+   "modelo": "Monitor personal cableado",
+   "canales_estereo": 1,
+   "usos": [
+    "monitoreo sin RF"
+   ]
+  },
+  {
+   "id": "wisycom-mtk952",
+   "fabricante": "Wisycom",
+   "modelo": "MTK952 (transmisor IEM)",
+   "canales_estereo": 1,
+   "banda_mhz": "470-698 (segun banda)",
+   "usos": [
+    "gira",
+    "teatro"
+   ],
+   "verificar": true
+  },
+  {
+   "id": "behringer-ha8000",
+   "fabricante": "Behringer",
+   "modelo": "POWERPLAY PRO-8 HA8000",
+   "tipo": "amplificador_auriculares",
+   "canales": 8,
+   "entradas": "2 x TRS 1/4\" principales + 8 TRS 1/4\" directas",
+   "salidas": "1/4\" TRS (frontal y trasera por canal)",
+   "verificar": true,
+   "notas": "8 canales estereo, interruptor mono/estereo por canal"
+  }
+ ]
+}

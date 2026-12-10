@@ -1,0 +1,1729 @@
+{
+ "_meta": {
+  "categoria": "microfonos",
+  "nota": "Datos orientativos de uso comun; contrastar con la hoja de datos del fabricante antes de especificar. tipo: dinamico|condensador|cinta. phantom: requiere +48 V."
+ },
+ "items": [
+  {
+   "id": "shure-sm58",
+   "fabricante": "Shure",
+   "modelo": "SM58",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal",
+    "coros",
+    "oradores"
+   ],
+   "conector": "XLR3",
+   "fuente_url": "https://www.shure.com/en-US/products/microphones/sm58",
+   "fecha_verificacion": "2026-12-02",
+   "campos_verificados": [
+    "tipo",
+    "patron"
+   ]
+  },
+  {
+   "id": "shure-sm57",
+   "fabricante": "Shure",
+   "modelo": "SM57",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "guitarra",
+    "toms",
+    "metales"
+   ],
+   "conector": "XLR3",
+   "fuente_url": "https://www.shure.com/en-US/products/microphones/sm57",
+   "fecha_verificacion": "2026-12-02",
+   "campos_verificados": [
+    "tipo",
+    "patron"
+   ]
+  },
+  {
+   "id": "shure-beta58a",
+   "fabricante": "Shure",
+   "modelo": "Beta 58A",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal",
+    "escenario ruidoso"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-beta57a",
+   "fabricante": "Shure",
+   "modelo": "Beta 57A",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "toms",
+    "guitarra"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-beta52a",
+   "fabricante": "Shure",
+   "modelo": "Beta 52A",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo amplificado"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-beta91a",
+   "fabricante": "Shure",
+   "modelo": "Beta 91A",
+   "tipo": "condensador",
+   "patron": "semicardioide (boundary)",
+   "phantom": true,
+   "categoria": "bombo",
+   "usos": [
+    "bombo interior",
+    "piano"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-sm7b",
+   "fabricante": "Shure",
+   "modelo": "SM7B",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "locucion",
+    "amplificadores"
+   ],
+   "conector": "XLR3",
+   "notas": "baja salida: requiere preamp con mucha ganancia"
+  },
+  {
+   "id": "shure-sm81",
+   "fabricante": "Shure",
+   "modelo": "SM81",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "hi-hat",
+    "overheads",
+    "acustica",
+    "platos"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-ksm137",
+   "fabricante": "Shure",
+   "modelo": "KSM137",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "hi-hat",
+    "guitarra acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-ksm32",
+   "fabricante": "Shure",
+   "modelo": "KSM32",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "voz",
+    "acustica",
+    "overheads"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-ksm9",
+   "fabricante": "Shure",
+   "modelo": "KSM9 (cableado)",
+   "tipo": "condensador",
+   "patron": "cardioide/subcardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz principal premium"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-pga52",
+   "fabricante": "Shure",
+   "modelo": "PGA52",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo"
+   ],
+   "conector": "XLR3",
+   "fuente_url": "https://www.shure.com/en-US/products/microphones/pga52",
+   "fecha_verificacion": "2026-12-02",
+   "campos_verificados": [
+    "tipo",
+    "patron"
+   ]
+  },
+  {
+   "id": "shure-pga57",
+   "fabricante": "Shure",
+   "modelo": "PGA57",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "guitarra"
+   ],
+   "conector": "XLR3",
+   "fuente_url": "https://www.shure.com/en-US/products/microphones/pga57",
+   "fecha_verificacion": "2026-12-02",
+   "campos_verificados": [
+    "tipo",
+    "patron"
+   ]
+  },
+  {
+   "id": "shure-pga58",
+   "fabricante": "Shure",
+   "modelo": "PGA58",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "conferencia"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-mx418",
+   "fabricante": "Shure",
+   "modelo": "MX418 (cuello de cisne)",
+   "tipo": "condensador",
+   "patron": "cardioide/supercardioide",
+   "phantom": true,
+   "categoria": "conferencia",
+   "usos": [
+    "atril",
+    "mesa"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-mx202",
+   "fabricante": "Shure",
+   "modelo": "MX202 (colgante)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "conferencia",
+   "usos": [
+    "captacion cenital de coro/sala"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "shure-mxa310",
+   "fabricante": "Shure",
+   "modelo": "MXA310 (mesa)",
+   "tipo": "condensador",
+   "patron": "array de 37 lobulos",
+   "phantom": false,
+   "categoria": "conferencia",
+   "usos": [
+    "mesa de reunion"
+   ],
+   "conector": "RJ45 (Dante)",
+   "notas": "PoE / Dante; no usa phantom"
+  },
+  {
+   "id": "shure-mxa910",
+   "fabricante": "Shure",
+   "modelo": "MXA910 (techo)",
+   "tipo": "condensador",
+   "patron": "array beamforming",
+   "phantom": false,
+   "categoria": "conferencia",
+   "usos": [
+    "sala de reuniones",
+    "audioconferencia"
+   ],
+   "conector": "RJ45 (Dante)",
+   "notas": "PoE / Dante; AEC en DSP externo"
+  },
+  {
+   "id": "sennheiser-e835",
+   "fabricante": "Sennheiser",
+   "modelo": "e835",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "coros"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e935",
+   "fabricante": "Sennheiser",
+   "modelo": "e935",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e945",
+   "fabricante": "Sennheiser",
+   "modelo": "e945",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal",
+    "escenario ruidoso"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e604",
+   "fabricante": "Sennheiser",
+   "modelo": "e604",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "caja",
+    "metales"
+   ],
+   "conector": "XLR3",
+   "notas": "clip para montar en el aro"
+  },
+  {
+   "id": "sennheiser-e609",
+   "fabricante": "Sennheiser",
+   "modelo": "e609 Silver",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "guitarra"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e602",
+   "fabricante": "Sennheiser",
+   "modelo": "e602-II",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-md421",
+   "fabricante": "Sennheiser",
+   "modelo": "MD 421-II",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "bombo",
+    "metales",
+    "bajo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e906",
+   "fabricante": "Sennheiser",
+   "modelo": "e906",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "guitarra",
+    "amplificadores"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e904",
+   "fabricante": "Sennheiser",
+   "modelo": "e904",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "caja"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e914",
+   "fabricante": "Sennheiser",
+   "modelo": "e914",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "hi-hat",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e965",
+   "fabricante": "Sennheiser",
+   "modelo": "e965",
+   "tipo": "condensador",
+   "patron": "cardioide/supercardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-mke600",
+   "fabricante": "Sennheiser",
+   "modelo": "MKE 600",
+   "tipo": "condensador",
+   "patron": "shotgun",
+   "phantom": true,
+   "categoria": "shotgun",
+   "usos": [
+    "video",
+    "captacion lejana"
+   ],
+   "conector": "XLR3",
+   "notas": "tambien pila AA"
+  },
+  {
+   "id": "akg-c414",
+   "fabricante": "AKG",
+   "modelo": "C414 XLII",
+   "tipo": "condensador",
+   "patron": "multipatron",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "overheads",
+    "piano",
+    "voz",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "akg-c451",
+   "fabricante": "AKG",
+   "modelo": "C451 B",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "hi-hat",
+    "overheads",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "akg-c214",
+   "fabricante": "AKG",
+   "modelo": "C214",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "voz",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "akg-c535",
+   "fabricante": "AKG",
+   "modelo": "C535 EB",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz de directo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "akg-d112",
+   "fabricante": "AKG",
+   "modelo": "D112 MKII",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo",
+    "metales graves"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "akg-d5",
+   "fabricante": "AKG",
+   "modelo": "D5",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "akg-p170",
+   "fabricante": "AKG",
+   "modelo": "P170",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "hi-hat",
+    "overheads",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-d6",
+   "fabricante": "Audix",
+   "modelo": "D6",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "toms de piso",
+    "bajo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-i5",
+   "fabricante": "Audix",
+   "modelo": "i5",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "guitarra",
+    "metales"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-d2",
+   "fabricante": "Audix",
+   "modelo": "D2",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "metales"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-d4",
+   "fabricante": "Audix",
+   "modelo": "D4",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms de piso",
+    "bajo",
+    "bombo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-f6",
+   "fabricante": "Audix",
+   "modelo": "F6",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-om7",
+   "fabricante": "Audix",
+   "modelo": "OM7",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal con alto nivel"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-adx51",
+   "fabricante": "Audix",
+   "modelo": "ADX51",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "hi-hat",
+    "overheads",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audix-micro-d",
+   "fabricante": "Audix",
+   "modelo": "Micro-D",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "caja"
+   ],
+   "conector": "XLR3",
+   "notas": "clip miniatura para toms"
+  },
+  {
+   "id": "electrovoice-re20",
+   "fabricante": "Electro-Voice",
+   "modelo": "RE20",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "voz",
+    "locucion",
+    "bajo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-nd76",
+   "fabricante": "Electro-Voice",
+   "modelo": "ND76",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-nd86",
+   "fabricante": "Electro-Voice",
+   "modelo": "ND86",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-nd96",
+   "fabricante": "Electro-Voice",
+   "modelo": "ND96",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-nd46",
+   "fabricante": "Electro-Voice",
+   "modelo": "ND46",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "toms"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-nd44",
+   "fabricante": "Electro-Voice",
+   "modelo": "ND44",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-pl35",
+   "fabricante": "Electro-Voice",
+   "modelo": "PL35",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "electrovoice-pl80a",
+   "fabricante": "Electro-Voice",
+   "modelo": "PL80a",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal",
+    "coros"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "beyerdynamic-m88",
+   "fabricante": "beyerdynamic",
+   "modelo": "M 88 TG",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "toms",
+    "voz"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "beyerdynamic-m201",
+   "fabricante": "beyerdynamic",
+   "modelo": "M 201 TG",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "toms",
+    "hi-hat"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "beyerdynamic-m160",
+   "fabricante": "beyerdynamic",
+   "modelo": "M 160",
+   "tipo": "cinta",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "estudio",
+   "usos": [
+    "guitarra",
+    "metales",
+    "overheads"
+   ],
+   "conector": "XLR3",
+   "notas": "cinta doble; no aplicar phantom"
+  },
+  {
+   "id": "beyerdynamic-tg-v70",
+   "fabricante": "beyerdynamic",
+   "modelo": "TG V70",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "beyerdynamic-tg-i51",
+   "fabricante": "beyerdynamic",
+   "modelo": "TG I51",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "guitarra",
+    "metales"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "beyerdynamic-tg-d70",
+   "fabricante": "beyerdynamic",
+   "modelo": "TG D70",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "beyerdynamic-mce85",
+   "fabricante": "beyerdynamic",
+   "modelo": "MCE 85",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "coros",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "neumann-km184",
+   "fabricante": "Neumann",
+   "modelo": "KM 184",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "acustica",
+    "piano"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "neumann-km185",
+   "fabricante": "Neumann",
+   "modelo": "KM 185",
+   "tipo": "condensador",
+   "patron": "hipercardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "hi-hat",
+    "overheads",
+    "coro"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "neumann-kms105",
+   "fabricante": "Neumann",
+   "modelo": "KMS 105",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz principal premium"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "neumann-u87",
+   "fabricante": "Neumann",
+   "modelo": "U 87 Ai",
+   "tipo": "condensador",
+   "patron": "multipatron",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "voz",
+    "locucion"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "neumann-tlm103",
+   "fabricante": "Neumann",
+   "modelo": "TLM 103",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "voz",
+    "locucion"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "dpa-4099",
+   "fabricante": "DPA",
+   "modelo": "d:vote 4099",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "instrumento",
+   "usos": [
+    "clip para instrumentos acusticos",
+    "cuerdas",
+    "metales",
+    "toms"
+   ],
+   "conector": "XLR3 (adaptador)"
+  },
+  {
+   "id": "dpa-4011",
+   "fabricante": "DPA",
+   "modelo": "d:dicate 4011",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "piano",
+    "orquesta"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "dpa-4018",
+   "fabricante": "DPA",
+   "modelo": "d:dicate 4018",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "voz de directo",
+    "instrumentos"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "dpa-4088",
+   "fabricante": "DPA",
+   "modelo": "d:fine 4088 (headset)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "headset",
+   "usos": [
+    "voz sobre escenario",
+    "teatro",
+    "coach"
+   ],
+   "conector": "MicroDot / TA4F / XLR (segun adaptador)"
+  },
+  {
+   "id": "dpa-4060",
+   "fabricante": "DPA",
+   "modelo": "d:screet 4060 (lavalier)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador",
+    "teatro"
+   ],
+   "conector": "MicroDot"
+  },
+  {
+   "id": "dpa-4061",
+   "fabricante": "DPA",
+   "modelo": "d:screet 4061 (lavalier)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador",
+    "teatro"
+   ],
+   "conector": "MicroDot"
+  },
+  {
+   "id": "dpa-4066",
+   "fabricante": "DPA",
+   "modelo": "d:fine 4066 (headset)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "headset",
+   "usos": [
+    "voz sobre escenario",
+    "teatro"
+   ],
+   "conector": "MicroDot"
+  },
+  {
+   "id": "sennheiser-me2",
+   "fabricante": "Sennheiser",
+   "modelo": "ME 2-II (lavalier)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador"
+   ],
+   "conector": "3.5 mm (bloqueo)"
+  },
+  {
+   "id": "sennheiser-me3",
+   "fabricante": "Sennheiser",
+   "modelo": "ME 3-II (headset)",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "headset",
+   "usos": [
+    "voz sobre escenario",
+    "orador"
+   ],
+   "conector": "3.5 mm (bloqueo)"
+  },
+  {
+   "id": "shure-wl93",
+   "fabricante": "Shure",
+   "modelo": "WL93 (lavalier)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador",
+    "teatro"
+   ],
+   "conector": "TA4F"
+  },
+  {
+   "id": "shure-wl185",
+   "fabricante": "Shure",
+   "modelo": "WL185 (lavalier)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador"
+   ],
+   "conector": "TA4F"
+  },
+  {
+   "id": "shure-wh30",
+   "fabricante": "Shure",
+   "modelo": "WH30 (headset)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "headset",
+   "usos": [
+    "voz sobre escenario",
+    "fitness",
+    "conferencia"
+   ],
+   "conector": "TA4F"
+  },
+  {
+   "id": "shure-mx153",
+   "fabricante": "Shure",
+   "modelo": "MX153 (earset)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "headset",
+   "usos": [
+    "orador discreto",
+    "teatro"
+   ],
+   "conector": "TA4F"
+  },
+  {
+   "id": "countryman-e6",
+   "fabricante": "Countryman",
+   "modelo": "E6 (earset)",
+   "tipo": "condensador",
+   "patron": "omnidireccional/direccional",
+   "phantom": false,
+   "categoria": "headset",
+   "usos": [
+    "teatro",
+    "orador discreto"
+   ],
+   "conector": "segun adaptador"
+  },
+  {
+   "id": "countryman-b3",
+   "fabricante": "Countryman",
+   "modelo": "B3 (lavalier)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador",
+    "teatro"
+   ],
+   "conector": "segun adaptador"
+  },
+  {
+   "id": "crown-pcc160",
+   "fabricante": "Crown",
+   "modelo": "PCC-160",
+   "tipo": "condensador",
+   "patron": "semicardioide (boundary)",
+   "phantom": true,
+   "categoria": "boundary",
+   "usos": [
+    "mesa de conferencia",
+    "teatro (huellas)",
+    "piano"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audio-technica-atm350",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATM350",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "clip para metales",
+    "cuerdas",
+    "toms"
+   ],
+   "conector": "cable con modulo de alimentacion",
+   "notas": "alimentacion por modulo; verificar adaptador"
+  },
+  {
+   "id": "audio-technica-at2020",
+   "fabricante": "Audio-Technica",
+   "modelo": "AT2020",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "voz",
+    "acustica",
+    "podcast"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audio-technica-at4050",
+   "fabricante": "Audio-Technica",
+   "modelo": "AT4050",
+   "tipo": "condensador",
+   "patron": "multipatron",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "voz",
+    "overheads",
+    "piano"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audio-technica-atm250",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATM250",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo",
+    "metales graves"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audio-technica-atm650",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATM650",
+   "tipo": "dinamico",
+   "patron": "hipercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "caja",
+    "guitarra",
+    "toms"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audio-technica-atm710",
+   "fabricante": "Audio-Technica",
+   "modelo": "ATM710",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz de directo"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "audio-technica-pro35",
+   "fabricante": "Audio-Technica",
+   "modelo": "PRO 35 (clip)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "instrumento",
+   "usos": [
+    "cuerdas",
+    "metales",
+    "caja",
+    "toms"
+   ],
+   "conector": "XLR3 (modulo)"
+  },
+  {
+   "id": "audio-technica-u851r",
+   "fabricante": "Audio-Technica",
+   "modelo": "U851R (boundary)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "boundary",
+   "usos": [
+    "mesa de conferencia",
+    "escenario"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "rode-nt5",
+   "fabricante": "RODE",
+   "modelo": "NT5",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "hi-hat",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "rode-m5",
+   "fabricante": "RODE",
+   "modelo": "M5",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "hi-hat",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "rode-ntg4",
+   "fabricante": "RODE",
+   "modelo": "NTG4+ (shotgun)",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "shotgun",
+   "usos": [
+    "video",
+    "captacion lejana"
+   ],
+   "conector": "XLR3",
+   "notas": "tambien bateria interna"
+  },
+  {
+   "id": "rode-ntg2",
+   "fabricante": "RODE",
+   "modelo": "NTG2 (shotgun)",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "shotgun",
+   "usos": [
+    "video",
+    "captacion lejana"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sontronics-sigma",
+   "fabricante": "Sontronics",
+   "modelo": "Sigma",
+   "tipo": "cinta",
+   "patron": "bidireccional",
+   "phantom": false,
+   "categoria": "estudio",
+   "usos": [
+    "guitarra",
+    "metales",
+    "overheads",
+    "cuerdas"
+   ],
+   "conector": "XLR3",
+   "notas": "cinta; evitar phantom si el fabricante no lo admite"
+  },
+  {
+   "id": "royer-r121",
+   "fabricante": "Royer",
+   "modelo": "R-121",
+   "tipo": "cinta",
+   "patron": "bidireccional",
+   "phantom": false,
+   "categoria": "estudio",
+   "usos": [
+    "guitarra",
+    "metales",
+    "overheads"
+   ],
+   "conector": "XLR3",
+   "notas": "cinta pasiva: no aplicar +48 V con cables defectuosos"
+  },
+  {
+   "id": "samson-q7",
+   "fabricante": "Samson",
+   "modelo": "Q7",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "oradores"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "samson-c02",
+   "fabricante": "Samson",
+   "modelo": "C02 (par)",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "behringer-b1",
+   "fabricante": "Behringer",
+   "modelo": "B-1",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "voz",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "behringer-xm8500",
+   "fabricante": "Behringer",
+   "modelo": "XM8500",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "oradores"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "behringer-xm1800s",
+   "fabricante": "Behringer",
+   "modelo": "XM1800S (par)",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "coros",
+    "instrumentos"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "behringer-c2",
+   "fabricante": "Behringer",
+   "modelo": "C-2 (par)",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "lewitt-lct240",
+   "fabricante": "Lewitt",
+   "modelo": "LCT 240 PRO",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "voz",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "lewitt-mtp550",
+   "fabricante": "Lewitt",
+   "modelo": "MTP 550 DM",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "lewitt-dtp340",
+   "fabricante": "Lewitt",
+   "modelo": "DTP 340 TT",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "caja",
+    "metales"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "telefunken-m80",
+   "fabricante": "Telefunken",
+   "modelo": "M80",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "heil-pr40",
+   "fabricante": "Heil Sound",
+   "modelo": "PR 40",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "bombo",
+   "usos": [
+    "bombo",
+    "bajo",
+    "voz grave"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "heil-pr30",
+   "fabricante": "Heil Sound",
+   "modelo": "PR 30",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "guitarra",
+    "caja",
+    "toms"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-md441u",
+   "fabricante": "Sennheiser",
+   "modelo": "MD 441-U",
+   "tipo": "dinamico",
+   "patron": "supercardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "voz",
+    "toms",
+    "metales",
+    "guitarra"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e865",
+   "fabricante": "Sennheiser",
+   "modelo": "e865",
+   "tipo": "condensador",
+   "patron": "supercardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz principal premium"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-e855",
+   "fabricante": "Sennheiser",
+   "modelo": "e855",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz",
+    "coros"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "sennheiser-mke2",
+   "fabricante": "Sennheiser",
+   "modelo": "MKE 2 (lavalier)",
+   "tipo": "condensador",
+   "patron": "omnidireccional",
+   "phantom": false,
+   "categoria": "lavalier",
+   "usos": [
+    "lavalier orador",
+    "teatro"
+   ],
+   "conector": "3.5 mm (bloqueo)"
+  },
+  {
+   "id": "schoeps-cmc6-mk4",
+   "fabricante": "Schoeps",
+   "modelo": "CMC 6 + MK 4",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "estudio",
+   "usos": [
+    "orquesta",
+    "coro",
+    "piano",
+    "acustica"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "earthworks-sr314",
+   "fabricante": "Earthworks",
+   "modelo": "SR314",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "voz",
+   "usos": [
+    "voz principal"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "earthworks-tc30k",
+   "fabricante": "Earthworks",
+   "modelo": "TC30K",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "acustica",
+    "piano"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "earthworks-sr25",
+   "fabricante": "Earthworks",
+   "modelo": "SR25",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "overhead",
+   "usos": [
+    "overheads",
+    "acustica",
+    "coro"
+   ],
+   "conector": "XLR3"
+  },
+  {
+   "id": "rode-m3",
+   "fabricante": "RODE",
+   "modelo": "M3",
+   "tipo": "condensador",
+   "patron": "cardioide",
+   "phantom": true,
+   "categoria": "instrumento",
+   "usos": [
+    "percusion",
+    "vientos",
+    "overheads",
+    "acustica"
+   ],
+   "conector": "XLR3",
+   "notas": "alimentacion 48 V phantom o pila 9 V; filtro pasa-altos y pad interno",
+   "verificar": true
+  },
+  {
+   "id": "shure-pga56",
+   "fabricante": "Shure",
+   "modelo": "PGA56",
+   "tipo": "dinamico",
+   "patron": "cardioide",
+   "phantom": false,
+   "categoria": "instrumento",
+   "usos": [
+    "toms",
+    "caja"
+   ],
+   "conector": "XLR3",
+   "fuente_url": "https://www.shure.com/en-US/products/microphones/pga56",
+   "fecha_verificacion": "2026-12-02",
+   "campos_verificados": [
+    "tipo",
+    "patron"
+   ]
+  }
+ ]
+}

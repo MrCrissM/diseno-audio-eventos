@@ -1,0 +1,41 @@
+{
+  "meta": {"nombre": "Concierto Rock - Sala 3000 pax", "tipo": "concierto", "fecha": "2026-01-12", "version": "1.0"},
+  "recinto": {
+    "genero": "pop_rock",
+    "audiencia": 3000,
+    "distancia_max_audiencia_m": 35,
+    "temperatura_c": 22,
+    "spl_objetivo_db": 100,
+    "headroom_db": 8,
+    "sub_cardioide": true,
+    "sub_a_main_horizontal_m": 0.5,
+    "sub_a_main_vertical_m": 6
+  },
+  "consola": {"ref": "digico-sd9", "modelo": "Digico SD9 (FOH)", "entradas": 48},
+  "stagebox": {"ref": "generico-stagebox-dante-32-16", "nombre": "Stagebox 32/16", "entradas": 32},
+  "red_audio": {"protocolo": "Dante"},
+  "iem": {"canales_rf": 4},
+  "entradas": [
+    {"ch": 1, "fuente": "Bombo in", "microfono_ref": "shure-beta91a", "microfono": "Beta 91A", "tipo": "mic", "stand": "interno", "pos_escenario": [0.5, 0.15]},
+    {"ch": 2, "fuente": "Bombo out", "microfono_ref": "shure-beta52a", "microfono": "Beta 52A", "tipo": "mic", "stand": "corto", "pos_escenario": [0.52, 0.2]},
+    {"ch": 3, "fuente": "Caja", "microfono_ref": "shure-sm57", "microfono": "SM57", "tipo": "mic", "stand": "clip", "pos_escenario": [0.46, 0.2]},
+    {"ch": 4, "fuente": "OH L", "microfono_ref": "shure-ksm137", "microfono": "KSM137", "tipo": "mic_condensador", "phantom": true, "stand": "jirafa", "pos_escenario": [0.42, 0.12]},
+    {"ch": 5, "fuente": "OH R", "microfono_ref": "shure-ksm137", "microfono": "KSM137", "tipo": "mic_condensador", "phantom": true, "stand": "jirafa", "pos_escenario": [0.58, 0.12]},
+    {"ch": 6, "fuente": "Bajo DI", "di_ref": "radial-jdi", "di": "Radial JDI", "tipo": "di", "pos_escenario": [0.8, 0.3]},
+    {"ch": 7, "fuente": "Guitarra", "microfono_ref": "shure-sm57", "microfono": "SM57", "tipo": "mic", "stand": "corto", "pos_escenario": [0.2, 0.3]},
+    {"ch": 8, "fuente": "Voz principal", "microfono": "SM58 / Beta 58", "tipo": "mic", "stand": "jirafa", "pos_escenario": [0.5, 0.75]},
+    {"ch": 9, "fuente": "Coro 1", "microfono": "SM58", "tipo": "mic", "stand": "jirafa", "pos_escenario": [0.3, 0.6]}
+  ],
+  "amplificadores": [
+    {"id": "AMP-MAIN", "ref": "generico-4x2000", "modelo": "Ampli 4 canales 4x2000W@4ohm", "canales": 4, "cantidad": 2, "potencia_total_w": 8000, "impedancia_min_ohm": 4, "potencia_por_canal_w": {"4": 2000, "8": 1200}},
+    {"id": "AMP-SUB", "ref": "generico-2x4000", "modelo": "Ampli 2 canales 2x4000W@4ohm", "canales": 2, "cantidad": 2, "potencia_total_w": 8000, "impedancia_min_ohm": 2, "potencia_por_canal_w": {"4": 4000, "8": 2400}},
+    {"id": "AMP-MON", "ref": "generico-4x1000", "modelo": "Ampli 4 canales 4x1000W@8ohm", "canales": 4, "cantidad": 1, "potencia_total_w": 4000, "impedancia_min_ohm": 4, "potencia_por_canal_w": {"4": 1000, "8": 600}}
+  ],
+  "altavoces": [
+    {"id": "MAIN-L", "ref": "generico-linearray-8", "rol": "main", "modelo": "Line array 8 cajas", "cantidad": 8, "sensibilidad_db": 100, "potencia_rms_w": 600, "impedancia_ohm": 8, "cantidad_por_canal": 2, "canales_usados": 4, "amplificador": "AMP-MAIN", "cable_m": 30, "cable_mm2": 4, "pos_escenario": [0.1, 0.5]},
+    {"id": "SUB-L", "ref": "generico-sub-18-doble", "rol": "sub", "modelo": "Sub 18'' doble", "cantidad": 4, "sensibilidad_db": 98, "potencia_rms_w": 1600, "impedancia_ohm": 4, "cantidad_por_canal": 1, "canales_usados": 2, "amplificador": "AMP-SUB", "cable_m": 25, "cable_mm2": 6, "pos_escenario": [0.25, 0.9]},
+    {"id": "FF-1", "ref": "generico-frontfill", "rol": "front_fill", "modelo": "Front fill compacto", "cantidad": 4, "sensibilidad_db": 95, "potencia_rms_w": 300, "impedancia_ohm": 8, "cantidad_por_canal": 1, "canales_usados": 1, "amplificador": "AMP-MON", "distancia_a_principal_m": 3, "cable_m": 15, "cable_mm2": 2.5},
+    {"id": "WEDGE-1", "ref": "generico-wedge-12", "rol": "monitor", "modelo": "Wedge 12''", "cantidad": 4, "sensibilidad_db": 97, "potencia_rms_w": 400, "impedancia_ohm": 8, "cantidad_por_canal": 1, "canales_usados": 3, "amplificador": "AMP-MON", "cable_m": 15, "cable_mm2": 2.5, "pos_escenario": [0.5, 0.9]}
+  ],
+  "energia": {"voltaje_v": 230, "breaker_a": 32, "circuitos": 4, "otros_w": 3000, "tierra_ohm": 3.5}
+}

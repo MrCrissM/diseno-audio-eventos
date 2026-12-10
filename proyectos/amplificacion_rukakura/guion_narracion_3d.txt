@@ -1,0 +1,19 @@
+Guion de la narración del recorrido 3D (lo que se dice y cuándo)
+
+[0:04] La sala: El local mide unos 70 por 30 metros, aproximado, y recibe a 1000 personas.
+[0:09] La sala: El escenario está al centro, y la audiencia queda a solo dos o tres metros de los equipos.
+[0:16] Escenario y púlpito: Los músicos ocupan la izquierda del púlpito: 9 grupos y 24 canales.
+[0:21] Escenario y púlpito: En el púlpito hay 2 micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica.
+[0:29] Altavoces: Junto al escenario hay 8 cajas. Las principales son J B L eon 615: 500 vatios continuos, hasta 127 decibelios.
+[0:38] Altavoces: Pegadas a ellas van J B L eon 612: 500 vatios continuos, hasta 126 decibelios.
+[0:46] Altavoces: 2 altavoces de graves Wharfedale, de 500 vatios, a cada lado del púlpito, alimentados por un amplificador Crest.
+[0:53] Altavoces: Cada caja pasa la señal a la siguiente por su salida de paso, de dentro hacia afuera.
+[0:58] Altavoces: En los extremos, a 34 metros del centro, van J B L eon 510 de 280 vatios. Necesitan unos 112 milisegundos de retardo.
+[1:09] Consola y transmisión: La consola de sonido equis 32 está en el centro, a 20 metros del púlpito, hacia el fondo.
+[1:15] Consola y transmisión: Junto a ella, la equis 32 Compact recibe una copia para la transmisión en vivo.
+[1:21] Consola y transmisión: Desde aquí se ve el escenario de frente, como lo oye el público.
+[1:26] Red y retornos: La señal viaja por a e ese 50: la ese 32 y la ese de 8, de la batería, llegan a la consola.
+[1:32] Red y retornos: Los retornos son 10 mezclas por cable: 8 por un amplificador de auriculares y 2 individuales.
+[1:40] Alimentación: 2 sistemas de alimentación ininterrumpida protegen la consola y la caja de escenario. Las cajas activas necesitan alimentación en todo el local.
+[1:50] Resumen: Quedan 2 salidas libres en la ese 32. Faltan medidas reales y varios modelos por confirmar.
+[1:57] Resumen: Las posiciones y los tamaños son estimados: se confirman en el sitio.

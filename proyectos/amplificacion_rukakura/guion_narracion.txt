@@ -1,0 +1,22 @@
+Guion de la narración (lo que se dice y cuándo)
+
+[0:04] Planta del local: El local mide unos 70 por 30 metros, aproximado, y recibe a 1000 personas.
+[0:10] Planta del local: El escenario está al centro del local.
+[0:12] Planta del local: Los músicos quedan a la izquierda del púlpito, vistos desde la consola.
+[0:17] Planta del local: Las cajas activas se conectan en serie por la salida de paso: cada una pasa la señal a la siguiente.
+[0:23] Planta del local: La consola principal queda a 20 metros del púlpito, hacia el fondo.
+[0:27] Planta del local: Posiciones estimadas: se confirman con medidas en el sitio.
+[0:33] Escenario en detalle: Detalle del escenario.
+[0:36] Escenario en detalle: Zona de músicos: 9 grupos y 24 canales. Los oradores usan 2 micrófonos inalámbricos en el púlpito.
+[0:44] Escenario en detalle: 8 cajas junto al escenario, con los altavoces de graves a cada lado del púlpito.
+[0:49] Escenario en detalle: Las 2 cajas de los extremos continúan la cadena fuera de esta vista.
+[0:55] Conexionado de señal: 26 canales de entrada llegan a la ese 32 y a la ese de 8, batería.
+[1:03] Conexionado de señal: La señal viaja por la red a e ese 50 hasta la equis 32 principal.
+[1:08] Conexionado de señal: La equis 32 Compact, transmisión en vivo, recibe la señal de la equis 32 principal.
+[1:14] Conexionado de señal: En el escenario, las cajas activas salen por cable equis ele erre y se encadenan por la salida de paso; los altavoces de graves van por un amplificador.
+[1:23] Conexionado de señal: Los retornos son 10 mezclas: 8 por el amplificador de auriculares Behringer y 2 por amplificadores individuales.
+[1:32] Red de audio y alimentación: Red de audio a e ese 50: enlaces entre las cajas de escenario y las consolas.
+[1:39] Red de audio y alimentación: Alimentación: 2 sistemas de alimentación ininterrumpida protegen la consola y la caja de escenario.
+[1:47] Capacidad del sistema: Capacidad del sistema frente a lo que ofrece cada equipo.
+[1:54] Capacidad del sistema: Quedan 2 salidas libres en la ese 32. Dar salida propia con retardo a 2 cajas de los extremos dejaría 0 libres.
+[2:03] Resumen y pendientes: Lo que hay que resolver antes de cerrar el diseño.

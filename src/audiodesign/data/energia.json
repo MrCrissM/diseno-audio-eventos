@@ -1,0 +1,248 @@
+{
+ "_meta": {
+  "categoria": "energia",
+  "nota": "Distribucion electrica. Capacidades teoricas; aplicar normativa local y dejar margen del 20 %."
+ },
+ "items": [
+  {
+   "id": "acom-125a-3f",
+   "modelo": "Acometida trifasica 125 A (CEE 125)",
+   "tipo": "acometida",
+   "voltaje_v": 400,
+   "corriente_a": 125,
+   "fases": 3,
+   "conector": "cee-125-3f"
+  },
+  {
+   "id": "acom-63a-3f",
+   "modelo": "Acometida trifasica 63 A (CEE 63)",
+   "tipo": "acometida",
+   "voltaje_v": 400,
+   "corriente_a": 63,
+   "fases": 3,
+   "conector": "cee-63-3f"
+  },
+  {
+   "id": "acom-32a-3f",
+   "modelo": "Acometida trifasica 32 A (CEE 32)",
+   "tipo": "acometida",
+   "voltaje_v": 400,
+   "corriente_a": 32,
+   "fases": 3,
+   "conector": "cee-32-3f"
+  },
+  {
+   "id": "acom-16a-3f",
+   "modelo": "Acometida trifasica 16 A (CEE 16)",
+   "tipo": "acometida",
+   "voltaje_v": 400,
+   "corriente_a": 16,
+   "fases": 3,
+   "conector": "cee-16-3f"
+  },
+  {
+   "id": "acom-32a-1f",
+   "modelo": "Acometida monofasica 32 A",
+   "tipo": "acometida",
+   "voltaje_v": 230,
+   "corriente_a": 32,
+   "fases": 1,
+   "conector": "cee-32-1f"
+  },
+  {
+   "id": "acom-16a-1f",
+   "modelo": "Acometida monofasica 16 A",
+   "tipo": "acometida",
+   "voltaje_v": 230,
+   "corriente_a": 16,
+   "fases": 1,
+   "conector": "cee-16-1f"
+  },
+  {
+   "id": "dist-cee63-6x16",
+   "modelo": "Distribuidor 63 A trifasico a 6 x 16 A monofasico",
+   "tipo": "distribucion",
+   "voltaje_v": 230,
+   "corriente_a": 63,
+   "fases": 3,
+   "salidas": 6,
+   "salida_a": 16
+  },
+  {
+   "id": "dist-cee32-6x16",
+   "modelo": "Distribuidor 32 A trifasico a 6 x 16 A monofasico",
+   "tipo": "distribucion",
+   "voltaje_v": 230,
+   "corriente_a": 32,
+   "fases": 3,
+   "salidas": 6,
+   "salida_a": 16
+  },
+  {
+   "id": "dist-cee125-12x16",
+   "modelo": "Distribuidor 125 A trifasico a 12 x 16 A monofasico",
+   "tipo": "distribucion",
+   "voltaje_v": 230,
+   "corriente_a": 125,
+   "fases": 3,
+   "salidas": 12,
+   "salida_a": 16
+  },
+  {
+   "id": "dist-powercon-8",
+   "modelo": "Distribuidor powerCON 8 x 16 A",
+   "tipo": "distribucion",
+   "voltaje_v": 230,
+   "corriente_a": 16,
+   "salidas": 8,
+   "conector": "powercon-a"
+  },
+  {
+   "id": "regleta-schuko-6",
+   "modelo": "Regleta Schuko 6 tomas",
+   "tipo": "regleta",
+   "voltaje_v": 230,
+   "corriente_a": 16,
+   "salidas": 6,
+   "conector": "schuko"
+  },
+  {
+   "id": "regleta-iec-8",
+   "modelo": "Regleta IEC 8 tomas",
+   "tipo": "regleta",
+   "voltaje_v": 230,
+   "corriente_a": 10,
+   "salidas": 8,
+   "conector": "iec-c13"
+  },
+  {
+   "id": "regleta-rack-pdu",
+   "modelo": "PDU de rack con secuenciador",
+   "tipo": "regleta",
+   "voltaje_v": 230,
+   "corriente_a": 16,
+   "salidas": 8,
+   "usos": [
+    "encendido secuencial"
+   ]
+  },
+  {
+   "id": "ups-2000",
+   "modelo": "SAI / UPS 2000 VA",
+   "tipo": "ups",
+   "voltaje_v": 230,
+   "potencia_va": 2000,
+   "usos": [
+    "consola",
+    "DSP",
+    "red"
+   ]
+  },
+  {
+   "id": "ups-3000",
+   "modelo": "SAI / UPS 3000 VA",
+   "tipo": "ups",
+   "voltaje_v": 230,
+   "potencia_va": 3000,
+   "usos": [
+    "consola",
+    "DSP",
+    "red"
+   ]
+  },
+  {
+   "id": "generador-20kva",
+   "modelo": "Grupo electrogeno 20 kVA",
+   "tipo": "generador",
+   "voltaje_v": 400,
+   "potencia_kva": 20,
+   "fases": 3,
+   "usos": [
+    "exterior"
+   ]
+  },
+  {
+   "id": "generador-60kva",
+   "modelo": "Grupo electrogeno 60 kVA",
+   "tipo": "generador",
+   "voltaje_v": 400,
+   "potencia_kva": 60,
+   "fases": 3,
+   "usos": [
+    "exterior",
+    "festival"
+   ]
+  },
+  {
+   "id": "generador-125kva",
+   "modelo": "Grupo electrogeno 125 kVA",
+   "tipo": "generador",
+   "voltaje_v": 400,
+   "potencia_kva": 125,
+   "fases": 3,
+   "usos": [
+    "festival",
+    "gira"
+   ]
+  },
+  {
+   "id": "diferencial-30ma",
+   "modelo": "Diferencial 30 mA",
+   "tipo": "proteccion",
+   "usos": [
+    "proteccion de personas"
+   ],
+   "notas": "en exterior es obligatorio"
+  },
+  {
+   "id": "magnetotermico-16a",
+   "modelo": "Magnetotermico 16 A",
+   "tipo": "proteccion",
+   "corriente_a": 16
+  },
+  {
+   "id": "magnetotermico-32a",
+   "modelo": "Magnetotermico 32 A",
+   "tipo": "proteccion",
+   "corriente_a": 32
+  },
+  {
+   "id": "tierra-pica",
+   "modelo": "Pica de tierra",
+   "tipo": "tierra",
+   "usos": [
+    "toma de tierra auxiliar"
+   ],
+   "notas": "resistencia objetivo <= 5 ohm; medir con telurometro"
+  },
+  {
+   "id": "aislador-transformador",
+   "modelo": "Transformador de aislamiento",
+   "tipo": "aislamiento",
+   "usos": [
+    "eliminar lazos de tierra",
+    "equipo sensible"
+   ]
+  },
+  {
+   "id": "acondicionador-red",
+   "modelo": "Acondicionador / filtro de red",
+   "tipo": "filtro",
+   "usos": [
+    "proteger de picos",
+    "reducir ruido"
+   ]
+  },
+  {
+   "id": "forza-ups-por-confirmar",
+   "modelo": "UPS Forza (modelo por confirmar)",
+   "tipo": "ups",
+   "voltaje_v": 230,
+   "verificar": true,
+   "usos": [
+    "consola",
+    "stagebox"
+   ]
+  }
+ ]
+}
