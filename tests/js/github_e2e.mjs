@@ -29,9 +29,11 @@ await p.route("https://api.github.com/**", async (route) => {
 
 try {
   await p.goto(url);
+  await p.waitForSelector("#gs");
+  check("un visitante no ve ningun boton Editar ni herramientas de edicion", (await p.isHidden("#edt")) && (await p.isHidden("#logout")) && (await p.isHidden('button.nav[data-v="proyecto"]')) && !(await p.evaluate(() => document.body.classList.contains("edit"))));
+  await p.goto(url + "?admin");
   await p.waitForSelector("#edt");
-  check("la web publicada carga con boton Editar y sin errores", errors.length === 0, errors.join(" | "));
-  check("para un visitante no hay herramientas de edicion visibles", (await p.isHidden("#logout")) && (await p.isHidden('button.nav[data-v="proyecto"]')) && !(await p.evaluate(() => document.body.classList.contains("edit"))));
+  check("el propietario abre la web con ?admin y aparece el boton Editar, sin errores", (await p.isVisible("#edt")) && errors.length === 0, errors.join(" | "));
   await p.click("#edt");
   await p.waitForSelector("dialog#dlg[open]");
   check("Editar pide identificarse como administrador", (await p.textContent("dialog#dlg h3")).includes("administrador"));
@@ -73,8 +75,8 @@ try {
   await p.click("#ed-save");
   await p.waitForFunction(() => /no acept/i.test(document.querySelector("#toast")?.textContent || ""));
   check("si GitHub rechaza el token se cierra la sesion de administrador", (await p.evaluate(() => !sessionStorage.getItem("ed.gh"))));
-  await p.reload(); await p.waitForSelector("#edt");
-  check("tras recargar vuelve a pedir identificacion", !(await p.evaluate(() => document.body.classList.contains("edit"))));
+  await p.goto(url); await p.waitForSelector("#gs");
+  check("tras cerrar la sesion el boton vuelve a esconderse", (await p.isHidden("#edt")) && !(await p.evaluate(() => document.body.classList.contains("edit"))));
   check("sin errores de JavaScript en toda la sesion", errors.length === 0, errors.join(" | "));
 } finally {
   await browser.close();

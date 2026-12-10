@@ -22,3 +22,6 @@ __pycache__/
 # editor local: copia de seguridad y temporales
 *.json.bak
 *.json.tmp
+
+# documentacion interna: solo en este equipo
+docs/interno/

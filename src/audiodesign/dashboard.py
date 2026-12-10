@@ -724,7 +724,7 @@ def _dashboard_html(p: dict[str, Any], tour3d: bool, media: list[dict[str, str]]
     local = bool(edit and edit.get("modo") == "local")
     tools = ""
     if edit:
-        tools = (f'<button class="b" type="button" id="edt" aria-pressed="false">{_icon("edit")}<span class="lbl">Editar</span></button>'
+        tools = (f'<button class="b" type="button" id="edt" aria-pressed="false"{"" if local else " hidden"}>{_icon("edit")}<span class="lbl">Editar</span></button>'
                  + (f'<button class="b ed-only" type="button" id="undo">{_icon("undo")}<span class="lbl">Deshacer</span></button>' if local else "")
                  + (f'<button class="b pri ed-only" type="button" id="pub">{_icon("publish")}<span class="lbl">Publicar</span></button>' if local else
                     f'<button class="b ed-only" type="button" id="logout" title="Cerrar la sesion de administrador">{_icon("lock")}<span class="lbl">Salir</span></button>'))

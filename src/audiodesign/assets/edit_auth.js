@@ -4,7 +4,15 @@
   function ghHeaders(tok){return {"Authorization":"Bearer "+tok,"Accept":"application/vnd.github+json","Content-Type":"application/json"}}
   function ghToken(){try{return sessionStorage.getItem("ed.gh")||localStorage.getItem("ed.gh")||""}catch(e){return ""}}
   EDX.session=function(){return E&&E.modo==="local"?true:!!ghToken()};
-  EDX.logout=function(){try{sessionStorage.removeItem("ed.gh");localStorage.removeItem("ed.gh")}catch(e){}};
+  EDX.logout=function(){try{sessionStorage.removeItem("ed.gh");localStorage.removeItem("ed.gh");localStorage.removeItem("ed.admin")}catch(e){}var b=document.getElementById("edt");if(b&&E.modo!=="local")b.hidden=true};
+  // Para los visitantes el boton Editar no existe: solo se muestra en un equipo que ya entro como administrador o al abrir la web con ?admin (o Ctrl+Alt+E).
+  EDX.gate=function(){
+    var b=document.getElementById("edt");if(!b||E.modo==="local")return;
+    var known=false;try{known=!!(ghToken()||localStorage.getItem("ed.admin"))}catch(e){}
+    var asked=/[?&]admin(=|&|$)/.test(location.search);
+    b.hidden=!(known||asked);
+    document.addEventListener("keydown",function(e){if(e.ctrlKey&&e.altKey&&String(e.key).toLowerCase()==="e"){e.preventDefault();b.hidden=false;if(!editing)b.click()}});
+  };
   EDX.paint=function(on){EDX.paints.forEach(function(f){f(on)})};
   function ghCheck(tok){
     var repo=E.repo;
@@ -37,7 +45,7 @@
       var tok=f.get("tok");if(!tok){showErr(["Pega el token de GitHub."]);return false}
       btn.disabled=true;btn.textContent="Comprobando…";
       ghCheck(tok).then(function(){
-        try{(f.get("rec")?localStorage:sessionStorage).setItem("ed.gh",tok)}catch(e){}
+        try{(f.get("rec")?localStorage:sessionStorage).setItem("ed.gh",tok);localStorage.setItem("ed.admin","1")}catch(e){}
         closeDlg();toast("Sesion de administrador iniciada.");done()
       }).catch(function(e){btn.disabled=false;btn.textContent="Entrar";showErr([e.message||String(e)])});
       return false;

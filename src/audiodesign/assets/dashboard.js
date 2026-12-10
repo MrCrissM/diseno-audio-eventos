@@ -484,6 +484,7 @@ if(typeof document!=="undefined"){(function(){
       else if(b.hasAttribute("data-more")){openSpeaker(+b.getAttribute("data-more"))}
     });
     window.addEventListener("beforeunload",function(e){if(pending.size){e.preventDefault();e.returnValue=""}});
+    EDX.gate();
     paintEdit();
     try{var m=sessionStorage.getItem("ed.toast");if(m){sessionStorage.removeItem("ed.toast");toast(m)}}catch(e){}
   }

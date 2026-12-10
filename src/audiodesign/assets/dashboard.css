@@ -254,3 +254,4 @@ body.edit .ro-only{display:none!important}
 .viewer.diag-ed g.n:hover rect{stroke-width:2.4}
 .viewer.diag-ed path.eh:hover+*,.viewer.diag-ed text.el:hover{text-decoration:underline}
 dialog#dlg h4{font-size:14px}
+#edt[hidden],#logout[hidden]{display:none!important}
