@@ -63,6 +63,34 @@ def room_volume(r: dict[str, Any]) -> float | None:
     return float(r["ancho_m"]) * float(r["fondo_m"]) * (ce[0] + ce[1]) / 2
 
 
+STAGE_HEIGHT = 0.8
+
+
+def on_stage(r: dict[str, Any], x: float, y: float) -> bool:
+    """True si el punto (x, y) cae sobre la tarima del escenario."""
+    st = r.get("escenario")
+    return bool(st) and st["x_m"] <= x <= st["x_m"] + st["ancho_m"] and 0 <= y <= st["fondo_m"]
+
+
+def stagebox_pos(r: dict[str, Any]) -> list[float] | None:
+    """Posicion [x, y] del stagebox: la del proyecto (`stagebox_m`) o, si no hay, junto a la zona de musicos (al fondo) o sobre el escenario."""
+    sb, z, st = r.get("stagebox_m"), r.get("zona_musicos"), r.get("escenario")
+    if sb:
+        return [float(sb[0]), float(sb[1])]
+    if z:
+        return [round(z["x_m"] + z["ancho_m"] / 2, 2), round(z["y_m"] + 0.5, 2)]
+    if st:
+        return [round(st["x_m"] + st["ancho_m"] * 0.55, 2), 0.8]
+    return None
+
+
+def audience_front_m(r: dict[str, Any]) -> float:
+    """Donde empieza la zona del publico: frente del escenario o de la zona de musicos (lo que mas avance) mas la distancia minima al publico."""
+    st, z = r.get("escenario") or {}, r.get("zona_musicos")
+    front = max(float(st.get("fondo_m", 0)), float(z["y_m"] + z["fondo_m"]) if z else 0.0)
+    return front + float(r.get("distancia_min_audiencia_m", 0))
+
+
 def validate(data: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     meta = data.get("meta", {})

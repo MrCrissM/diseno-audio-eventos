@@ -55,22 +55,24 @@ def build_script(g: dict[str, Any], p: dict[str, Any]) -> list[dict[str, Any]]:
     steps = [{"t": 0.4, "shot": "aerea", "text": f"El local mide unos {_fmt(W)} x {_fmt(D)} m (aproximado){roof}" + (f" y recibe a {aud} personas." if aud else "."),
               "say": f"El local mide unos {_fmt(W)} por {_fmt(D)} metros, aproximado{roof_say}" + (f", y recibe a {aud} personas." if aud else ".")}]
     if g["escenario"]:
-        steps.append({"t": 4.2, "shot": "escenario", "text": "El escenario está al centro, y la audiencia queda a solo 2 o 3 metros de los equipos.",
-                      "say": "El escenario está al centro, y la audiencia queda a solo dos o tres metros de los equipos."})
+        e = g["escenario"]
+        steps.append({"t": 4.2, "shot": "escenario",
+                      "text": f"El escenario, de {_fmt(e['ancho'])} x {_fmt(e['fondo'])} m, está al centro y solo lo ocupa el púlpito. La audiencia queda a 2 o 3 metros de los equipos.",
+                      "say": f"El escenario, de {_fmt(e['ancho'])} por {_fmt(e['fondo'])} metros, está al centro y solo lo ocupa el púlpito. La audiencia queda a dos o tres metros de los equipos."})
     S.append({"id": "sala", "title": "La sala", "bdur": BASE["sala"], "steps": steps})
 
     steps = []
     if groups:
         names = ", ".join(x["nombre"].lower() for x in groups[:5])
-        steps.append({"t": 0.4, "shot": "musicos", "text": f"Los músicos ocupan la izquierda del púlpito: {len(groups)} grupos y {music_ch} canales ({names}...).",
-                      "say": f"Los músicos ocupan la izquierda del púlpito: {len(groups)} grupos y {music_ch} canales."})
+        steps.append({"t": 0.4, "shot": "musicos", "text": f"Los músicos están en el piso, a la izquierda del escenario y separados de él: {len(groups)} grupos y {music_ch} canales ({names}...).",
+                      "say": f"Los músicos están en el piso, a la izquierda del escenario y separados de él: {len(groups)} grupos y {music_ch} canales."})
     orad = [e for e in p.get("entradas", []) if str(e.get("grupo", "")).lower().startswith("orador")]
     ps = f" ({_fmt(g['pulpito_tam'][0])} x {_fmt(g['pulpito_tam'][1])} m)" if g.get("pulpito_tam") else ""
     ps_say = f", de {_fmt(g['pulpito_tam'][0])} por {_fmt(g['pulpito_tam'][1])} metros," if g.get("pulpito_tam") else ""
     if g["pulpito"] and orad:
-        steps.append({"t": 5.0, "shot": "pulpito", "text": f"En el púlpito{ps} hay {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica.",
-                      "say": f"En el púlpito{ps_say} hay {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica."})
-    S.append({"id": "escenario", "title": "Escenario y púlpito", "bdur": BASE["escenario"], "steps": steps})
+        steps.append({"t": 5.0, "shot": "pulpito", "text": f"En el escenario, el púlpito{ps} tiene {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica.",
+                      "say": f"En el escenario, el púlpito{ps_say} tiene {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica."})
+    S.append({"id": "escenario", "title": "Escenario, púlpito y músicos", "bdur": BASE["escenario"], "steps": steps})
 
     steps = []
     near = [s for s in sp if g["escenario"] and abs(s["x"] - (g["escenario"]["x"] + g["escenario"]["ancho"] / 2)) <= diagrams.near_stage_m({"ancho_m": W})]

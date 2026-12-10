@@ -51,13 +51,14 @@ def build_geometry(p: dict[str, Any]) -> dict[str, Any]:
         dim, real = _dims(item)
         rol = s["rol"]
         h, w, d = dim or SIZE_FALLBACK.get(rol, SIZE_FALLBACK["main"])
-        on_stage = bool(st) and st["x_m"] <= s["pos_m"][0] <= st["x_m"] + st["ancho_m"] and s["pos_m"][1] <= st["fondo_m"]
+        on_stage = model.on_stage(r, s["pos_m"][0], s["pos_m"][1])
         speakers.append({"id": s["id"], "rol": rol, "modelo": s.get("modelo", ""), "x": s["pos_m"][0], "z": s["pos_m"][1],
                          "alto": h, "ancho": w, "fondo": d, "dim_real": real, "elev": HEIGHT_DEFAULT.get(rol, 1.5) + (STAGE_HEIGHT if on_stage else 0.0),
                          "cadena": s.get("alimentado_desde"), "estado": catalog.status(item) if item else "", "spl": s.get("spl_max_db"),
                          "rms": s.get("potencia_rms_w"), "autoamp": bool(s.get("autoamplificado"))})
     groups = []
     ceil = model.ceiling(r)
+    sbp = model.stagebox_pos(r)
     z = r.get("zona_musicos")
     for g in __import__("audiodesign.diagrams", fromlist=["stage_groups"]).stage_groups(p):
         groups.append(g)
@@ -65,7 +66,10 @@ def build_geometry(p: dict[str, Any]) -> dict[str, Any]:
         "sala": {"ancho": r["ancho_m"], "fondo": r["fondo_m"], "alto": ceil[0] if ceil else ROOM_HEIGHT, "alto_extremos": ceil[1] if ceil else ROOM_HEIGHT,
                  "alto_estimado": not ceil},
         "escenario": {"x": st.get("x_m", 0), "ancho": st.get("ancho_m", 0), "fondo": st.get("fondo_m", 0), "alto": STAGE_HEIGHT} if st else None,
-        "zona_musicos": ({"x": z["x_m"], "z": z["y_m"], "ancho": z["ancho_m"], "fondo": z["fondo_m"]} if z else None),
+        "zona_musicos": ({"x": z["x_m"], "z": z["y_m"], "ancho": z["ancho_m"], "fondo": z["fondo_m"],
+                          "elev": STAGE_HEIGHT if model.on_stage(r, z["x_m"] + z["ancho_m"] / 2, z["y_m"] + z["fondo_m"] / 2) else 0.0} if z else None),
+        "stagebox": ({"x": sbp[0], "z": sbp[1], "elev": STAGE_HEIGHT if model.on_stage(r, sbp[0], sbp[1]) else 0.0} if sbp else None),
+        "audiencia_z0": model.audience_front_m(r),
         "pulpito": r.get("pulpito_m"), "pulpito_tam": [r["pulpito_ancho_m"], r["pulpito_fondo_m"]] if r.get("pulpito_ancho_m") and r.get("pulpito_fondo_m") else None,
         "foh": r.get("foh_m"), "compact": r.get("compact_m"), "audiencia": r.get("audiencia"),
         "distancia_min_audiencia": r.get("distancia_min_audiencia_m", 2),
@@ -94,17 +98,18 @@ def shot_plan(g: dict[str, Any]) -> dict[str, dict[str, Any]]:
     cx = st["x"] + st["ancho"] / 2
     pul = g["pulpito"] or [cx, st["fondo"] / 2]
     foh = g["foh"] or [cx, D * 0.75]
-    sf, sh = st["fondo"], STAGE_HEIGHT
+    mz = g["zona_musicos"]
+    sf, sh = max(st["fondo"], (mz["z"] + mz["fondo"]) if mz else 0.0), STAGE_HEIGHT
+    sbk = g.get("stagebox")
     ext = [s for s in g["altavoces"] if s["rol"] == "out_fill"]
     far = max(ext, key=lambda s: abs(s["x"] - cx)) if ext else None
     cmp_ = g.get("compact")
-    mz = g["zona_musicos"]
     zx, zz = (mz["x"] + mz["ancho"] / 2, mz["z"] + mz["fondo"] / 2) if mz else (cx - 4, sf / 2)
     return {
         "aerea": {"pos": [cx, D * 1.05, D * 1.55], "look": [cx, 0.0, D * 0.35], "fov": 52, "etq": ["foh", "pulpito"] + [s["id"] for s in ext if abs(s["x"] - cx) >= W * 0.4]},
-        "escenario": {"pos": [cx + 3, 11.0, sf + 14], "look": [cx, sh + 0.5, sf / 2], "fov": 46, "res": ["escenario"]},
-        "musicos": {"pos": [zx + 8, 7.6, sf + 8.0], "look": [zx, sh + 1.0, zz], "fov": 40, "res": ["musicos"]},
-        "pulpito": {"pos": [pul[0] + 5.5, 6.4, sf + 6.5], "look": [pul[0], sh + 1.1, pul[1]], "fov": 38, "res": ["pulpito"]},
+        "escenario": {"pos": [cx + 2.5, 5.5, sf + 4.5], "look": [cx, sh + 0.6, st["fondo"] / 2], "fov": 44, "res": ["escenario", "pulpito"]},
+        "musicos": {"pos": [zx + 8, 7.6, sf + 8.0], "look": [zx, (mz["elev"] if mz else 0.0) + 1.0, zz], "fov": 40, "res": ["musicos"]},
+        "pulpito": {"pos": [pul[0] + 3.2, 4.2, sf + 3.2], "look": [pul[0], sh + 1.1, pul[1]], "fov": 40, "res": ["pulpito"]},
         "cadena_izq": {"pos": [cx - 14, 8.5, sf + 13], "look": [cx - 12, 1.8, 6.0], "fov": 55, "res": [s["id"] for s in g["altavoces"] if s["x"] < cx and s["rol"] != "sub"]},
         "cadena": {"pos": [cx, 16.0, D * 0.62], "look": [cx, 1.8, 6.0], "fov": 66, "res": [s["id"] for s in g["altavoces"]]},
         "cajas_escenario": {"pos": [cx, 9.5, sf + 12.5], "look": [cx, sh + 1.2, 5.5], "fov": 50,
@@ -113,8 +118,8 @@ def shot_plan(g: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "foh": {"pos": [foh[0] - 3.2, 5.0, foh[1] + 4.5], "look": [(foh[0] + (cmp_[0] if cmp_ else foh[0])) / 2, 0.9, (foh[1] + (cmp_[1] if cmp_ else foh[1])) / 2], "fov": 44,
                 "res": ["foh", "compact"] if cmp_ else ["foh"]},
         "foh_vista": {"pos": [foh[0], 4.2, foh[1] + 3.2], "look": [pul[0], sh + 1.0, pul[1]], "fov": 60, "res": ["foh", "pulpito"]},
-        "red": {"pos": [foh[0] + 8, 13.0, foh[1] + 3.0], "look": [cx, 1.0, (foh[1] + sf) / 2], "fov": 58, "res": ["foh", "stagebox"]},
-        "energia": {"pos": [st["x"] + st["ancho"] + 6, 8.0, sf + 9.0], "look": [st["x"] + st["ancho"] - 2, sh + 0.6, 1.2], "fov": 44, "res": ["ups"]},
+        "red": {"pos": [foh[0] + 8, 13.0, foh[1] + 3.0], "look": [(foh[0] + (sbk["x"] if sbk else cx)) / 2, 1.0, (foh[1] + (sbk["z"] if sbk else sf)) / 2], "fov": 58, "res": ["foh", "stagebox"]},
+        "energia": {"pos": [(sbk["x"] if sbk else st["x"]) + 4.0, 6.0, sf + 7.0], "look": [(sbk["x"] if sbk else st["x"] + st["ancho"]) - 1.6, 0.7, 0.8], "fov": 46, "res": ["ups", "stagebox"]},
         "capacidad": {"pos": [cx, 24.0, D * 1.05], "look": [cx, 0.0, D * 0.4], "fov": 58, "res": [], "etq": ["foh"]},
         "final": {"pos": [cx + 8, 17.0, D * 1.35], "look": [cx, 0.0, D * 0.35], "fov": 54, "res": [], "etq": ["foh", "pulpito"]},
     }

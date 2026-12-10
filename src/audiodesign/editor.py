@@ -35,7 +35,7 @@ NUM_FIELDS = {"cable_m", "cable_instrumento_m", "longitud_m", "distancia_a_princ
               "tierra_ohm", "temperatura_c", "spl_objetivo_db", "headroom_db", "sub_a_main_horizontal_m", "sub_a_main_vertical_m", "volumen_m3",
               "absorcion_m2", "altura_centro_m", "altura_extremos_m", "pulpito_ancho_m", "pulpito_fondo_m", "d0_m", "d1_m", "d2_m", "d3_m", "d4_m", "q_altavoz", "sti_objetivo"}
 BOOL_FIELDS = {"phantom", "autoamplificado", "estimado", "fisico", "omitir", "dsp", "sub_cardioide", "automezclador", "audioconferencia", "mix_minus", "aec"}
-POINT_FIELDS = {"pos_m", "pulpito_m", "foh_m", "compact_m"}
+POINT_FIELDS = {"pos_m", "pulpito_m", "foh_m", "compact_m", "stagebox_m"}
 REQUIRED_TEXT = {"id", "fuente", "origen", "destino"}
 CATALOG_KEYS = {"sensibilidad_db", "potencia_rms_w", "potencia_pico_w", "spl_max_db", "impedancia_ohm", "autoamplificado"}
 VISTAS = ("senal", "red", "potencia")

@@ -81,6 +81,6 @@
 <circle cx="974" cy="124" r="13" fill="#0891b2"/>
 <text x="974" y="128" text-anchor="middle" font-size="11" fill="#fff" font-weight="700">26</text>
 <text x="974" y="151" text-anchor="middle" font-size="10" fill="#0f172a">Overhead R</text>
-<text x="16" y="318" font-size="11" fill="#b45309">Sin posiciones definidas (pos_escenario): canales agrupados por stagebox, no representa la ubicacion real en el escenario.</text>
+<text x="16" y="318" font-size="11" fill="#b45309">Sin posiciones definidas (pos_escenario): canales agrupados por stagebox, no representa la ubicacion real de los musicos (que estan en el piso, fuera del escenario).</text>
 <text x="16" y="336" font-size="11" fill="#475569">Azul: micro dinamico/inalambrico. Turquesa: condensador (+48 V). Verde: caja directa.</text>
 </svg>

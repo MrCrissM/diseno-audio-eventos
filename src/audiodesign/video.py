@@ -139,11 +139,12 @@ def _captions(p: dict[str, Any], findings: list[Any], flow_svg: str = "") -> dic
         roof = f", con techo de {ce[1]:g} a {ce[0]:g} m de altura" if ce and ce[0] != ce[1] else (f", con techo de {ce[0]:g} m de altura" if ce else "")
         plan.append([0.4, f"El local mide unos {r['ancho_m']:g} x {r['fondo_m']:g} m (aproximado){roof}{aud}."])
     if r.get("escenario"):
-        plan.append([2.0, "El escenario está al centro del local."])
+        e = r["escenario"]
+        plan.append([2.0, f"El escenario, de {e['ancho_m']:g} x {e['fondo_m']:g} m, está al centro del local y solo lo ocupa el púlpito."])
     z, pul = r.get("zona_musicos"), r.get("pulpito_m")
     if z and pul:
         side = "izquierda" if z["x_m"] + z["ancho_m"] / 2 < pul[0] else "derecha"
-        plan.append([2.7, f"Los músicos quedan a la {side} del púlpito, vistos desde la consola."])
+        plan.append([2.7, f"Los músicos están en el piso, fuera del escenario, a la {side} vistos desde la consola."])
     if speakers:
         plan.append([3.8, "Las cajas activas se conectan en serie por el THRU: cada una pasa la señal a la siguiente." if chain
                      else f"Las {len(speakers)} cajas se reparten por el local.",
@@ -158,14 +159,14 @@ def _captions(p: dict[str, Any], findings: list[Any], flow_svg: str = "") -> dic
     caps["plan"] = plan
 
     near, far = _speaker_split(p)
-    det: list[list[Any]] = [[0.5, "Detalle del escenario."]]
+    det: list[list[Any]] = [[0.5, "Detalle del escenario y de la zona de músicos."]]
     if groups:
         orad = [e for e in ent if str(e.get("grupo", "")).lower().startswith("orador")]
         extra = f" Los oradores usan {len(orad)} micrófonos inalámbricos en el púlpito." if orad else ""
         det.append([2.0, f"Zona de músicos: {len(groups)} grupos y {music_ch} canales.{extra}"])
     if near:
-        det.append([6.6, f"{near} cajas junto al escenario, con los subs a cada lado del púlpito." if subs else f"{near} cajas junto al escenario.",
-                    f"{near} cajas junto al escenario, con los altavoces de graves a cada lado del púlpito." if subs else None])
+        det.append([6.6, f"{near} cajas junto al escenario, con los subs a cada lado del escenario." if subs else f"{near} cajas junto al escenario.",
+                    f"{near} cajas junto al escenario, con los altavoces de graves a cada lado del escenario." if subs else None])
     if far:
         det.append([9.2, f"Las {far} cajas de los extremos continúan la cadena fuera de esta vista."])
     caps["detail"] = det
@@ -191,7 +192,7 @@ def _captions(p: dict[str, Any], findings: list[Any], flow_svg: str = "") -> dic
         outs_say.append("los altavoces de graves van por un amplificador")
     if outs:
         first = speakers[0]["id"] if speakers else ""
-        flow.append([_when(times, fnodes, f"{first}:", 7.0), "En escenario: " + "; ".join(outs) + ".", "En el escenario, " + "; ".join(outs_say) + "."])
+        flow.append([_when(times, fnodes, f"{first}:", 7.0), "Salidas del stagebox: " + "; ".join(outs) + ".", "En el stagebox, " + "; ".join(outs_say) + "."])
     if iem.get("tipo") == "cableado" and iem.get("mezclas"):
         indiv = int(iem.get("amplificadores_individuales", 0))
         main_mix = int(iem["mezclas"]) - indiv

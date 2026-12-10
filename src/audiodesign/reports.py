@@ -119,7 +119,7 @@ def _grouped_stage_plot(p: dict[str, Any]) -> str:
             out.append(f'<text x="{cx:.0f}" y="{cy + 27}" text-anchor="middle" font-size="10" fill="#0f172a">{label}</text>')
         x0 += gw + 16
     out.append(f'<text x="16" y="{height - 40}" font-size="11" fill="#b45309">Sin posiciones definidas (pos_escenario): canales agrupados por stagebox, '
-               'no representa la ubicacion real en el escenario.</text>')
+               'no representa la ubicacion real de los musicos (que estan en el piso, fuera del escenario).</text>')
     out.append(f'<text x="16" y="{height - 22}" font-size="11" fill="#475569">Azul: micro dinamico/inalambrico. Turquesa: condensador (+48 V). Verde: caja directa.</text>')
     out.append("</svg>")
     return "\n".join(out)
@@ -170,15 +170,22 @@ def venue_rows(p: dict[str, Any]) -> list[list[str]]:
             rows.append(["Volumen aproximado", f"{vol:.0f} m3"])
     st = r.get("escenario")
     if st:
-        rows.append(["Escenario", f"{g(st['ancho_m'])} x {g(st['fondo_m'])} m, al centro (desde x = {g(st['x_m'])} m)"])
+        rows.append(["Escenario", f"{g(st['ancho_m'])} x {g(st['fondo_m'])} m, al centro (desde x = {g(st['x_m'])} m); solo lo ocupa el pulpito"])
     pul = r.get("pulpito_m")
     if pul:
         size = f", {g(r['pulpito_ancho_m'])} x {g(r['pulpito_fondo_m'])} m" if r.get("pulpito_ancho_m") and r.get("pulpito_fondo_m") else ""
-        rows.append(["Pulpito", f"x = {g(pul[0])} m, y = {g(pul[1])} m{size}"])
+        rows.append(["Pulpito", f"x = {g(pul[0])} m, y = {g(pul[1])} m, sobre el escenario{size}"])
     z = r.get("zona_musicos")
     if z:
-        side = "a la izquierda del pulpito" if pul and z["x_m"] + z["ancho_m"] / 2 < pul[0] else ("a la derecha del pulpito" if pul else "")
-        rows.append(["Zona de musicos", f"{g(z['ancho_m'])} x {g(z['fondo_m'])} m desde x = {g(z['x_m'])} m, y = {g(z['y_m'])} m {side}".strip()])
+        side = ""
+        if st:
+            left = z["x_m"] + z["ancho_m"] / 2 < st["x_m"] + st["ancho_m"] / 2
+            gap = max(st["x_m"] - (z["x_m"] + z["ancho_m"]), z["x_m"] - (st["x_m"] + st["ancho_m"]))
+            side = f", {'a la izquierda' if left else 'a la derecha'} del escenario vista desde la FOH, fuera de el y separada {g(round(max(gap, 0), 1))} m"
+        rows.append(["Zona de musicos", f"{g(z['ancho_m'])} x {g(z['fondo_m'])} m en el piso (x = {g(z['x_m'])} m, y = {g(z['y_m'])} m){side}"])
+    sbp = model.stagebox_pos(r)
+    if sbp and (z or st):
+        rows.append(["Stagebox", f"x = {g(sbp[0])} m, y = {g(sbp[1])} m, junto a los musicos"])
     foh, cmp_ = r.get("foh_m"), r.get("compact_m")
     if foh:
         d = f", a {((foh[0] - pul[0]) ** 2 + (foh[1] - pul[1]) ** 2) ** 0.5:.0f} m del pulpito hacia el fondo" if pul else ""

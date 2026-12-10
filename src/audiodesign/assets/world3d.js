@@ -66,7 +66,7 @@ export function createWorld(G, opts = {}) {
   // --- audiencia: puntos sobre el suelo, sin posiciones individuales ------------------------------------------------
   if (G.audiencia) {
     const st = G.escenario ? G.escenario.fondo : 0;
-    const z0 = st + G.distancia_min_audiencia, z1 = room.fondo - 1.5, n = Math.min(G.audiencia, 1000);
+    const z0 = G.audiencia_z0 != null ? G.audiencia_z0 : st + G.distancia_min_audiencia, z1 = room.fondo - 1.5, n = Math.min(G.audiencia, 1000);
     const dots = new THREE.InstancedMesh(new THREE.CylinderGeometry(0.2, 0.2, 0.18, 8), mat(0x38bdf8, { roughness: 0.9, emissive: 0x0c4a6e, emissiveIntensity: 0.6 }), n);
     const m4 = new THREE.Matrix4(); let k = 0;
     const cols = Math.ceil(Math.sqrt(n * (room.ancho - 4) / (z1 - z0))), rows = Math.ceil(n / cols);
@@ -84,7 +84,7 @@ export function createWorld(G, opts = {}) {
     nodes.escenario.userData.base = 0xb45309;
   }
   if (G.zona_musicos) {
-    const z = G.zona_musicos, top = G.escenario ? G.escenario.alto : 0;
+    const z = G.zona_musicos, top = z.elev || 0;
     nodes.musicos = new THREE.Group(); scene.add(nodes.musicos);
     const zone = new THREE.Mesh(new THREE.PlaneGeometry(z.ancho, z.fondo), mat(0x16a34a, { transparent: true, opacity: 0.35 }));
     zone.rotation.x = -Math.PI / 2; zone.position.set(z.x + z.ancho / 2, top + 0.02, z.z + z.fondo / 2); nodes.musicos.add(zone);
@@ -126,15 +126,16 @@ export function createWorld(G, opts = {}) {
     const ct = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.07, 0.6), mat(0x082f49)); ct.position.set(G.compact[0], 0.94, G.compact[1]);
     nodes.compact.add(cd, ct);
   }
-  if (G.escenario) {
-    const s = G.escenario, top = s.alto;
+  // el stagebox va junto a los musicos (en el piso o sobre la tarima, segun donde esten); los UPS al lado
+  const sbp = G.stagebox || (G.escenario ? { x: G.escenario.x + G.escenario.ancho * 0.55, z: 0.8, elev: G.escenario.alto } : null);
+  if (sbp) {
+    const top = sbp.elev || 0, sbx = sbp.x, sbz = sbp.z;
     nodes.stagebox = new THREE.Group(); scene.add(nodes.stagebox);
-    const sbx = s.x + s.ancho * 0.55, sbz = 0.8;
     const box = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.5, 0.55), mat(0x6366f1)); box.position.set(sbx, top + 0.25, sbz); box.castShadow = true; nodes.stagebox.add(box);
     if (G.stageboxes.length > 1) { const b2 = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.4, 0.45), mat(0x818cf8)); b2.position.set(sbx - 1.4, top + 0.2, sbz); b2.castShadow = true; nodes.stagebox.add(b2); }
     nodes.ups = new THREE.Group(); scene.add(nodes.ups);
     for (let i = 0; i < Math.max(1, G.ups); i++) {
-      const u = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.55, 0.6), mat(0xca8a04)); u.position.set(s.x + s.ancho - 1.2 - i * 0.7, top + 0.28, 0.9); u.castShadow = true; nodes.ups.add(u);
+      const u = new THREE.Mesh(new THREE.BoxGeometry(0.4, 0.55, 0.6), mat(0xca8a04)); u.position.set(sbx - 2.4 - i * 0.6, top + 0.28, sbz + 0.1); u.castShadow = true; nodes.ups.add(u);
     }
   }
   NODE_KEYS.forEach((k) => {
@@ -173,10 +174,9 @@ export function createWorld(G, opts = {}) {
   });
   // enlaces de red: FOH -> escenario
   const links = [];
-  if (G.foh && G.escenario) {
+  if (G.foh && sbp) {
     const a = new THREE.Vector3(G.foh[0], 0.9, G.foh[1]);
-    const sb = G.escenario.x + G.escenario.ancho * 0.55;
-    const b = new THREE.Vector3(sb, G.escenario.alto + 0.4, 0.8);
+    const b = new THREE.Vector3(sbp.x, (sbp.elev || 0) + 0.4, sbp.z);
     const mid = a.clone().lerp(b, 0.5); mid.y += 0.7;
     const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 64, 0.06, 6, false), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
     tube.geometry.setDrawRange(0, 0); scene.add(tube); links.push({ line: tube, n: tube.geometry.index.count });
@@ -210,12 +210,12 @@ export function createTags(world, labelsEl) {
   if (G.pulpito) tags.push({ el: label("Pulpito", "2 micros inalambricos", "#c2410c"), pos: new THREE.Vector3(G.pulpito[0], (G.escenario ? G.escenario.alto : 0) + 2.1, G.pulpito[1]), key: "pulpito", kind: "misc" });
   if (G.zona_musicos) {
     const z = G.zona_musicos;
-    tags.push({ el: label("Zona de musicos", `${G.grupos.reduce((a, g) => a + g.canales, 0)} canales`, "#16a34a"), pos: new THREE.Vector3(z.x + z.ancho / 2, (G.escenario ? G.escenario.alto : 0) + 2.6, z.z + z.fondo / 2), key: "musicos", kind: "misc" });
+    tags.push({ el: label("Zona de musicos", `${G.grupos.reduce((a, g) => a + g.canales, 0)} canales`, "#16a34a"), pos: new THREE.Vector3(z.x + z.ancho / 2, (z.elev || 0) + 2.6, z.z + z.fondo / 2), key: "musicos", kind: "misc" });
   }
-  if (G.escenario) {
-    const s = G.escenario;
-    tags.push({ el: label(G.stageboxes.map((b) => b.nombre).join(" + "), "cajas de escenario", "#6366f1"), pos: new THREE.Vector3(s.x + s.ancho * 0.55, s.alto + 1.1, 0.8), key: "stagebox", kind: "misc" });
-    if (G.ups) tags.push({ el: label(`${G.ups} UPS`, "alimentacion", "#ca8a04"), pos: new THREE.Vector3(s.x + s.ancho - 1.6, s.alto + 1.2, 0.9), key: "ups", kind: "misc" });
+  const sbt = G.stagebox || (G.escenario ? { x: G.escenario.x + G.escenario.ancho * 0.55, z: 0.8, elev: G.escenario.alto } : null);
+  if (sbt) {
+    tags.push({ el: label(G.stageboxes.map((b) => b.nombre).join(" + "), "cajas de escenario", "#6366f1"), pos: new THREE.Vector3(sbt.x, (sbt.elev || 0) + 1.1, sbt.z), key: "stagebox", kind: "misc" });
+    if (G.ups) tags.push({ el: label(`${G.ups} UPS`, "alimentacion", "#ca8a04"), pos: new THREE.Vector3(sbt.x - 2.4, (sbt.elev || 0) + 1.2, sbt.z + 0.1), key: "ups", kind: "misc" });
   }
   return tags;
 }

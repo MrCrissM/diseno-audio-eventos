@@ -53,5 +53,5 @@ _Longitudes no indicadas en el proyecto usan valores por defecto: confirmar en s
 | red | S32 | SD8 (bateria) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 10 | 1 | AES50 B de la S32 a AES50 A de la SD8; longitud provisional |
 | potencia | Red electrica | UPS Forza (X32 FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
 | potencia | UPS Forza (X32 FOH) | X32 (FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |
-| potencia | Red electrica | UPS Forza (S32 escenario) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
-| potencia | UPS Forza (S32 escenario) | S32 | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |
+| potencia | Red electrica | UPS Forza (S32 junto a los musicos) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
+| potencia | UPS Forza (S32 junto a los musicos) | S32 | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |

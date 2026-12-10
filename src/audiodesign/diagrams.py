@@ -320,7 +320,8 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
     foh = r.get("foh_m")
     cmp_ = r.get("compact_m")
     mz = r.get("zona_musicos")
-    aud_top = (st["fondo_m"] if st else 0) + r.get("distancia_min_audiencia_m", 0)
+    sbx = model.stagebox_pos(r)
+    aud_top = model.audience_front_m(r)
     o.append(f'<rect class="aud" x="{X(0) + 1:.1f}" y="{Y(aud_top):.1f}" width="{w_m * scale - 2:.1f}" height="{(d_m - aud_top) * scale - 1:.1f}" fill="#e0f2fe" opacity="0.5"/>')
 
     boxes: list[tuple[float, float, float, float]] = []
@@ -342,18 +343,24 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
         o.append(f'<rect class="stage" data-k="escenario" x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 3"/>')
         boxes.append((sx, sy, sx + sw, sy + sh))
         if detail:
-            o.append(f'<text class="zlbl" x="{sx + sw - 8:.1f}" y="{sy + sh - 8:.1f}" font-size="12" fill="#92400e" text-anchor="end" font-weight="700">Escenario</text>')
+            o.append(f'<text class="zlbl" x="{sx + sw / 2:.1f}" y="{sy + sh + 16:.1f}" font-size="12" fill="#92400e" text-anchor="middle" font-weight="700">Escenario ({st["ancho_m"]:g} x {st["fondo_m"]:g} m)</text>')
     if mz:
         zx, zy, zw, zh = X(mz["x_m"]), Y(mz["y_m"]), mz["ancho_m"] * scale, mz["fondo_m"] * scale
         o.append(f'<rect class="zone" data-k="musicos" x="{zx:.1f}" y="{zy:.1f}" width="{zw:.1f}" height="{zh:.1f}" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 3" opacity="0.95"/>')
         if detail:
-            o.append(f'<text class="zlbl" x="{zx + 8:.1f}" y="{zy + 16:.1f}" font-size="12" fill="#166534" font-weight="700">Zona de musicos</text>')
+            o.append(f'<text class="zlbl" x="{zx + 8:.1f}" y="{zy + 16:.1f}" font-size="12" fill="#166534" font-weight="700">Zona de musicos (en el piso)</text>')
             for i, g in enumerate(stage_groups(p)):
                 yy = zy + 33 + i * 14.5
                 if yy > zy + zh - 4:
                     break
                 o.append(f'<g class="chip" data-i="{i}"><circle cx="{zx + 14:.1f}" cy="{yy - 3.5:.1f}" r="4.6" fill="{g["color"]}"/>'
                          f'<text x="{zx + 24:.1f}" y="{yy:.1f}" font-size="11" fill="#0f172a">{_esc(g["nombre"])} - {g["canales"]} CH</text></g>')
+    if sbx and (st or mz):
+        bw, bh = max(0.9 * scale, 15.0), max(0.55 * scale, 10.0)
+        o.append(f'<rect class="stagebox" data-k="stagebox" x="{X(sbx[0]) - bw / 2:.1f}" y="{Y(sbx[1]) - bh / 2:.1f}" width="{bw:.1f}" height="{bh:.1f}" rx="2" fill="#6366f1" stroke="#312e81" stroke-width="1.2"/>')
+        names = " + ".join([p.get("stagebox", {}).get("nombre") or "Stagebox"] + [b.get("modelo", "").split(" (")[0] for b in p.get("stageboxes_extra", [])])
+        o.append(f'<text class="zlbl" data-k="stagebox" x="{X(sbx[0]):.1f}" y="{Y(sbx[1]) + bh / 2 + 12:.1f}" font-size="10" fill="#312e81" text-anchor="middle" font-weight="700" {HALO.format(c="#f8fafc")}>{_esc(names)}</text>')
+        boxes.append((X(sbx[0]) - bw / 2, Y(sbx[1]) - bh / 2, X(sbx[0]) + bw / 2, Y(sbx[1]) + bh / 2 + 14))
     pw, pd = r.get("pulpito_ancho_m"), r.get("pulpito_fondo_m")
     if pul:
         hw, hd = ((pw * scale) / 2, (pd * scale) / 2) if pw and pd else (7 * k, 7 * k)
@@ -462,8 +469,9 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
     legend: list[tuple[str, str]] = []
     if not detail:
         legend = [("<rect x=\"{x}\" y=\"{y}\" width=\"12\" height=\"10\" fill=\"#fde68a\" stroke=\"#b45309\" stroke-dasharray=\"3 2\"/>", "Escenario"),
-                  ("<rect x=\"{x}\" y=\"{y}\" width=\"12\" height=\"10\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-dasharray=\"3 2\"/>", "Musicos"),
-                  ("<rect x=\"{x}\" y=\"{y}\" width=\"10\" height=\"10\" fill=\"#7c2d12\"/>", "Pulpito")]
+                  ("<rect x=\"{x}\" y=\"{y}\" width=\"12\" height=\"10\" fill=\"#bbf7d0\" stroke=\"#16a34a\" stroke-dasharray=\"3 2\"/>", "Musicos (en el piso)"),
+                  ("<rect x=\"{x}\" y=\"{y}\" width=\"10\" height=\"10\" fill=\"#7c2d12\"/>", "Pulpito"),
+                  ("<rect x=\"{x}\" y=\"{y}\" width=\"12\" height=\"8\" rx=\"2\" fill=\"#6366f1\"/>", "Stagebox")]
     for key in ("main", "out_fill", "sub"):
         color, name = ROLE_STYLE[key]
         legend.append((f"<rect x=\"{{x}}\" y=\"{{y}}\" width=\"11\" height=\"11\" fill=\"{color}\"/>" if key == "sub"
@@ -503,8 +511,11 @@ def stage_detail_svg(p: dict[str, Any], scale: float = 34.0, uid: str = "") -> s
     st = r.get("escenario")
     if not r.get("ancho_m") or not r.get("fondo_m") or not st:
         return ""
-    near = [s["pos_m"][0] for s in p.get("altavoces", []) if s.get("pos_m") and abs(s["pos_m"][0] - (st["x_m"] + st["ancho_m"] / 2)) <= near_stage_m(r)]
-    lo = min([st["x_m"]] + near) - 2.5
-    hi = max([st["x_m"] + st["ancho_m"]] + near) + 2.5
-    y1 = min(float(r["fondo_m"]), st["fondo_m"] + max(3.5, r.get("distancia_min_audiencia_m", 2) + 2.5))
+    near_sp = [s for s in p.get("altavoces", []) if s.get("pos_m") and abs(s["pos_m"][0] - (st["x_m"] + st["ancho_m"] / 2)) <= near_stage_m(r)]
+    near = [s["pos_m"][0] for s in near_sp]
+    mz = r.get("zona_musicos")
+    xs = [st["x_m"], st["x_m"] + st["ancho_m"]] + near + ([mz["x_m"], mz["x_m"] + mz["ancho_m"]] if mz else [])
+    lo, hi = min(xs) - 2.5, max(xs) + 2.5
+    front = max([st["fondo_m"]] + [s["pos_m"][1] for s in near_sp] + ([mz["y_m"] + mz["fondo_m"]] if mz else []))
+    y1 = min(float(r["fondo_m"]), front + max(3.5, r.get("distancia_min_audiencia_m", 2) + 2.5))
     return _plan_svg(p, (max(0.0, lo), min(float(r["ancho_m"]), hi), 0.0, y1), scale, uid, True)

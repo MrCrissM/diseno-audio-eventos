@@ -577,11 +577,14 @@ def test_the_apply_workflow_only_runs_for_the_repository_owner():
 def test_venue_geometry_in_the_project_file(session):
     r = raw(session)["recinto"]
     assert (r["ancho_m"], r["fondo_m"]) == (32, 18) and (r["altura_centro_m"], r["altura_extremos_m"]) == (15, 5)
-    assert (r["pulpito_ancho_m"], r["pulpito_fondo_m"]) == (3, 2) and r["foh_a_pulpito_m"] == 15
+    st = r["escenario"]
+    assert (st["ancho_m"], st["fondo_m"]) == (3, 2) and r["foh_a_pulpito_m"] == 15 and "pulpito_ancho_m" not in r
     foh, pul, cmp_, z = r["foh_m"], r["pulpito_m"], r["compact_m"], r["zona_musicos"]
-    assert foh[0] == pul[0] == r["escenario"]["x_m"] + r["escenario"]["ancho_m"] / 2 and foh[1] - pul[1] == 15
+    assert foh[0] == pul[0] == st["x_m"] + st["ancho_m"] / 2 and foh[1] - pul[1] == 15
+    assert st["x_m"] <= pul[0] <= st["x_m"] + st["ancho_m"] and 0 <= pul[1] <= st["fondo_m"]
     assert cmp_[0] > foh[0] and cmp_[1] > foh[1] and ((cmp_[0] - foh[0]) ** 2 + (cmp_[1] - foh[1]) ** 2) ** 0.5 == pytest.approx(2, abs=0.1)
-    assert z["x_m"] + z["ancho_m"] < pul[0] - r["pulpito_ancho_m"] / 2
+    assert z["x_m"] + z["ancho_m"] < st["x_m"] and z["y_m"] == 0
+    assert r["stagebox_m"][0] < z["x_m"]
 
 
 def test_ceiling_profile_slopes_from_the_center_to_both_ends():
@@ -606,23 +609,28 @@ def test_room_rules_report_ceiling_distances_and_misplaced_items(session):
     from audiodesign import rules
     by = lambda area, p=None: [f for f in rules.analyze(p or session.load()) if f.area == area]
     assert "15 m en el centro y 5 m en los extremos" in by("techo")[0].message and "5760 m3" in by("techo")[0].message
-    assert "2.0 m" in by("X32 Compact")[0].message and "1.0 m" in by("posiciones")[0].message and by("posiciones")[0].level == "OK"
+    assert "2.0 m" in by("X32 Compact")[0].message and "fuera del escenario" in by("posiciones")[0].message and "1.0 m" in by("posiciones")[0].message and by("posiciones")[0].level == "OK"
     assert by("audiencia")[0].level == "AVISO" and "2.8 personas por m2" in by("audiencia")[0].message
     p = session.load()
     p["recinto"]["compact_m"] = [40, 5]
     p["recinto"]["zona_musicos"]["ancho_m"] = 9
+    p["recinto"]["pulpito_m"] = [5, 10]
     msgs = {f.message for f in rules.analyze(p) if f.area == "posiciones"}
-    assert any("X32 Compact" in m and "fuera del local" in m for m in msgs) and any("se solapa con el pulpito" in m for m in msgs)
+    assert any("X32 Compact" in m and "fuera del local" in m for m in msgs) and any("se solapa con el escenario" in m for m in msgs)
+    assert any("el pulpito esta fuera del escenario" in m for m in msgs)
 
 
-def test_plan_draws_the_pulpit_to_scale_the_compact_and_the_ceiling_note(session):
+def test_plan_draws_the_small_stage_with_the_pulpit_and_the_musicians_outside_it(session):
     svg = diagrams.floor_plan_svg(session.load(), uid="t")
-    assert 'data-k="compact"' in svg and "X32 Compact (transmision)" in svg and 'data-k="pulpito"' in svg
-    assert "Altura del techo: 15 m al centro y 5 m en los extremos" in svg
-    m = re.search(r'class="pulpit"[^>]*width="([\d.]+)" height="([\d.]+)"', svg)
+    assert 'data-k="compact"' in svg and "X32 Compact (transmision)" in svg and 'data-k="pulpito"' in svg and 'data-k="stagebox"' in svg
+    assert "Altura del techo: 15 m al centro y 5 m en los extremos" in svg and "Musicos (en el piso)" in svg and ">Stagebox<" in svg
     scale = float(re.search(r'data-scale="([\d.]+)"', svg).group(1))
-    assert scale == 24 and (float(m.group(1)), float(m.group(2))) == (3 * scale, 2 * scale)
-    assert "(3 x 2 m)" in diagrams.stage_detail_svg(session.load(), uid="t")
+    stage = re.search(r'class="stage"[^>]*x="([\d.]+)" y="[\d.]+" width="([\d.]+)" height="([\d.]+)"', svg)
+    zone = re.search(r'class="zone"[^>]*x="([\d.]+)" y="[\d.]+" width="([\d.]+)"', svg)
+    assert scale == 24 and (float(stage.group(2)), float(stage.group(3))) == (3 * scale, 2 * scale)
+    assert float(zone.group(1)) + float(zone.group(2)) < float(stage.group(1))
+    detail = diagrams.stage_detail_svg(session.load(), uid="t")
+    assert "Escenario (3 x 2 m)" in detail and "Zona de musicos (en el piso)" in detail
 
 
 def test_every_module_reflects_the_new_geometry(session):
@@ -631,15 +639,40 @@ def test_every_module_reflects_the_new_geometry(session):
     page = dashboard.dashboard_html(p, tour3d=False)
     assert "32 x 18 m" in page and "15 m al centro, 5 m en los extremos" in page
     geo = video3d.build_geometry(p)
-    assert geo["sala"]["alto"] == 15 and geo["sala"]["alto_extremos"] == 5 and geo["compact"] == [17.4, 17.9]
+    assert geo["sala"]["alto"] == 15 and geo["sala"]["alto_extremos"] == 5 and geo["compact"] == [17.4, 17.4]
+    assert geo["escenario"]["ancho"] == 3 and geo["escenario"]["fondo"] == 2 and geo["zona_musicos"]["elev"] == 0 and geo["stagebox"] == {"x": 8.2, "z": 0.6, "elev": 0.0}
+    assert geo["audiencia_z0"] == 7
     info = dashboard._tour_info(p, geo)
-    assert "compact" in info and "2 m" in info["compact"]["filas"][1][1] and info["pulpito"]["filas"][0] == ["Medidas", "3 x 2 m (ancho x fondo)"]
+    assert "compact" in info and "2 m" in info["compact"]["filas"][1][1] and info["escenario"]["filas"][0] == ["Medidas", "3 x 2 m"]
+    assert "en el piso" in info["musicos"]["filas"][0][1] and "junto a los m" in info["stagebox"]["filas"][-1][1]
     assert any("15 m del p" in c["text"] for c in video3d.build_story3d(p)["script"])
     assert any("junto a la entrada central" in c["text"] for c in video3d.build_story3d(p)["script"])
     assert any("techo que sube de 5 m en los bordes a 15 m" in c["text"] for c in video3d.build_story3d(p)["script"])
+    assert any("solo lo ocupa el p" in c["text"] and "3 x 2 m" in c["text"] for c in video3d.build_story3d(p)["script"])
+    assert any("est" in c["text"] and "en el piso, a la izquierda del escenario" in c["text"] for c in video3d.build_story3d(p)["script"])
     md = reports.report_md(p)
     assert "## Medidas y ubicaciones del local" in md and "| Local | 32 x 18 m (aproximado) |" in md and "15 m en el centro, bajando hasta 5 m" in md
-    assert "| Pulpito | x = 16 m, y = 1.5 m, 3 x 2 m |" in md and "X32 Compact (transmision) | x = 17.4 m, y = 17.9 m, a 2.0 m de la FOH" in md
+    assert "| Escenario | 3 x 2 m, al centro (desde x = 14.5 m); solo lo ocupa el pulpito |" in md and "| Pulpito | x = 16 m, y = 1 m, sobre el escenario |" in md
+    assert "en el piso" in md and "a la izquierda del escenario vista desde la FOH, fuera de el y separada 1 m" in md and "| Stagebox | x = 8.2 m, y = 0.6 m, junto a los musicos |" in md
+    assert "X32 Compact (transmision) | x = 17.4 m, y = 17.4 m, a 2.0 m de la FOH" in md
     assert "Medida y ubicacion" in html_report.html_report(p) and "bajando hasta 5 m" in html_report.html_report(p)
     assert any(c["destino"].startswith("X32 Compact") and c["longitud_m"] >= 2 for c in cabling.connections(p))
+
+
+def test_model_helpers_for_the_stage_the_stagebox_and_the_audience_front():
+    from audiodesign import model
+    r = {"escenario": {"x_m": 14.5, "ancho_m": 3, "fondo_m": 2}, "zona_musicos": {"x_m": 9, "y_m": 0, "ancho_m": 4.5, "fondo_m": 5}, "distancia_min_audiencia_m": 2}
+    assert model.on_stage(r, 16, 1) and not model.on_stage(r, 11, 2) and not model.on_stage(r, 16, 3)
+    assert model.audience_front_m(r) == 7 and model.audience_front_m({"escenario": {"fondo_m": 5}, "distancia_min_audiencia_m": 2}) == 7
+    assert model.stagebox_pos({**r, "stagebox_m": [8, 1]}) == [8.0, 1.0] and model.stagebox_pos(r) == [11.25, 0.5]
+    assert model.stagebox_pos({"escenario": r["escenario"]}) == [16.15, 0.8] and model.stagebox_pos({}) is None
+
+
+def test_the_stagebox_position_is_editable_and_validated(session):
+    session.apply([set_(["recinto", "stagebox_m"], [8.6, 0.8])])
+    assert raw(session)["recinto"]["stagebox_m"] == [8.6, 0.8]
+    with pytest.raises(EditError):
+        session.apply([set_(["recinto", "stagebox_m"], [8.6])])
+    page = _page_data(dashboard.dashboard_html(session.load(), edit=editcfg.config(session.load(), "github")))
+    assert page["edit"]["geo"]["stagebox"] == [8.6, 0.8]
 

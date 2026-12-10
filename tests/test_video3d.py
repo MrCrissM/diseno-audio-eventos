@@ -40,7 +40,8 @@ def test_geometry_has_every_positioned_speaker(geo, event):
     assert {s["id"] for s in geo["altavoces"]} == {s["id"] for s in event["altavoces"] if s.get("pos_m")}
     assert geo["sala"]["ancho"] == 32 and geo["sala"]["fondo"] == 18
     assert geo["sala"]["alto"] == 15 and geo["sala"]["alto_extremos"] == 5 and geo["sala"]["alto_estimado"] is False
-    assert geo["pulpito"] == [16, 1.5] and geo["pulpito_tam"] == [3, 2] and geo["compact"] == [17.4, 17.9]
+    assert geo["pulpito"] == [16, 1] and geo["pulpito_tam"] is None and geo["compact"] == [17.4, 17.4]
+    assert (geo["escenario"]["ancho"], geo["escenario"]["fondo"]) == (3, 2) and geo["zona_musicos"]["elev"] == 0 and geo["stagebox"]["elev"] == 0
 
 
 def test_real_manufacturer_dimensions_are_used_and_flagged(geo):
@@ -90,7 +91,7 @@ def test_every_shot_is_well_formed_and_never_inside_the_crowd(geo):
     for name, s in shots.items():
         assert len(s["pos"]) == 3 and len(s["look"]) == 3 and 20 < s["fov"] < 100, name
         assert s["pos"] != s["look"], name
-        in_audience = s["pos"][2] > st["fondo"] + 2 and 0 < s["pos"][0] < geo["sala"]["ancho"] and s["pos"][2] < geo["sala"]["fondo"]
+        in_audience = s["pos"][2] > geo["audiencia_z0"] and 0 < s["pos"][0] < geo["sala"]["ancho"] and s["pos"][2] < geo["sala"]["fondo"]
         assert not in_audience or s["pos"][1] >= 4.0, f"{name}: la camara quedaria entre el publico"
         assert 0 < s["pos"][1] < 60, name
 

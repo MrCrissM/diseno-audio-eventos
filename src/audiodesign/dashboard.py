@@ -72,8 +72,9 @@ PROJECT_FIELDS: list[tuple[str, str, list[tuple[str, list[Any], str, Any]]]] = [
         ("Zona de musicos: x (m)", ["recinto", "zona_musicos", "x_m"], "num", None), ("Zona de musicos: y (m)", ["recinto", "zona_musicos", "y_m"], "num", None),
         ("Zona de musicos: ancho (m)", ["recinto", "zona_musicos", "ancho_m"], "num", None), ("Zona de musicos: fondo (m)", ["recinto", "zona_musicos", "fondo_m"], "num", None),
         ("Zona de musicos: medidas estimadas", ["recinto", "zona_musicos", "estimado"], "bool", None),
-        ("Pulpito (x, y en m)", ["recinto", "pulpito_m"], "point", None), ("Pulpito: ancho (m)", ["recinto", "pulpito_ancho_m"], "num", None),
-        ("Pulpito: fondo (m)", ["recinto", "pulpito_fondo_m"], "num", None),
+        ("Pulpito (x, y en m)", ["recinto", "pulpito_m"], "point", None), ("Pulpito: ancho (m, opcional)", ["recinto", "pulpito_ancho_m"], "num", None),
+        ("Pulpito: fondo (m, opcional)", ["recinto", "pulpito_fondo_m"], "num", None),
+        ("Stagebox (x, y en m)", ["recinto", "stagebox_m"], "point", None),
         ("Consola FOH (x, y en m)", ["recinto", "foh_m"], "point", None), ("X32 Compact de transmision (x, y en m)", ["recinto", "compact_m"], "point", None)]),
     ("Equipos y red", "Nombres que se ven en los diagramas y modelo del catalogo de cada equipo.", [
         ("Consola (nombre)", ["consola", "modelo"], "text", None), ("Consola: modelo del catalogo", ["consola", "ref"], "select", "cat:consolas"),
@@ -405,7 +406,7 @@ def _tour_info(p: dict[str, Any], geo: dict[str, Any]) -> dict[str, dict[str, An
         rows.append(["Posición", f"{num(geo['compact'][0])} m desde la izquierda y {num(geo['compact'][1])} m desde la pared del escenario (junto a la entrada central)"])
         info["compact"] = {"titulo": "X32 Compact", "corto": "X32 Compact", "subtitulo": extra.get("modelo", ""), "filas": rows, "estado": catalog.status(item) if item else ""}
     sb = p.get("stagebox") or {}
-    if geo.get("escenario"):
+    if geo.get("stagebox") or geo.get("escenario"):
         item = catalog.get("stageboxes", sb["ref"]) if sb.get("ref") else None
         rows = [["Principal", f"{sb.get('nombre', 'Stagebox')}: {sb.get('entradas', '-')} entradas, {sb.get('salidas', '-')} salidas"]]
         for b in p.get("stageboxes_extra", []):
@@ -413,15 +414,19 @@ def _tour_info(p: dict[str, Any], geo: dict[str, Any]) -> dict[str, dict[str, An
         net = p.get("red_audio") or {}
         if net.get("protocolo"):
             rows.append(["Red de audio", f"{net['protocolo']}" + (f", {num(net['longitud_m'])} m" if net.get("longitud_m") else "")])
+        if geo.get("stagebox"):
+            rows.append(["Ubicación", f"{num(geo['stagebox']['x'])} m desde la izquierda y {num(geo['stagebox']['z'])} m desde la pared del escenario, junto a los músicos"])
         info["stagebox"] = {"titulo": "Cajas de escenario", "corto": "Stagebox", "subtitulo": " + ".join(b["nombre"] for b in geo["stageboxes"]), "filas": rows,
                             "estado": catalog.status(item) if item else ""}
-        st = geo["escenario"]
-        info["escenario"] = {"titulo": "Escenario", "corto": "Escenario", "subtitulo": "Posición y medidas estimadas",
-                             "filas": [["Medidas", f"{num(st['ancho'])} x {num(st['fondo'])} m"], ["Altura", f"{num(st['alto'])} m (estimada)"]], "estado": ""}
         ups = p.get("ups") or []
         if ups:
             info["ups"] = {"titulo": "UPS", "corto": "UPS", "subtitulo": f"{geo['ups']} equipos de alimentación ininterrumpida",
                            "filas": [[u.get("modelo", "UPS"), u.get("notas", "") or f"{u.get('cantidad', 1)} ud."] for u in ups], "estado": ""}
+    if geo.get("escenario"):
+        st = geo["escenario"]
+        info["escenario"] = {"titulo": "Escenario", "corto": "Escenario", "subtitulo": "Solo lo ocupa el púlpito",
+                             "filas": [["Medidas", f"{num(st['ancho'])} x {num(st['fondo'])} m"], ["Altura", f"{num(st['alto'])} m (estimada)"],
+                                       ["Ubicación", "al centro del local, en la pared del escenario"]], "estado": ""}
     if geo.get("pulpito"):
         mics = [e for e in p.get("entradas", []) if e.get("grupo") == "Oradores"]
         tam = geo.get("pulpito_tam")
@@ -430,7 +435,8 @@ def _tour_info(p: dict[str, Any], geo: dict[str, Any]) -> dict[str, dict[str, An
     if geo.get("zona_musicos"):
         total = sum(g["canales"] for g in geo["grupos"])
         info["musicos"] = {"titulo": "Zona de músicos", "corto": "Músicos", "subtitulo": f"{total} canales de entrada", "estado": "",
-                           "filas": [[g["nombre"], f"{g['canales']} {'canal' if g['canales'] == 1 else 'canales'}"] for g in geo["grupos"]]}
+                           "filas": [["Ubicación", "en el piso, a la izquierda del escenario (vista desde la consola) y fuera de él"]]
+                           + [[g["nombre"], f"{g['canales']} {'canal' if g['canales'] == 1 else 'canales'}"] for g in geo["grupos"]]}
     if geo.get("audiencia"):
         info["audiencia"] = {"titulo": "Audiencia", "corto": "Audiencia", "subtitulo": f"{geo['audiencia']} personas", "estado": "",
                              "filas": [["Distancia mínima a los equipos", f"{num(geo['distancia_min_audiencia'])} m"]]
@@ -730,7 +736,7 @@ def _dashboard_html(p: dict[str, Any], tour3d: bool, media: list[dict[str, str]]
         data["edit"] = {**edit, "tablas": EDIT_TABLES, "altIds": [s["id"] for s in p.get("altavoces", [])], "textos": dict(_TX.state["defaults"]),
                         "col": _coll_data(p)}
         r = p.get("recinto", {})
-        geo = {"pulpito": r.get("pulpito_m"), "foh": r.get("foh_m"), "compact": r.get("compact_m"), "escenario": r.get("escenario"), "zona_musicos": r.get("zona_musicos")}
+        geo = {"pulpito": r.get("pulpito_m"), "foh": r.get("foh_m"), "compact": r.get("compact_m"), "stagebox": model.stagebox_pos(r), "escenario": r.get("escenario"), "zona_musicos": r.get("zona_musicos")}
         data["edit"]["geo"] = {k: v for k, v in geo.items() if v}
         data["edOnly"] = edit_only
         data["diag"] = _diag_data(p)

@@ -51,7 +51,7 @@ def test_story_uses_project_data(event):
     text = " ".join(c[1] for s in data["scenes"] for c in s["captions"])
     assert "1000 personas" in page and "32 x 18" in text and "techo de 5 a 15 m" in text and "26 canales de entrada" in text
     assert "9 grupos y 24 canales" in text and "10 mezclas (8 por Behringer HA8000 y 2" in text
-    assert "izquierda del púlpito" in text and "15 m del púlpito" in text and "X32 Compact, a 2 m de ella" in text and "señal" in text and "diseño" in text
+    assert "a la izquierda vistos desde la consola" in text and "fuera del escenario" in text and "solo lo ocupa el púlpito" in text and "15 m del púlpito" in text and "X32 Compact, a 2 m de ella" in text and "señal" in text and "diseño" in text
 
 
 def test_title_is_outside_the_card(event):

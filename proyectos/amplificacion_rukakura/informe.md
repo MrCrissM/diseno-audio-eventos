@@ -26,7 +26,7 @@ OK: 19 | AVISOS: 7 | ERRORES: 0
 - [OK] AES50: 40 entradas de stagebox sobre un enlace AES50 en cascada (limite 48 canales por enlace a 48 kHz)
 - [OK] salidas stagebox: 14 de 16 salidas de S32 usadas, 2 libres (2 cadena(s) de cajas activas + 2 entrada(s) de ampli + 10 mezclas IEM); dar salida propia a 2 caja(s) con retardo dejaria 0 libres
 - [OK] techo: altura del techo 15 m en el centro y 5 m en los extremos (frente y fondo); volumen aproximado 5760 m3; 5.8 m3 por persona
-- [OK] posiciones: musicos separados del pulpito por 1.0 m
+- [OK] posiciones: musicos en el piso, fuera del escenario (a la izquierda, vistos desde la FOH), separados de el por 1.0 m
 - [OK] X32 Compact: a 2.0 m de la X32 FOH (por detras y a la derecha, junto a la entrada); el cable AES50 de la copia debe cubrir esa distancia con holgura
 - [OK] cobertura main: a 18 m: SPL pico alcanzable 107.4 dB vs objetivo 90+12 dB headroom (suma incoherente de 4 cajas con el SPL maximo del fabricante, campo libre)
 - [OK] geometria: local 32 x 18 m: la esquina mas lejana esta a 24 m del centro del escenario (distancia_max_audiencia_m = 18 m); la cobertura lateral queda a cargo de LAT-L, EXT-L, LAT-R, EXT-R
@@ -38,11 +38,12 @@ OK: 19 | AVISOS: 7 | ERRORES: 0
 | Local | 32 x 18 m (aproximado) |
 | Altura del techo | 15 m en el centro, bajando hasta 5 m en los extremos (frente y fondo) |
 | Volumen aproximado | 5760 m3 |
-| Escenario | 14 x 5 m, al centro (desde x = 9 m) |
-| Pulpito | x = 16 m, y = 1.5 m, 3 x 2 m |
-| Zona de musicos | 4.5 x 5 m desde x = 9 m, y = 0 m a la izquierda del pulpito |
-| X32 FOH | x = 16 m, y = 16.5 m, a 15 m del pulpito hacia el fondo |
-| X32 Compact (transmision) | x = 17.4 m, y = 17.9 m, a 2.0 m de la FOH (por detras y a la derecha, junto a la entrada central) |
+| Escenario | 3 x 2 m, al centro (desde x = 14.5 m); solo lo ocupa el pulpito |
+| Pulpito | x = 16 m, y = 1 m, sobre el escenario |
+| Zona de musicos | 4.5 x 5 m en el piso (x = 9 m, y = 0 m), a la izquierda del escenario vista desde la FOH, fuera de el y separada 1 m |
+| Stagebox | x = 8.2 m, y = 0.6 m, junto a los musicos |
+| X32 FOH | x = 16 m, y = 16 m, a 15 m del pulpito hacia el fondo |
+| X32 Compact (transmision) | x = 17.4 m, y = 17.4 m, a 2.0 m de la FOH (por detras y a la derecha, junto a la entrada central) |
 | Audiencia | 1000 personas, a 2 m o mas de musicos y altavoces |
 
 ## Diagrama de bloques
@@ -96,7 +97,7 @@ flowchart LR
 | 3 | Coro 1 | Shure SM58 | mic |  |  |  |  |
 | 4 | Coro 2 | Shure SM58 | mic |  |  |  |  |
 | 5 | Coro 3 | Shure SM58 | mic |  |  |  |  |
-| 6 | Coordinador/a (inalambrico) | Sennheiser ew 100 G3 (mano) | mic |  |  |  | receptor en escenario; salida XLR por confirmar |
+| 6 | Coordinador/a (inalambrico) | Sennheiser ew 100 G3 (mano) | mic |  |  |  | receptor en escenario (junto al pulpito); salida XLR por confirmar |
 | 7 | Predicador (diadema inalambrica) | Shure GLX-D con diadema | mic |  |  |  | modelo de diadema y receptor por confirmar |
 | 8 | Bajo | Aguilar Tone Hammer | di |  |  |  | requiere fuente de 18 V |
 | 9 | Guitarra electrica | Shure SM57 | mic |  |  |  |  |
@@ -266,17 +267,17 @@ _Longitudes no indicadas en el proyecto usan valores por defecto: confirmar en s
 | red | S32 | SD8 (bateria) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 10 | 1 | AES50 B de la S32 a AES50 A de la SD8; longitud provisional |
 | potencia | Red electrica | UPS Forza (X32 FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
 | potencia | UPS Forza (X32 FOH) | X32 (FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |
-| potencia | Red electrica | UPS Forza (S32 escenario) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
-| potencia | UPS Forza (S32 escenario) | S32 | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |
+| potencia | Red electrica | UPS Forza (S32 junto a los musicos) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
+| potencia | UPS Forza (S32 junto a los musicos) | S32 | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |
 
 ## Pendientes por confirmar
-- posiciones de cajas, escenario, pulpito y FOH en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m
+- posiciones de cajas, escenario, pulpito, zona de musicos, stagebox, FOH y X32 Compact en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m
 - medidas exactas del local y del escenario, y posicion de cada caja y de cada fuente (hoy solo hay medidas aproximadas)
-- supuestos de geometria a confirmar: escenario al centro del lado de 32 m, EXT sobre la pared del escenario, musicos a la izquierda del pulpito (separados) vista desde FOH, X32 Compact a 2 m en diagonal de la FOH, y techo de 15 m al centro y 5 m en los extremos (pendiente lineal)
+- supuestos de geometria a confirmar: escenario de 3 x 2 m al centro del lado de 32 m con solo el pulpito encima, musicos en el piso a la izquierda del escenario (separados), S32 junto a los musicos, EXT sobre la pared del escenario, X32 Compact a 2 m en diagonal de la FOH, y techo de 15 m al centro y 5 m en los extremos (pendiente lineal)
 - retardo de las EON510 de los extremos: hoy comparten salida por THRU, ver aviso (se necesita salida propia del S32 con retardo y confirmar en la X32 que esa salida admite retardo)
 - cantidad real de microfonos de percusion, bronces y vientos (hoy hay un canal por grupo)
 - modelos exactos: PGA de bateria, diadema Shure, receptor Sennheiser, amplificador Crest, amplificadores individuales de auriculares, fuente de 18 V y UPS Forza
 - senal que entrega la salida XLR 'loop thru' de las EON615/612 (la hoja oficial solo dice loop thru) y orden de la cadena por lado; la EON510 va al final y no necesita THRU
 - alimentacion electrica: acometida, circuitos y reparto por UPS (incluye alimentar las cajas de los extremos a 16 m del escenario)
 - longitudes reales de cable (S32 a FOH, subs, IEM, speakon, AES50, tramo hasta los extremos)
-- soporte de cada microfono y posicion en escenario
+- soporte de cada microfono y posicion en la zona de musicos

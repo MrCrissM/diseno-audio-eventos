@@ -9,20 +9,20 @@
   "genero": "voz",
   "audiencia": 1000,
   "distancia_min_audiencia_m": 2,
-  "notas": "audiencia a 2-3 m de musicos y altavoces; local rectangular aprox. 32 x 18 m; techo en pendiente: 15 m en el centro y 5 m en los extremos (frente y fondo); escenario al centro; musicos a la izquierda del pulpito vistos desde FOH y separados de el; pulpito de 3 m de ancho x 2 m de fondo; X32 FOH al centro, a ~15 m del pulpito hacia el fondo; X32 Compact de transmision a ~2 m de la FOH en diagonal (por detras y a la derecha), junto a la entrada central del local",
+  "notas": "audiencia a 2-3 m de musicos y altavoces; local rectangular aprox. 32 x 18 m; techo en pendiente: 15 m en el centro y 5 m en los extremos (frente y fondo); escenario al centro de 3 m de ancho x 2 m de fondo, ocupado solo por el pulpito; musicos fuera del escenario, en el piso, a la izquierda del escenario vistos desde FOH y separados de el; X32 FOH al centro, a ~15 m del pulpito hacia el fondo; X32 Compact de transmision a ~2 m de la FOH en diagonal (por detras y a la derecha), junto a la entrada central del local",
   "ancho_m": 32,
   "fondo_m": 18,
   "distancia_max_audiencia_m": 18,
   "foh_a_pulpito_m": 15,
   "escenario": {
-   "x_m": 9,
-   "ancho_m": 14,
-   "fondo_m": 5,
-   "estimado": true
+   "x_m": 14.5,
+   "ancho_m": 3,
+   "fondo_m": 2,
+   "estimado": false
   },
   "pulpito_m": [
    16,
-   1.5
+   1
   ],
   "zona_musicos": {
    "x_m": 9,
@@ -33,15 +33,17 @@
   },
   "foh_m": [
    16,
-   16.5
+   16
   ],
   "altura_centro_m": 15,
   "altura_extremos_m": 5,
-  "pulpito_ancho_m": 3,
-  "pulpito_fondo_m": 2,
   "compact_m": [
    17.4,
-   17.9
+   17.4
+  ],
+  "stagebox_m": [
+   8.2,
+   0.6
   ]
  },
  "consola": {
@@ -69,7 +71,7 @@
  "red_audio": {
   "protocolo": "AES50",
   "longitud_m": 20,
-  "notas": "S32 a X32 FOH: 15 m hasta el pulpito + 5 m de holgura (estimado)"
+  "notas": "S32 junto a los musicos (a la izquierda de la zona de musicos) hasta la X32 FOH: ~17 m en linea recta + 3 m de holgura (estimado)"
  },
  "dsp": false,
  "iem": {
@@ -128,7 +130,7 @@
    "stagebox_in": 6,
    "microfono": "Sennheiser ew 100 G3 (mano)",
    "tipo": "mic",
-   "notas": "receptor en escenario; salida XLR por confirmar",
+   "notas": "receptor en escenario (junto al pulpito); salida XLR por confirmar",
    "grupo": "Oradores"
   },
   {
@@ -454,7 +456,7 @@
   },
   {
    "ref": "forza-ups-por-confirmar",
-   "modelo": "UPS Forza (S32 escenario)",
+   "modelo": "UPS Forza (S32 junto a los musicos)",
    "cantidad": 1,
    "notas": "alimenta la S32"
   }
@@ -509,29 +511,29 @@
   {
    "vista": "potencia",
    "origen": "Red electrica",
-   "destino": "UPS Forza (S32 escenario)",
+   "destino": "UPS Forza (S32 junto a los musicos)",
    "cable": "potencia-3x1.5-schuko",
    "longitud_m": 10
   },
   {
    "vista": "potencia",
-   "origen": "UPS Forza (S32 escenario)",
+   "origen": "UPS Forza (S32 junto a los musicos)",
    "destino": "S32",
    "cable": "potencia-3x1.5-schuko",
    "longitud_m": 2
   }
  ],
  "pendientes": [
-  "posiciones de cajas, escenario, pulpito y FOH en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m",
+  "posiciones de cajas, escenario, pulpito, zona de musicos, stagebox, FOH y X32 Compact en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m",
   "medidas exactas del local y del escenario, y posicion de cada caja y de cada fuente (hoy solo hay medidas aproximadas)",
-  "supuestos de geometria a confirmar: escenario al centro del lado de 32 m, EXT sobre la pared del escenario, musicos a la izquierda del pulpito (separados) vista desde FOH, X32 Compact a 2 m en diagonal de la FOH, y techo de 15 m al centro y 5 m en los extremos (pendiente lineal)",
+  "supuestos de geometria a confirmar: escenario de 3 x 2 m al centro del lado de 32 m con solo el pulpito encima, musicos en el piso a la izquierda del escenario (separados), S32 junto a los musicos, EXT sobre la pared del escenario, X32 Compact a 2 m en diagonal de la FOH, y techo de 15 m al centro y 5 m en los extremos (pendiente lineal)",
   "retardo de las EON510 de los extremos: hoy comparten salida por THRU, ver aviso (se necesita salida propia del S32 con retardo y confirmar en la X32 que esa salida admite retardo)",
   "cantidad real de microfonos de percusion, bronces y vientos (hoy hay un canal por grupo)",
   "modelos exactos: PGA de bateria, diadema Shure, receptor Sennheiser, amplificador Crest, amplificadores individuales de auriculares, fuente de 18 V y UPS Forza",
   "senal que entrega la salida XLR 'loop thru' de las EON615/612 (la hoja oficial solo dice loop thru) y orden de la cadena por lado; la EON510 va al final y no necesita THRU",
   "alimentacion electrica: acometida, circuitos y reparto por UPS (incluye alimentar las cajas de los extremos a 16 m del escenario)",
   "longitudes reales de cable (S32 a FOH, subs, IEM, speakon, AES50, tramo hasta los extremos)",
-  "soporte de cada microfono y posicion en escenario"
+  "soporte de cada microfono y posicion en la zona de musicos"
  ],
  "accesorios": [
   {

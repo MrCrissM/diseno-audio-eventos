@@ -5,7 +5,7 @@
 | 3 | Coro 1 | Shure SM58 | mic |  |  |  |  |
 | 4 | Coro 2 | Shure SM58 | mic |  |  |  |  |
 | 5 | Coro 3 | Shure SM58 | mic |  |  |  |  |
-| 6 | Coordinador/a (inalambrico) | Sennheiser ew 100 G3 (mano) | mic |  |  |  | receptor en escenario; salida XLR por confirmar |
+| 6 | Coordinador/a (inalambrico) | Sennheiser ew 100 G3 (mano) | mic |  |  |  | receptor en escenario (junto al pulpito); salida XLR por confirmar |
 | 7 | Predicador (diadema inalambrica) | Shure GLX-D con diadema | mic |  |  |  | modelo de diadema y receptor por confirmar |
 | 8 | Bajo | Aguilar Tone Hammer | di |  |  |  | requiere fuente de 18 V |
 | 9 | Guitarra electrica | Shure SM57 | mic |  |  |  |  |

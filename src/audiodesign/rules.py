@@ -49,7 +49,7 @@ def analyze(project: dict[str, Any]) -> list[Finding]:
 
 
 def _check_room(p: dict[str, Any]) -> list[Finding]:
-    """Geometria del local: techo y volumen, que todo quede dentro, musicos separados del pulpito, X32 Compact junto a la FOH y densidad del publico."""
+    """Geometria del local: techo y volumen, que todo quede dentro, musicos fuera del escenario, X32 Compact junto a la FOH y densidad del publico."""
     out: list[Finding] = []
     r = p.get("recinto", {})
     w, d = r.get("ancho_m"), r.get("fondo_m")
@@ -61,24 +61,30 @@ def _check_room(p: dict[str, Any]) -> list[Finding]:
         per = f"; {vol / aud:.1f} m3 por persona" if aud else ""
         out.append(Finding(OK, "techo", f"altura del techo {shape}; volumen aproximado {vol:.0f} m3{per}"))
     pul, foh, cmp_, zone = r.get("pulpito_m"), r.get("foh_m"), r.get("compact_m"), r.get("zona_musicos")
-    spots = {"pulpito": pul, "consola FOH": foh, "X32 Compact": cmp_}
+    st = r.get("escenario")
+    spots = {"pulpito": pul, "consola FOH": foh, "X32 Compact": cmp_, "stagebox": r.get("stagebox_m")}
     spots.update({s["id"]: s.get("pos_m") for s in p.get("altavoces", [])})
     outside = [name for name, pt in spots.items() if pt and not (0 <= pt[0] <= w and 0 <= pt[1] <= d)]
+    if zone and not (0 <= zone["x_m"] and zone["x_m"] + zone["ancho_m"] <= w and 0 <= zone["y_m"] and zone["y_m"] + zone["fondo_m"] <= d):
+        outside.append("zona de musicos")
     if outside:
         out.append(Finding(WARN, "posiciones", f"fuera del local ({w:g} x {d:g} m): {', '.join(outside)}; revisar sus posiciones"))
-    if pul and zone:
-        pw, pd = r.get("pulpito_ancho_m") or 0, r.get("pulpito_fondo_m") or 0
-        gap = max(pul[0] - pw / 2 - (zone["x_m"] + zone["ancho_m"]), zone["x_m"] - (pul[0] + pw / 2),
-                  pul[1] - pd / 2 - (zone["y_m"] + zone["fondo_m"]), zone["y_m"] - (pul[1] + pd / 2))
-        if gap < 0:
-            out.append(Finding(WARN, "posiciones", "la zona de musicos se solapa con el pulpito: separarlos o reducir la zona"))
+    if st and zone:
+        gx = max(zone["x_m"] - (st["x_m"] + st["ancho_m"]), st["x_m"] - (zone["x_m"] + zone["ancho_m"]))
+        gy = max(zone["y_m"] - st["fondo_m"], -(zone["y_m"] + zone["fondo_m"]))
+        if gx < 0 and gy < 0:
+            out.append(Finding(WARN, "posiciones", "la zona de musicos se solapa con el escenario: los musicos van en el piso, fuera de la tarima; separarlos o reducir la zona"))
         else:
-            out.append(Finding(OK, "posiciones", f"musicos separados del pulpito por {gap:.1f} m"))
+            gap = (max(gx, 0) ** 2 + max(gy, 0) ** 2) ** 0.5
+            side = "a la izquierda" if zone["x_m"] + zone["ancho_m"] / 2 < st["x_m"] + st["ancho_m"] / 2 else "a la derecha"
+            out.append(Finding(OK, "posiciones", f"musicos en el piso, fuera del escenario ({side}, vistos desde la FOH), separados de el por {gap:.1f} m"))
+    if st and pul and not model.on_stage(r, pul[0], pul[1]):
+        out.append(Finding(WARN, "posiciones", "el pulpito esta fuera del escenario: debe quedar sobre la tarima"))
     if foh and cmp_:
         dist = ((foh[0] - cmp_[0]) ** 2 + (foh[1] - cmp_[1]) ** 2) ** 0.5
         out.append(Finding(OK, "X32 Compact", f"a {dist:.1f} m de la X32 FOH (por detras y a la derecha, junto a la entrada); el cable AES50 de la copia debe cubrir esa distancia con holgura"))
     if aud:
-        top = (r.get("escenario") or {}).get("fondo_m", 0) + r.get("distancia_min_audiencia_m", 0)
+        top = model.audience_front_m(r)
         area = w * (d - top)
         if area > 0:
             dens = aud / area
