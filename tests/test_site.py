@@ -1,11 +1,12 @@
 import json
 import re
 import shutil
+import subprocess
 from pathlib import Path
 
 import pytest
 
-from audiodesign import site, video3d
+from audiodesign import site, video, video3d
 from audiodesign.cli import main
 from audiodesign.model import load_project
 
@@ -64,3 +65,25 @@ def test_published_dashboard_includes_the_interactive_3d_tour(tmp_path):
 def test_cli_publish_creates_the_site(tmp_path, capsys):
     assert main(["publicar", str(PROJ), "-o", str(tmp_path / "web"), "--sin-mp4", "--sin-3d"]) == 0
     assert "Sitio listo" in capsys.readouterr().out and (tmp_path / "web" / "index.html").is_file()
+
+
+@pytest.mark.skipif(not video.find_ffmpeg(), reason="ffmpeg no disponible")
+def test_real_videos_are_recompressed_for_the_web_and_not_redone_when_unchanged(tmp_path):
+    src, out = tmp_path / "src", tmp_path / "web"
+    src.mkdir()
+    big = src / "video.mp4"
+    subprocess.run([video.find_ffmpeg(), "-y", "-loglevel", "error", "-f", "lavfi", "-i", "testsrc=size=1280x720:rate=30", "-t", "4", "-c:v", "libx264",
+                    "-crf", "10", "-pix_fmt", "yuv420p", str(big)], check=True)
+    site.build_site(load_project(PROJ), out, src, tour3d=False)
+    small = out / "video.mp4"
+    assert small.is_file() and 0 < small.stat().st_size < big.stat().st_size * 0.6 and not list(out.glob("*.tmp.mp4"))
+    first = small.stat().st_mtime_ns
+    site.build_site(load_project(PROJ), out, src, tour3d=False)
+    assert small.stat().st_mtime_ns == first
+
+
+def test_compression_failure_falls_back_to_copying_the_original(tmp_path):
+    bad = tmp_path / "x.mp4"
+    bad.write_bytes(b"no es un video")
+    assert site.compress_video(bad, tmp_path / "out.mp4") is False and not (tmp_path / "out.mp4").exists() and not list(tmp_path.glob("*.tmp.mp4"))
+

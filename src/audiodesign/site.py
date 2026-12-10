@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import shutil
+import subprocess
 from pathlib import Path
 from typing import Any
 
@@ -13,6 +14,28 @@ OBSOLETE = ("video.html", "video_3d.html")
 REDIRECT = ('<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><title>Dashboard</title>'
             '<meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="index.html"></head>'
             '<body><p>El dashboard esta en <a href="index.html">index.html</a>.</p></body></html>')
+
+
+def compress_video(src: Path, dst: Path) -> bool:
+    """Recomprime un MP4 para la web (H.264, CRF 28, audio AAC 96 kbps, listo para reproducir sin descargarlo entero). Devuelve False si no hay ffmpeg o falla."""
+    from .video import find_ffmpeg
+
+    ff = find_ffmpeg()
+    if not ff:
+        return False
+    tmp = dst.with_name(dst.stem + ".tmp.mp4")
+    cmd = [ff, "-y", "-loglevel", "error", "-i", str(src), "-c:v", "libx264", "-preset", "slow", "-crf", "28", "-pix_fmt", "yuv420p",
+           "-movflags", "+faststart", "-c:a", "aac", "-b:a", "96k", str(tmp)]
+    try:
+        res = subprocess.run(cmd, capture_output=True, timeout=1800)
+    except (OSError, subprocess.SubprocessError):
+        tmp.unlink(missing_ok=True)
+        return False
+    if res.returncode != 0 or not tmp.is_file() or tmp.stat().st_size == 0:
+        tmp.unlink(missing_ok=True)
+        return False
+    tmp.replace(dst)
+    return True
 
 
 def build_site(p: dict[str, Any], outdir: str | Path, source: str | Path | None = None, *, with_mp4: bool = True,
@@ -33,8 +56,12 @@ def build_site(p: dict[str, Any], outdir: str | Path, source: str | Path | None 
 
     for name in ("video_3d.mp4", "video.mp4"):
         if with_mp4 and src and (src / name).is_file():
-            shutil.copyfile(src / name, out / name)
-            written.append(out / name)
+            dst = out / name
+            if dst.is_file() and dst.stat().st_mtime >= (src / name).stat().st_mtime:
+                pass  # ya esta comprimido y el original no cambio: no se vuelve a generar (evita archivos nuevos en el historial)
+            elif not compress_video(src / name, dst):
+                shutil.copyfile(src / name, dst)
+            written.append(dst)
         elif not with_mp4:
             (out / name).unlink(missing_ok=True)
     for name in OBSOLETE:
