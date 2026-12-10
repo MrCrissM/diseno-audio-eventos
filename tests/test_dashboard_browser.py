@@ -6,7 +6,7 @@ from pathlib import Path
 
 import pytest
 
-from audiodesign import dashboard, editor, video3d
+from audiodesign import dashboard, editcfg, editor, video3d
 from audiodesign.model import load_project
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -60,3 +60,13 @@ def test_local_editor_works_end_to_end_in_a_real_browser(tmp_path):
     assert res.returncode == 0 and "TODO OK" in res.stdout, res.stdout[-3500:] + res.stderr[-1500:]
     final = json.loads(copy.read_text(encoding="utf-8"))
     assert final["meta"]["nombre"] == "Rukakura Norte" and final["recinto"]["audiencia"] == 1200 and final["entradas"][0]["fuente"] == "Voz solista"
+
+
+def test_published_page_edit_button_requires_the_repository_owner(tmp_path):
+    """La web publicada tiene boton Editar: solo entra quien tenga un token de GitHub del propietario con permiso de escritura (GitHub simulado)."""
+    project = load_project(PROJECT)
+    page = tmp_path / "index.html"
+    page.write_text(dashboard.dashboard_html(project, tour3d=False, edit=editcfg.config(project, "github", repo={"owner": "MrCrissM", "name": "diseno-audio-eventos"})), encoding="utf-8")
+    res = subprocess.run(["node", str(ROOT / "tests" / "js" / "github_e2e.mjs"), str(page)], capture_output=True, text=True, timeout=300, encoding="utf-8", errors="replace")
+    assert res.returncode == 0 and "TODO OK" in res.stdout, res.stdout[-3500:] + res.stderr[-1500:]
+

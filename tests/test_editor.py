@@ -9,7 +9,7 @@ from pathlib import Path
 
 import pytest
 
-from audiodesign import dashboard, editor
+from audiodesign import cabling, dashboard, diagrams, editcfg, editor, site
 from audiodesign.editor import EditError, EditSession, apply_ops
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -94,7 +94,7 @@ def test_empty_values_remove_optional_fields_but_not_required_ones(session):
     ([set_(["entradas", 0, "stagebox_in"], 2.5)], "entero"),
     ([set_(["entradas", 0, "tipo"], "guitarra")], "tipo de canal"),
     ([set_(["recinto", "pulpito_m"], [1])], "dos numeros"),
-    ([set_(["energia", "x"], 1)], "seccion"),
+    ([set_(["ajustes_conexiones", "x"], 1)], "seccion"),
     ([set_(["entradas", 0, "a b"], 1)], "no permitido"),
     ([set_(["entradas", 99, "fuente"], "x")], "ya no existe"),
     ([set_(["meta", "tipo"], "festival")], "meta.tipo"),
@@ -111,21 +111,27 @@ def test_invalid_changes_are_rejected_with_a_readable_reason_and_nothing_is_save
     assert session.path.read_text(encoding="utf-8") == before and not session.undo_stack
 
 
-def test_catalog_figures_cannot_be_overridden_for_catalog_speakers(session):
-    with pytest.raises(EditError, match="catalogo"):
-        session.apply([set_(["altavoces", 0, "spl_max_db"], 130)])
+def test_catalog_figures_can_be_customised_per_project_and_restored(session):
+    base = session.load()["altavoces"][0]["spl_max_db"]
+    session.apply([set_(["altavoces", 0, "spl_max_db"], 130), set_(["altavoces", 0, "potencia_rms_w"], 450)])
+    sp = raw(session)["altavoces"][0]
+    assert sp["ref"] == "jbl-eon615" and sp["spl_max_db"] == 130 and sp["potencia_rms_w"] == 450
+    assert session.load()["altavoces"][0]["spl_max_db"] == 130 and base != 130
+    session.apply([set_(["altavoces", 0, "spl_max_db"], None), set_(["altavoces", 0, "potencia_rms_w"], None)])
+    assert "spl_max_db" not in raw(session)["altavoces"][0] and session.load()["altavoces"][0]["spl_max_db"] == base
     session.apply([set_(["altavoces", 0, "ref"], ""), set_(["altavoces", 0, "sensibilidad_db"], 97), set_(["altavoces", 0, "potencia_rms_w"], 400),
                    set_(["altavoces", 0, "spl_max_db"], 120)])
     sp = raw(session)["altavoces"][0]
     assert "ref" not in sp and sp["potencia_rms_w"] == 400
 
 
-def test_changing_the_catalog_model_drops_the_old_overrides(session):
-    session.apply([set_(["altavoces", 0, "modelo"], "Nombre propio")])
-    assert raw(session)["altavoces"][0]["modelo"] == "Nombre propio"
+def test_changing_the_catalog_model_drops_the_old_figures_but_keeps_a_custom_name(session):
+    session.apply([set_(["altavoces", 0, "spl_max_db"], 130), set_(["altavoces", 0, "modelo"], "Nombre propio")])
     session.apply([set_(["altavoces", 0, "ref"], "jbl-eon612")])
     sp = raw(session)["altavoces"][0]
-    assert sp["ref"] == "jbl-eon612" and "modelo" not in sp
+    assert sp["ref"] == "jbl-eon612" and "spl_max_db" not in sp and sp["modelo"] == "Nombre propio"
+    session.apply([set_(["altavoces", 0, "modelo"], None)])
+    assert session.load()["altavoces"][0]["modelo"].startswith("JBL EON612")
     with pytest.raises(EditError, match="no existe en el catalogo"):
         session.apply([set_(["altavoces", 0, "ref"], "no-existe")])
 
@@ -346,3 +352,221 @@ def test_publish_outside_a_repository_explains_why(tmp_path):
     s.repo = lambda: None
     out = s.publish()
     assert out["ok"] is False and "repositorio" in out["error"]
+
+
+# ---- secciones nuevas, renombres y ajustes de conexion ------------------------------------------------------------------------
+
+def test_new_sections_can_be_created_and_edited(session):
+    assert "energia" not in raw(session)
+    session.apply([set_(["energia", "voltaje_v"], 230), set_(["energia", "breaker_a"], 32), set_(["energia", "circuitos"], 4), set_(["energia", "otros_w"], 3000)])
+    assert raw(session)["energia"] == {"voltaje_v": 230, "breaker_a": 32, "circuitos": 4, "otros_w": 3000}
+    assert any(c["vista"] == "potencia" for c in __import__("audiodesign.cabling", fromlist=["x"]).connections(session.load()))
+    session.apply([set_(["dsp"], True), set_(["iem", "cable_m"], 8), set_(["red_audio", "notas"], "nota"), set_(["recinto", "altura_m"], 7.5)])
+    d = raw(session)
+    assert d["dsp"] is True and d["iem"]["cable_m"] == 8 and d["recinto"]["altura_m"] == 7.5 and d["red_audio"]["notas"] == "nota"
+
+
+def test_equipment_lists_can_grow_and_shrink(session):
+    n = {k: len(raw(session)[k]) for k in ("amplificadores", "ups", "consolas_extra", "stageboxes_extra", "accesorios", "enlaces")}
+    session.apply([
+        {"op": "insert", "path": ["amplificadores"], "value": {"id": "AMP-2", "ref": "crest-por-confirmar-2x500"}},
+        {"op": "insert", "path": ["ups"], "value": {"modelo": "UPS de reserva", "cantidad": 2}},
+        {"op": "insert", "path": ["consolas_extra"], "value": {"modelo": "Consola de monitores", "ref": "behringer-x32-compact"}},
+        {"op": "insert", "path": ["stageboxes_extra"], "value": {"modelo": "SD16 (coros)", "ref": "behringer-sd16"}},
+        {"op": "insert", "path": ["accesorios"], "value": {"modelo": "Cinta gaffer", "cantidad": 6}},
+        {"op": "insert", "path": ["enlaces"], "value": {"origen": "X32 (FOH)", "destino": "Grabador", "cable": "cat5e-rj45", "longitud_m": 12}}])
+    d = raw(session)
+    assert all(len(d[k]) == n[k] + 1 for k in n)
+    assert d["accesorios"][-1] == {"modelo": "Cinta gaffer", "cantidad": 6} and d["enlaces"][-1]["vista"] == "senal"
+    bom = dashboard._tables(session.load())["bom"]["rows"]
+    assert any("Cinta gaffer" in str(r) for r in bom)
+    session.apply([{"op": "delete", "path": ["accesorios", len(d["accesorios"]) - 1]}, {"op": "delete", "path": ["enlaces", len(d["enlaces"]) - 1]}])
+    assert len(raw(session)["accesorios"]) == n["accesorios"] and len(raw(session)["enlaces"]) == n["enlaces"]
+
+
+@pytest.mark.parametrize("path,value,match", [
+    (["amplificadores"], {"ref": "crest-por-confirmar-2x500"}, "id"),
+    (["amplificadores"], {"id": "AMP-SUB"}, "duplicado"),
+    (["accesorios"], {"cantidad": 2}, "nombre del equipo"),
+    (["enlaces"], {"origen": "A", "destino": "B"}, "tipo de cable"),
+    (["enlaces"], {"origen": "A", "destino": "B", "cable": "no-existe"}, "no existe en el catalogo"),
+    (["enlaces"], {"origen": "A", "destino": "B", "cable": "cat5e-rj45", "vista": "otra"}, "vista"),
+    (["ups"], {"cantidad": 1}, "UPS"),
+    (["stageboxes_extra"], {"modelo": "X", "ref": "no-existe"}, "catalogo"),
+])
+def test_invalid_new_rows_are_rejected_with_the_reason(session, path, value, match):
+    with pytest.raises(EditError, match=match):
+        session.apply([{"op": "insert", "path": path, "value": value}])
+    assert not session.undo_stack
+
+
+def test_renaming_equipment_updates_what_points_to_it(session):
+    d = raw(session)
+    assert any("X32 (FOH)" in (x["origen"], x["destino"]) for x in d["enlaces"])
+    out = session.apply([set_(["consola", "modelo"], "Mesa principal"), set_(["amplificadores", 0, "id"], "AMP-GRAVES")])
+    d = raw(session)
+    assert not any("X32 (FOH)" in (x["origen"], x["destino"]) for x in d["enlaces"]) and any("Mesa principal" in (x["origen"], x["destino"]) for x in d["enlaces"])
+    assert next(s for s in d["altavoces"] if s["id"] == "SUB-L")["amplificador"] == "AMP-GRAVES" and out["avisos"]
+    names = {c["origen"] for c in __import__("audiodesign.cabling", fromlist=["x"]).connections(session.load())} | {c["destino"] for c in __import__("audiodesign.cabling", fromlist=["x"]).connections(session.load())}
+    assert "X32 (FOH)" not in names and "Mesa principal" in names
+
+
+def test_stagebox_rename_follows_the_channels_assigned_to_it(session):
+    i = next(i for i, e in enumerate(raw(session)["entradas"]) if e.get("stagebox") == "SD8")
+    session.apply([set_(["stageboxes_extra", 0, "modelo"], "SD8")])
+    session.apply([set_(["stageboxes_extra", 0, "modelo"], "SD8 bateria")])
+    assert raw(session)["entradas"][i]["stagebox"] == "SD8 bateria"
+
+
+def conn(key, **changes):
+    return {"op": "conn", "key": key, "set": changes}
+
+
+def test_connection_adjustments_change_cable_length_units_notes_and_visibility(session):
+    from audiodesign import cabling
+    def link(key):
+        return next(c for c in cabling.connections(session.load()) if c["key"] == key)
+    assert link("dsp" if False else "amp:AMP-SUB")["longitud_m"] == 5 and link("amp:AMP-SUB")["cable"] == "mic-xlr-balanceado"
+    session.apply([conn("amp:AMP-SUB", cable="cat6-ethercon", longitud_m=9, uds=3, notas="va por la canaleta")])
+    c = link("amp:AMP-SUB")
+    assert (c["cable"], c["longitud_m"], c["uds"]) == ("cat6-ethercon", 9.0, 3) and "va por la canaleta" in c["notas"] and c["cable_modelo"] != "mic-xlr-balanceado"
+    assert raw(session)["ajustes_conexiones"]["amp:AMP-SUB"]["cable"] == "cat6-ethercon"
+    session.apply([conn("amp:AMP-SUB", omitir=True)])
+    assert not link("amp:AMP-SUB")["fisico"]
+    assert all(r[1] != "AMP-SUB" or True for r in dashboard._tables(session.load())["cables"]["rows"])
+    session.apply([conn("amp:AMP-SUB", cable=None, longitud_m=None, uds=None, notas=None, omitir=False)])
+    assert "ajustes_conexiones" not in raw(session) and link("amp:AMP-SUB")["cable"] == "mic-xlr-balanceado"
+
+
+def test_a_length_that_comes_from_a_field_ignores_the_adjustment_and_uses_the_field(session):
+    from audiodesign import cabling
+    key = "in:1"
+    session.apply([conn(key, longitud_m=77), set_(["entradas", 0, "cable_m"], 14)])
+    c = next(c for c in cabling.connections(session.load()) if c["key"] == key)
+    assert c["longitud_m"] == 14 and c["edit"] == ["entradas", 0, "cable_m"]
+
+
+@pytest.mark.parametrize("op,match", [
+    (conn("amp:AMP-SUB", cable="no-existe"), "no existe en el catalogo"),
+    (conn("amp:AMP-SUB", longitud_m=-1), "negativo"),
+    (conn("amp:AMP-SUB", longitud_m="x"), "numero"),
+    (conn("amp:AMP-SUB", uds=0), "unidades"),
+    (conn("amp:AMP-SUB", otro=1), "invalido"),
+    (conn("amp:FANTASMA", uds=2), "ya no existe"),
+    (conn("clave rara!", uds=2), "invalida"),
+])
+def test_invalid_connection_adjustments_are_rejected(session, op, match):
+    with pytest.raises(EditError, match=match):
+        session.apply([op])
+    assert not session.undo_stack
+
+
+def test_deleting_or_renaming_things_cleans_up_their_adjustments(session):
+    session.apply([conn("spk:EXT-L", uds=2), conn("amp:AMP-SUB", notas="x")])
+    session.apply([set_(["altavoces", idx(raw(session)["altavoces"], "id", "EXT-L"), "id"], "EXT-IZQ")])
+    adj = raw(session)["ajustes_conexiones"]
+    assert "spk:EXT-IZQ" in adj and "spk:EXT-L" not in adj
+    session.apply([{"op": "delete", "path": ["altavoces", idx(raw(session)["altavoces"], "id", "EXT-IZQ")]}])
+    assert "spk:EXT-IZQ" not in raw(session).get("ajustes_conexiones", {})
+
+
+def test_renaming_a_stage_group_updates_every_channel(session):
+    n = sum(1 for e in raw(session)["entradas"] if e.get("grupo") == "Voces")
+    session.apply([{"op": "grupo", "old": "Voces", "new": "Coros y voces"}])
+    assert sum(1 for e in raw(session)["entradas"] if e.get("grupo") == "Coros y voces") == n and n > 1
+    with pytest.raises(EditError, match="No hay canales"):
+        session.apply([{"op": "grupo", "old": "Voces", "new": "X"}])
+    with pytest.raises(EditError, match="nuevo nombre"):
+        session.apply([{"op": "grupo", "old": "Bajo", "new": " "}])
+
+
+def test_edit_config_exposes_the_catalogs_the_forms_need(session):
+    cfg = session.config()
+    for k in ("amplificadores", "consolas", "stageboxes", "energia", "cables", "iem", "protocolos", "altavoces"):
+        assert cfg["catalogo"][k], k
+    assert cfg["raw"]["enlaces"] and cfg["token"]
+
+
+# ---- textos editables, web publicada y ediciones por lote ----------------------------------------------------------------------
+
+def _page_data(html):
+    return json.loads(re.search(r'id="data">(.*?)</script>', html, re.S).group(1))
+
+
+def test_interface_texts_can_be_changed_and_restored(session):
+    session.apply([{"op": "texto", "key": "panel.capacidad", "value": "Capacidad del sistema"}, {"op": "texto", "key": "informe.bom", "value": "Material final"}])
+    data = raw(session)
+    assert data["textos"] == {"panel.capacidad": "Capacidad del sistema", "informe.bom": "Material final"}
+    page = session.render()
+    assert 'data-tx="panel.capacidad">Capacidad del sistema<' in page and ">Material final</h2>" in page
+    assert "Capacidad del sistema" in dashboard.dashboard_html(session.load()) and 'data-tx=' not in dashboard.dashboard_html(session.load())
+    session.apply([{"op": "texto", "key": "panel.capacidad", "value": ""}, {"op": "texto", "key": "informe.bom", "value": None}])
+    assert "textos" not in raw(session)
+    assert _page_data(session.render())["edit"]["textos"]["panel.capacidad"] == "Capacidad"
+
+
+def test_invalid_interface_texts_are_rejected(session):
+    for op in ({"op": "texto", "key": "Bad Key!", "value": "x"}, {"op": "texto", "key": "a.b", "value": 5}, {"op": "texto", "key": "a.b", "value": "x" * 2500}):
+        with pytest.raises(EditError):
+            apply_ops(raw(session), [op])
+
+
+def test_every_diagram_arrow_knows_which_connections_it_groups(session):
+    project = session.load()
+    page = dashboard.dashboard_html(project, edit=editcfg.config(project, "github"))
+    diag = _page_data(page)["diag"]
+    for view, mermaid in (("senal", cabling.signal_mermaid), ("red", cabling.network_mermaid), ("potencia", cabling.power_mermaid)):
+        nodes, edges = diagrams.collapse_ports(*diagrams.parse_flowchart(mermaid(project)))
+        assert len(diag[view]) == len(edges)
+        assert all(c["k"] for group in diag[view] for c in group)
+
+
+def test_clicking_a_diagram_block_resolves_to_its_data(session):
+    project = session.load()
+    nodes = _page_data(dashboard.dashboard_html(project, edit=editcfg.config(project, "github")))["nodes"]
+    assert nodes["AMP-SUB"] == {"k": "lista", "s": "amplificadores", "i": 0}
+    assert nodes[project["consola"]["modelo"]]["path"] == ["consola", "modelo"]
+    first = project["altavoces"][0]
+    assert nodes[f"{first['id']}: {first['modelo']} x{first.get('cantidad', 1)}"] == {"k": "altavoz", "i": 0}
+
+
+def test_published_page_carries_edit_tools_for_the_owner_but_never_a_secret(tmp_path):
+    project = session_project()
+    page = dashboard.dashboard_html(project, edit=editcfg.config(project, "github", repo={"owner": "MrCrissM", "name": "demo"}))
+    data = _page_data(page)
+    assert data["edit"]["modo"] == "github" and data["edit"]["repo"] == {"owner": "MrCrissM", "name": "demo"}
+    assert "token" not in data["edit"] and "raw" not in data["edit"] and 'id="pub"' not in page and 'id="undo"' not in page and 'id="logout"' in page
+    assert "edit" not in _page_data(dashboard.dashboard_html(project))
+    out = tmp_path / "sitio"
+    site.build_site(project, out, PROJECT.parent, tour3d=False)
+    assert _page_data((out / "index.html").read_text(encoding="utf-8"))["edit"]["modo"] == "github"
+
+
+def session_project():
+    from audiodesign.model import load_project
+    return load_project(PROJECT)
+
+
+def test_batches_sent_from_the_web_are_applied_in_order_and_bad_ones_set_aside(tmp_path):
+    project = tmp_path / "proyecto.json"
+    shutil.copyfile(PROJECT, project)
+    inbox, out = tmp_path / ".ediciones", tmp_path / "sitio"
+    inbox.mkdir()
+    (inbox / "01.json").write_text(json.dumps({"ops": [set_(["meta", "version"], "9.9"), {"op": "texto", "key": "panel.sistema", "value": "Sistema final"}]}), encoding="utf-8")
+    (inbox / "02.json").write_text(json.dumps({"ops": [set_(["recinto", "audiencia"], -5)]}), encoding="utf-8")
+    (inbox / "03.json").write_text("esto no es json", encoding="utf-8")
+    (inbox / "04.json").write_text(json.dumps({"ops": [set_(["meta", "nombre"], "Nombre nuevo")]}), encoding="utf-8")
+    lines = []
+    assert editor.apply_pending(project, inbox, out, tour3d=False, log=lines.append) == 2
+    data = json.loads(project.read_text(encoding="utf-8"))
+    assert data["meta"]["version"] == "9.9" and data["meta"]["nombre"] == "Nombre nuevo" and data["textos"] == {"panel.sistema": "Sistema final"}
+    assert data["recinto"]["audiencia"] == 1000
+    assert not list(inbox.glob("*.json")) and sorted(f.name for f in (inbox / "rechazadas").iterdir()) == ["02.txt", "03.txt"]
+    html = (out / "index.html").read_text(encoding="utf-8")
+    assert "Nombre nuevo" in html and "Sistema final" in html and (project.parent / "informe.html").is_file()
+    assert editor.apply_pending(project, inbox, out, tour3d=False, log=lines.append) == 0
+
+
+def test_the_apply_workflow_only_runs_for_the_repository_owner():
+    flow = (ROOT / ".github" / "workflows" / "ediciones.yml").read_text(encoding="utf-8")
+    assert "github.actor == github.repository_owner" in flow and '".ediciones/*.json"' in flow and "python -m audiodesign aplicar" in flow

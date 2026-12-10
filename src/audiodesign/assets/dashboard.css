@@ -244,3 +244,13 @@ body.edit #toast{bottom:20px}
 button.b[disabled]{opacity:.5;cursor:default}
 @media (max-width:960px){#edbar{left:0;padding:10px 14px}.dform{grid-template-columns:1fr}}
 @media print{#edbar,#toast,dialog#dlg,.rowact,.ed-only{display:none!important}}
+
+body.edit .ro-only{display:none!important}
+.tx-ed{outline:1px dashed color-mix(in srgb,var(--ring) 55%,transparent);outline-offset:2px;border-radius:3px;cursor:text}
+.tx-ed:hover{outline-style:solid;background:color-mix(in srgb,var(--ring) 10%,transparent)}
+.viewer.diag-ed .sp,.viewer.diag-ed [data-k]{cursor:grab}
+.viewer.diag-ed path.eh{cursor:pointer;pointer-events:stroke}
+.viewer.diag-ed text.el,.viewer.diag-ed g.n{cursor:pointer}
+.viewer.diag-ed g.n:hover rect{stroke-width:2.4}
+.viewer.diag-ed path.eh:hover+*,.viewer.diag-ed text.el:hover{text-decoration:underline}
+dialog#dlg h4{font-size:14px}

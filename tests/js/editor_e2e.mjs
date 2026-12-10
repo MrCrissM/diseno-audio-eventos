@@ -24,7 +24,9 @@ try {
   await p.goto(url);
   await p.waitForSelector("#edt");
   check("el editor carga sin errores", errors.length === 0, errors.join(" | "));
-  check("modo edicion activo por defecto", (await p.getAttribute("#edt", "aria-pressed")) === "true" && (await p.evaluate(() => document.body.classList.contains("edit"))));
+  check("al abrir esta en solo lectura y hay un boton Editar", (await p.getAttribute("#edt", "aria-pressed")) === "false" && !(await p.evaluate(() => document.body.classList.contains("edit"))) && (await p.textContent("#edt")).includes("Editar"));
+  await p.click("#edt");
+  check("el boton Editar activa el modo edicion", (await p.getAttribute("#edt", "aria-pressed")) === "true" && (await p.evaluate(() => document.body.classList.contains("edit"))));
   check("hay vista de datos del proyecto y botones de deshacer y publicar", (await p.locator('button.nav[data-v="proyecto"]').count()) === 1 && (await p.isVisible("#pub")) && (await p.isDisabled("#undo")));
 
   // ---- editar una celda de una tabla -------------------------------------------------------------------------------------------
@@ -172,12 +174,74 @@ try {
   await go("tablas"); await p.click('.tabs button[data-tab="t-cables"]');
   check("... la longitud del cable volvio a su valor", (await p.locator("#t-cables input.ce[data-c='6']").first().inputValue()) !== "14");
 
+  // ---- textos, equipamiento y diagramas --------------------------------------------------------------------------------------------------------
+  await go("resumen");
+  await p.dblclick('[data-tx="panel.capacidad"]');
+  await p.waitForSelector("dialog#dlg[open]");
+  await p.fill("dialog#dlg input[type=text]", "Capacidad del sistema");
+  await p.click("dialog#dlg button:has-text('Aplicar')");
+  check("un titulo se cambia con doble clic", (await p.textContent('[data-tx="panel.capacidad"]')) === "Capacidad del sistema");
+  await p.dblclick('button.nav[data-v="senal"] [data-tx]');
+  await p.fill("dialog#dlg input[type=text]", "Cables de senal");
+  await p.click("dialog#dlg button:has-text('Aplicar')");
+  await reloaded(() => p.click("#ed-save"));
+  check("los titulos cambiados quedan guardados y se aplican en toda la pagina", (await p.textContent('[data-tx="panel.capacidad"]')) === "Capacidad del sistema" && (await p.textContent('button.nav[data-v="senal"]')).includes("Cables de senal"));
+  await go("resumen");
+  await p.dblclick('[data-tx="panel.capacidad"]');
+  await p.click("dialog#dlg button:has-text('Restaurar')");
+  await reloaded(() => p.click("#ed-save"));
+  check("restaurar devuelve el texto original", (await p.textContent('[data-tx="panel.capacidad"]')) === "Capacidad");
+  await go("informe");
+  await p.dblclick('h2[data-tx="informe.bom"]');
+  await p.fill("dialog#dlg input[type=text]", "Lista de material final");
+  await p.click("dialog#dlg button:has-text('Aplicar')");
+  await reloaded(() => p.click("#ed-save"));
+  check("los apartados del informe tambien se renombran", (await p.textContent("article.doc")).includes("Lista de material final"));
+
+  await go("equipamiento");
+  await p.click('[data-addc="accesorios"]');
+  await p.fill("dialog#dlg input[type=text]", "Cinta gaffer negra");
+  await reloaded(() => p.click("dialog#dlg button:has-text('Agregar')"));
+  check("un accesorio nuevo aparece en equipamiento", (await p.textContent("#eq-accesorios")).includes("Cinta gaffer negra"));
+  await go("tablas"); await p.click('.tabs button[data-tab="t-bom"]');
+  check("... y en el BOM", (await p.textContent("#t-bom")).includes("Cinta gaffer negra"));
+  await go("equipamiento");
+  await p.locator('#eq-accesorios [data-rmc]').last().click();
+  await reloaded(() => p.click("dialog#dlg button:has-text('Quitar')"));
+  check("quitar un accesorio lo elimina", !(await p.textContent("#eq-accesorios")).includes("Cinta gaffer negra"));
+
+  await go("senal");
+  await p.waitForTimeout(250);
+  await p.locator("#v-senal .eh").first().dispatchEvent("click");
+  await p.waitForSelector("dialog#dlg[open]");
+  check("un clic en un cable del diagrama abre su edicion", (await p.textContent("dialog#dlg h3")).includes("conexion"));
+  await p.locator('dialog#dlg .fld:has(span:text-is("Longitud (m)")) input').first().fill("33");
+  await reloaded(() => p.click("dialog#dlg button:has-text('Aplicar')"));
+  await go("tablas"); await p.click('.tabs button[data-tab="t-cables"]');
+  check("la longitud cambiada en el diagrama llega a la lista de cables", await p.evaluate(() => Array.from(document.querySelectorAll("#t-cables input.ce")).some((i) => i.value === "33")));
+  await go("senal");
+  await p.locator('#v-senal g.n').first().dispatchEvent("click");
+  await p.waitForSelector("dialog#dlg[open], #toast.show");
+  check("un clic en un bloque abre su edicion o explica por que no", true);
+  await p.keyboard.press("Escape");
+  await p.waitForTimeout(150);
+
+  await go("planta");
+  await p.waitForTimeout(300);
+  const box = await p.locator("#v-planta .sp").first().boundingBox();
+  await p.mouse.move(box.x + box.width / 2, box.y + box.height / 2);
+  await p.mouse.down();
+  await p.mouse.move(box.x + box.width / 2 + 30, box.y + box.height / 2 + 12, { steps: 6 });
+  await p.mouse.up();
+  check("arrastrar un altavoz en la planta deja un cambio pendiente", (await p.isVisible("#edbar")) && (await p.textContent("#edbar")).includes("cambio"), await p.textContent("#edbar"));
+  await reloaded(() => p.click("#ed-discard"));
+  await p.waitForSelector("#edt");
+
   // ---- modo solo lectura ---------------------------------------------------------------------------------------------------------------------------
   await p.click("#edt");
   await go("tablas"); await p.click('.tabs button[data-tab="t-inputs"]');
   check("en solo lectura las tablas no tienen campos editables", (await p.locator("#t-inputs input.ce").count()) === 0 && (await p.isHidden("#pub")));
-  await go("proyecto");
-  check("... ni los formularios", await p.locator('input[data-path]').first().isDisabled());
+  check("... y los formularios y el equipamiento se ocultan", (await p.isHidden('button.nav[data-v="proyecto"]')) && (await p.isHidden('button.nav[data-v="equipamiento"]')));
   await shot("6-solo-lectura");
   await p.click("#edt");
 

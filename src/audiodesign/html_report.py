@@ -35,6 +35,12 @@ SECTIONS = [("resumen", "Resumen"), ("hallazgos", "Hallazgos"), ("planta", "Plan
             ("retardos", "Retardos"), ("altavoces", "Altavoces"), ("inputs", "Input list"), ("patch", "Patch list"),
             ("cables", "Lista de cables"), ("bom", "BOM"), ("catalogo", "Estado de los datos"), ("pendientes", "Pendientes")]
 
+FULL_TITLES = {"resumen": "Resumen", "hallazgos": "Hallazgos", "planta": "Planta del local", "bloques": "Diagrama de bloques",
+               "senal": "Conexionado de senal (cable y longitud por tramo)", "red": "Red de audio", "potencia": "Distribucion electrica",
+               "escenario": "Stage plot", "retardos": "Retardos (alineacion de tiempo)", "altavoces": "Altavoces y amplificacion",
+               "inputs": "Input list", "patch": "Patch list", "cables": "Lista de cables", "bom": "BOM (lista de material)",
+               "catalogo": "Estado de los datos de los equipos", "pendientes": "Pendientes por confirmar"}
+
 REF_CATEGORY = [("consola", "consolas"), ("stagebox", "stageboxes")]
 
 
@@ -120,8 +126,10 @@ def report_sections(p: dict[str, Any], idp: str = "", uid: str = "") -> list[tup
     out: list[tuple[str, str, str]] = []
     u = (lambda name: uid + name) if uid else (lambda name: "")
 
+    textos = p.get("textos") or {}
+
     def sec(sid: str, title: str, body: str) -> None:
-        out.append((idp + sid, title, body))
+        out.append((idp + sid, textos.get("informe." + sid, title), body))
 
     sec("resumen", "Resumen",
         _cards(p, counts) + (f'<p>{_e(p["recinto"].get("notas", ""))}</p>' if p.get("recinto", {}).get("notas") else ""))
@@ -164,7 +172,8 @@ def html_report(p: dict[str, Any]) -> str:
     meta = p["meta"]
     sections = report_sections(p)
     short = dict(SECTIONS)
-    nav = "".join(f'<a href="#{i}">{_e(short.get(i, t))}</a>' for i, t, _ in sections)
+    textos = p.get("textos") or {}
+    nav = "".join(f'<a href="#{i}">{_e(textos.get("informe." + i) or short.get(i, t))}</a>' for i, t, _ in sections)
     body = "".join(f'<h2 id="{i}">{_e(t)}</h2>{b}' for i, t, b in sections)
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{_e(meta["nombre"])}</title><style>{CSS}</style></head><body><nav><h2>Contenido</h2>{nav}</nav>'

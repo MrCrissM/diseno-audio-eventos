@@ -122,7 +122,7 @@ El JavaScript vive en `src/audiodesign/assets/` (`dashboard.js`, `tour3d.js` y `
 python -m audiodesign editar proyectos/amplificacion_rukakura/amplificacion_rukakura.json
 ```
 
-Abre el mismo dashboard en tu navegador, con la edicion activada. **Solo funciona en tu equipo**: el servidor escucha unicamente en `127.0.0.1`, exige una clave que va en el enlace que muestra la terminal, y la web publicada no contiene nada de edicion, asi que quien reciba el enlace publico solo puede mirar. Se cierra con `Ctrl+C`.
+Tambien puedes hacer doble clic en `Editar.bat` (Windows): abre el editor sobre el proyecto de `proyectos/` y el navegador. Se abre en solo lectura: el boton **Editar** de la barra superior activa la edicion. **Solo funciona en tu equipo**: el servidor escucha unicamente en `127.0.0.1` y exige una clave que va en el enlace que muestra la terminal. Se cierra con `Ctrl+C`.
 
 | Donde | Que se puede cambiar |
 |---|---|
@@ -131,6 +131,9 @@ Abre el mismo dashboard en tu navegador, con la edicion activada. **Solo funcion
 | Tablas > Retardos y Cables | distancia de cada caja y longitud de cada cable (se guarda en el campo de donde sale esa longitud) |
 | Datos del proyecto | nombre, version, fecha, audiencia, medidas del local, posiciones del escenario, pulpito, consola y musicos, nombres de consola y stagebox, red y retornos, descripcion |
 | Pendientes | editar, **Agregar pendiente** y **Resuelto** |
+| Equipamiento | agregar, cambiar y quitar amplificadores, consolas y stageboxes adicionales, UPS, accesorios y conexiones manuales |
+| Titulos, nombres y descripciones | **doble clic** sobre cualquier titulo, apartado del menu o del informe, nombre del proyecto o descripcion; el original se puede restaurar |
+| Diagramas | en la planta, **arrastra** altavoces, escenario, zona de musicos, pulpito y consola; en los diagramas de conexionado, **clic en un cable** (tipo, longitud, unidades, nota, ocultar) o **en un bloque** (nombre o modelo del equipo) |
 | Planta y recorrido 3D | la ficha de cada equipo tiene **Editar** / **Editar datos**; para consola, escenario o pulpito lleva a sus medidas |
 
 - Los cambios se acumulan y se guardan juntos con **Guardar** (`Ctrl S`); cada casilla cambiada se marca. **Descartar** vuelve a lo guardado.
@@ -141,6 +144,18 @@ Abre el mismo dashboard en tu navegador, con la edicion activada. **Solo funcion
 - **Publicar** regenera los documentos y el sitio y hace `git commit` y `git push` (hace falta que la carpeta sea un repositorio con `origin`); GitHub Pages actualiza la web en 1 o 2 minutos. Los videos MP4 no se regeneran solos: se vuelven a crear con `video` (el dialogo avisa si estan desactualizados).
 
 Opciones: `--puerto`, `--sitio` (carpeta del sitio, por defecto `docs_site`), `--sin-3d` y `--no-abrir`. Las cifras y los nombres que no estan en estas pantallas (amplificadores, UPS, enlaces manuales) se siguen editando en el JSON.
+
+### Boton Editar en la web publicada
+
+La web publicada tiene el mismo boton **Editar**, pero solo el propietario del repositorio puede usarlo. Al pulsarlo pide un token de GitHub; la pagina comprueba que es del propietario y que puede escribir, y solo entonces activa la edicion. Quien no tiene ese token solo ve la web.
+
+1. En GitHub: Settings > Developer settings > Fine-grained tokens > solo este repositorio > permiso **Contents: Read and write**.
+2. En la web publicada pulsa **Editar**, pega el token (opcionalmente "Recordar en este equipo") y edita igual que en el editor local.
+3. **Guardar** envia los cambios como un archivo en `.ediciones/` del repositorio. El workflow `Aplicar ediciones` (`.github/workflows/ediciones.yml`) los aplica al proyecto, regenera documentos y sitio y publica en 2 o 3 minutos. Recarga la pagina entonces.
+
+La proteccion real esta en GitHub, no en la pagina: el workflow solo corre si el cambio lo subio el propietario (`github.actor == github.repository_owner`), y sin permiso de escritura nadie puede subir nada. Los lotes invalidos no se aplican: quedan en `.ediciones/rechazadas/` con el motivo. Cierra la sesion con **Salir**. Los videos MP4 no se regeneran solos.
+
+Para actualizar la web con esta funcion la primera vez: `python -m audiodesign publicar proyectos/amplificacion_rukakura/amplificacion_rukakura.json` y subir `docs_site/`.
 
 ## Video explicativo (con narración)
 

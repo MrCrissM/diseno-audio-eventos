@@ -51,7 +51,7 @@ function badge(l){return '<span class="badge b-'+esc(l)+'">'+esc(l)+'</span>'}
 function cell(c,i,badgeCols){return badgeCols.indexOf(i)>=0?badge(c):(String(c).indexOf("http")===0?'<a href="'+esc(c)+'" target="_blank" rel="noopener">'+esc(c)+'</a>':esc(c))}
 if(typeof document!=="undefined"){(function(){
   var D=JSON.parse(document.getElementById("data").textContent);
-  var E=D.edit||null,editing=!!E;
+  var E=D.edit||null,editing=false;
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var tables={},pending=new Map();
   var TABLE_FOR={"t-inputs":"inputs","t-patch":"patch","t-spk":"speakers","t-delays":"delays","t-cables":"cables","t-bom":"bom","t-cat":"catalog"};
@@ -188,10 +188,12 @@ if(typeof document!=="undefined"){(function(){
     clearTimeout(toast.t);toast.t=setTimeout(function(){toastEl.className=""},bad?7000:4200);
   }
   function api(method,url,body){
+    if(E.modo!=="local")return Promise.resolve({status:0,json:{ok:false,errors:["Esta accion solo existe en el editor local."]}});
     return fetch(url,{method:method,headers:{"Content-Type":"application/json","X-Editor-Token":E.token},body:body?JSON.stringify(body):undefined,cache:"no-store"})
       .then(function(r){return r.json().then(function(j){return {status:r.status,json:j}})})
       .catch(function(){return {status:0,json:{ok:false,errors:["No se pudo hablar con el editor. ¿Sigue abierta la terminal donde lo iniciaste?"]}}});
   }
+  function send(ops){return E.modo==="local"?api("POST","/api/ops",{ops:ops}):EDX.sendGithub(ops)}
   function reloadWith(msg){try{sessionStorage.setItem("ed.toast",msg)}catch(e){}pending.clear();location.reload()}
   function drawBar(errors){
     if(!bar)return;
@@ -207,7 +209,8 @@ if(typeof document!=="undefined"){(function(){
     var ops=Array.from(pending.values()).concat(extra||[]);
     if(!ops.length)return Promise.resolve();
     var sb=$("#ed-save");if(sb){sb.disabled=true;sb.textContent="Guardando…"}
-    return api("POST","/api/ops",{ops:ops}).then(function(r){
+    return send(ops).then(function(r){
+      if(r.json.ok&&r.json.enviado){pending.clear();drawBar();toast(r.json.mensaje);if(sb){sb.disabled=false;sb.textContent="Guardar"}return}
       if(r.json.ok){reloadWith("Guardado. Se actualizaron las tablas, los gráficos, el informe y el 3D."+((r.json.avisos||[]).length?" "+r.json.avisos.join(" "):""));return}
       if(sb){sb.disabled=false;sb.textContent="Guardar"}
       var errs=r.json.errors||["No se pudo guardar."];
@@ -416,7 +419,8 @@ if(typeof document!=="undefined"){(function(){
   }
   function paintEdit(){
     document.body.classList.toggle("edit",editing);
-    var b=$("#edt");if(b){b.setAttribute("aria-pressed",String(editing));var l=$(".lbl",b);if(l)l.textContent=editing?"Editando":"Solo lectura"}
+    var b=$("#edt");if(b){b.setAttribute("aria-pressed",String(editing));var l=$(".lbl",b);if(l)l.textContent=editing?"Salir de edicion":"Editar"}
+    EDX.paint(editing);
     $$("[data-path],[data-pt]").forEach(function(i){i.disabled=!editing});
     Object.keys(tables).forEach(renderTable);
   }
@@ -443,7 +447,7 @@ if(typeof document!=="undefined"){(function(){
   }
   function initEdit(){
     dlg=$("#dlg");bar=$("#edbar");toastEl=$("#toast");
-    try{editing=sessionStorage.getItem("ed.on")!=="0"}catch(e){}
+    try{editing=sessionStorage.getItem("ed.on")==="1"&&(E.modo==="local"||EDX.session())}catch(e){}
     var cat=E.catalogo,dls=document.createElement("div");dls.hidden=true;
     function mk(id,items){var d=document.createElement("datalist");d.id="dl-"+id;items.forEach(function(x){var o=document.createElement("option");o.value=x;d.appendChild(o)});dls.appendChild(d)}
     mk("equipos",cat.microfonos.concat(cat.di).map(function(c){return c.label}));mk("stageboxes",E.stageboxes||[]);mk("grupos",E.grupos||[]);
@@ -452,8 +456,13 @@ if(typeof document!=="undefined"){(function(){
       var go=function(){api("POST","/api/undo").then(function(r){if(r.json.ok)reloadWith("Se deshizo el último cambio guardado.");else toast((r.json.errors||["No se pudo deshacer."])[0],true)})};
       if(pending.size)confirmDialog("Deshacer","Hay cambios sin guardar que se perderán.","Deshacer igualmente").then(function(ok){if(ok)go()});else go();
     }}
-    $("#pub").onclick=publishFlow;
-    $("#edt").onclick=function(){editing=!editing;try{sessionStorage.setItem("ed.on",editing?"1":"0")}catch(e){}paintEdit();if(!editing)drawBar()};
+    var pub=$("#pub");if(pub)pub.onclick=publishFlow;
+    var lo=$("#logout");if(lo)lo.onclick=function(){EDX.logout();editing=false;try{sessionStorage.setItem("ed.on","0")}catch(e){}paintEdit();drawBar();toast("Sesion de administrador cerrada.")};
+    function setEditing(on){editing=on;try{sessionStorage.setItem("ed.on",on?"1":"0")}catch(e){}paintEdit();if(!on)drawBar()}
+    $("#edt").onclick=function(){
+      if(editing){if(pending.size)confirmDialog("Salir de la edicion","Hay cambios sin guardar que se perderan.","Salir").then(function(ok){if(ok){pending.clear();setEditing(false)}});else setEditing(false);return}
+      if(E.modo==="local"||EDX.session())setEditing(true);else EDX.login(function(){setEditing(true)});
+    };
     document.addEventListener("change",function(e){
       var el=e.target;if(!editing)return;
       if(el.classList&&el.classList.contains("ce"))onCell(el);
@@ -478,6 +487,7 @@ if(typeof document!=="undefined"){(function(){
     paintEdit();
     try{var m=sessionStorage.getItem("ed.toast");if(m){sessionStorage.removeItem("ed.toast");toast(m)}}catch(e){}
   }
+  /*EDIT_MODULES*/
   if(E)initEdit();
 
   // ---- recorrido 3D (se monta la primera vez que se abre) ------------------------------------------------------------------

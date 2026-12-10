@@ -2,28 +2,34 @@
 
 from __future__ import annotations
 
+import hashlib
 import html
 import json
+import threading
 from pathlib import Path
 from typing import Any
 
-from . import cabling, catalog, diagrams, html_report, reports, rules, video3d
+from . import cabling, catalog, diagrams, editcfg, html_report, reports, rules, video3d
 
 ASSETS = Path(__file__).resolve().parent / "assets"
+_TX = threading.local()
 
 TITLES = {"resumen": "Resumen", "recorrido": "Recorrido 3D", "hallazgos": "Hallazgos", "pendientes": "Pendientes",
           "planta": "Planta del local", "detalle": "Escenario (detalle)", "escenario": "Stage plot",
           "bloques": "Diagrama de bloques", "senal": "Conexionado de señal", "red": "Red de audio", "potencia": "Distribución eléctrica",
           "tablas": "Tablas", "equipos": "Equipos y estado de datos", "informe": "Informe completo", "archivos": "Videos y descargas",
           "proyecto": "Datos del proyecto"}
+TITLES["equipamiento"] = "Equipamiento"
 GROUPS: list[tuple[str | None, list[str]]] = [
     (None, ["resumen", "recorrido"]),
     ("Revisión", ["hallazgos", "pendientes"]),
     ("Planos", ["planta", "detalle", "escenario"]),
     ("Conexionado", ["bloques", "senal", "red", "potencia"]),
-    ("Datos", ["proyecto", "tablas", "equipos"]),
+    ("Datos", ["proyecto", "equipamiento", "tablas", "equipos"]),
     ("Documentos", ["informe", "archivos"]),
 ]
+EDIT_ONLY_VIEWS = ("proyecto", "equipamiento")
+EDIT_FRAGMENTS = ("edit_auth.js", "edit_text.js", "edit_equip.js", "edit_diag.js")
 TABLE_TABS = [("t-inputs", "Input list", "input_list"), ("t-patch", "Patch list", "patch_list"), ("t-spk", "Altavoces", "altavoces"),
               ("t-delays", "Retardos", "retardos"), ("t-cables", "Cables", "lista_cables"), ("t-bom", "BOM", "bom")]
 # Columnas editables de cada tabla (modo editor). f: campo del JSON; t: tipo; cat: cifra del catalogo (solo si el altavoz no tiene ref);
@@ -65,12 +71,33 @@ PROJECT_FIELDS: list[tuple[str, str, list[tuple[str, list[Any], str, Any]]]] = [
         ("Zona de musicos: ancho (m)", ["recinto", "zona_musicos", "ancho_m"], "num", None), ("Zona de musicos: fondo (m)", ["recinto", "zona_musicos", "fondo_m"], "num", None),
         ("Zona de musicos: medidas estimadas", ["recinto", "zona_musicos", "estimado"], "bool", None),
         ("Pulpito (x, y en m)", ["recinto", "pulpito_m"], "point", None), ("Consola FOH (x, y en m)", ["recinto", "foh_m"], "point", None)]),
-    ("Equipos y red", "Nombres que se ven en los diagramas.", [
-        ("Consola", ["consola", "modelo"], "text", None), ("Stagebox", ["stagebox", "nombre"], "text", None),
+    ("Equipos y red", "Nombres que se ven en los diagramas y modelo del catalogo de cada equipo.", [
+        ("Consola (nombre)", ["consola", "modelo"], "text", None), ("Consola: modelo del catalogo", ["consola", "ref"], "select", "cat:consolas"),
+        ("Stagebox (nombre)", ["stagebox", "nombre"], "text", None), ("Stagebox: modelo del catalogo", ["stagebox", "ref"], "select", "cat:stageboxes"),
+        ("Protocolo de la red de audio", ["red_audio", "protocolo"], "select", "protocolos"),
         ("Longitud del enlace de red de audio (m)", ["red_audio", "longitud_m"], "num", None),
-        ("Mezclas de retorno (IEM)", ["iem", "mezclas"], "int", None), ("Cable de retornos (m)", ["iem", "cable_m"], "num", None)]),
+        ("Mezclas de retorno (IEM)", ["iem", "mezclas"], "int", None), ("Cable de retornos (m)", ["iem", "cable_m"], "num", None),
+        ("Amplificador de retornos (nombre)", ["iem", "amplificador"], "text", None)]),
+    ("Acustica y objetivos", "Condiciones de la sala y objetivos de nivel que usan las comprobaciones.", [
+        ("Genero musical", ["recinto", "genero"], "text", None), ("Temperatura (C)", ["recinto", "temperatura_c"], "num", None),
+        ("Nivel objetivo (dB SPL)", ["recinto", "spl_objetivo_db"], "num", None), ("Margen de nivel (dB)", ["recinto", "headroom_db"], "num", None),
+        ("Volumen de la sala (m3)", ["recinto", "volumen_m3"], "num", None), ("Absorcion de la sala (m2)", ["recinto", "absorcion_m2"], "num", None),
+        ("Subs en cardioide", ["recinto", "sub_cardioide"], "bool", None), ("Distancia sub a caja principal, horizontal (m)", ["recinto", "sub_a_main_horizontal_m"], "num", None),
+        ("Distancia sub a caja principal, vertical (m)", ["recinto", "sub_a_main_vertical_m"], "num", None)]),
+    ("Electricidad", "Acometida disponible: alimenta el calculo de la distribucion electrica.", [
+        ("Tension (V)", ["energia", "voltaje_v"], "num", None), ("Interruptor (A)", ["energia", "breaker_a"], "num", None),
+        ("Circuitos", ["energia", "circuitos"], "int", None), ("Otras cargas (W)", ["energia", "otros_w"], "num", None),
+        ("Resistencia de tierra (ohm)", ["energia", "tierra_ohm"], "num", None)]),
+    ("Conferencia", "Distancias y opciones del sistema de voz.", [
+        ("Distancia d0 (m)", ["conferencia", "d0_m"], "num", None), ("Distancia d1 (m)", ["conferencia", "d1_m"], "num", None),
+        ("Distancia d2 (m)", ["conferencia", "d2_m"], "num", None), ("Distancia d3 (m)", ["conferencia", "d3_m"], "num", None),
+        ("Distancia d4 (m)", ["conferencia", "d4_m"], "num", None), ("Microfonos abiertos a la vez (NOM)", ["conferencia", "nom"], "int", None),
+        ("Directividad del altavoz (Q)", ["conferencia", "q_altavoz"], "num", None), ("STI objetivo", ["conferencia", "sti_objetivo"], "num", None),
+        ("Automezclador", ["conferencia", "automezclador"], "bool", None), ("Audioconferencia", ["conferencia", "audioconferencia"], "bool", None),
+        ("Mix-minus", ["conferencia", "mix_minus"], "bool", None), ("Cancelacion de eco", ["conferencia", "aec"], "bool", None)]),
     ("Descripcion", "Texto libre que aparece en el resumen y en el informe.", [("Descripcion del local y el evento", ["recinto", "notas"], "textarea", None)]),
 ]
+OPTIONAL_PANELS = {"Electricidad", "Conferencia"}
 
 KNOWN_MEDIA = [("video_3d.mp4", "Recorrido 3D con narración", "video"), ("video.mp4", "Video explicativo con narración", "video"),
                ("informe.html", "Informe como documento independiente (HTML)", "archivo"), ("stage_plot.svg", "Stage plot (SVG)", "archivo"),
@@ -100,6 +127,8 @@ _I = {
     "undo": '<path d="M9 7L4.5 11.5 9 16"/><path d="M5 11.5h9a5 5 0 010 10h-3"/>',
     "publish": '<path d="M12 15V4M7.5 8.5L12 4l4.5 4.5"/><path d="M4.5 15v4.5h15V15"/>',
     "proyecto": '<path d="M4 6h16M4 12h16M4 18h16"/><circle cx="9" cy="6" r="1.8"/><circle cx="15" cy="12" r="1.8"/><circle cx="8" cy="18" r="1.8"/>',
+    "equipamiento": '<rect x="3" y="3.5" width="18" height="6" rx="1.5"/><rect x="3" y="14.5" width="18" height="6" rx="1.5"/><path d="M7 6.5h.1M7 17.5h.1M12 6.5h5M12 17.5h5"/>',
+    "lock": '<rect x="4.5" y="10.5" width="15" height="10" rx="2"/><path d="M8 10.5V7.5a4 4 0 018 0v3"/>',
 }
 
 
@@ -109,6 +138,25 @@ def _icon(name: str) -> str:
 
 def _e(x: Any) -> str:
     return html.escape("" if x is None else str(x))
+
+
+def _tx(key: str, default: str) -> str:
+    """Texto de la interfaz: el que el administrador haya puesto en `textos` o el original. Registra el original para poder restaurarlo."""
+    st = getattr(_TX, "state", None)
+    if st is None:
+        return default
+    st["defaults"][key] = default
+    return st["over"].get(key) or default
+
+
+def _dx(key: str) -> str:
+    st = getattr(_TX, "state", None)
+    return f' data-tx="{key}"' if st and st.get("edit") else ""
+
+
+def _t(key: str, default: str, tag: str = "span", attrs: str = "") -> str:
+    """Elemento con texto editable (el modo editor lo reconoce por data-tx)."""
+    return f'<{tag}{attrs}{_dx(key)}>{_e(_tx(key, default))}</{tag}>'
 
 
 def _json_for_html(data: Any) -> str:
@@ -218,7 +266,7 @@ def _capacity_panel(p: dict[str, Any]) -> str:
     cons = p.get("consola", {}).get("entradas")
     if cons:
         parts.append(_bar("Canales de la consola", len(p.get("entradas", [])), cons))
-    return '<section class="panel"><h3>Capacidad</h3>' + ("".join(parts) or "<p>Sin datos de capacidad.</p>") + "</section>"
+    return f'<section class="panel">{_t("panel.capacidad", "Capacidad", "h3")}' + ("".join(parts) or "<p>Sin datos de capacidad.</p>") + "</section>"
 
 
 def _viewer(vid: str, body: str, extra: str = "") -> str:
@@ -243,6 +291,7 @@ ADD_LABELS = {"canal": "Agregar canal", "altavoz": "Agregar altavoz"}
 
 def _table_block(tid: str, title: str, name: str, edit: bool = False) -> str:
     key = TABLE_KEYS.get(tid, "")
+    title = _tx(f"tabla.{key}", title)
     cfg = EDIT_TABLES.get(key, {})
     add = (f'<button class="b pri ed-only" type="button" data-add="{cfg["add"]}">{ADD_LABELS[cfg["add"]]}</button>' if edit and cfg.get("add") else "")
     if edit and key in DERIVED_NOTES:
@@ -251,14 +300,14 @@ def _table_block(tid: str, title: str, name: str, edit: bool = False) -> str:
         note = '<p class="hint-ed ed-only">Estos datos vienen del catalogo y no se editan aqui: cambia el modelo de cada equipo en su tabla.</p>'
     else:
         note = ""
-    return (f'<section class="panel"><div class="tbar"><h3>{_e(title)} <small id="{tid}-n" class="cnt2"></small></h3>'
+    return (f'<section class="panel"><div class="tbar"><h3><span{_dx(f"tabla.{key}")}>{_e(title)}</span> <small id="{tid}-n" class="cnt2"></small></h3>'
             f'<input class="q" data-t="{tid}" type="search" placeholder="Buscar en {_e(title.lower())}" aria-label="Buscar en {_e(title.lower())}">'
             f'{add}<button class="b" type="button" data-csv="{tid}" data-name="{_e(name)}">Descargar CSV</button></div>{note}'
             f'<div id="{tid}" class="tscroll"></div></section>')
 
 
 def _tabs_view(edit: bool = False) -> str:
-    tabs = "".join(f'<button type="button" role="tab" data-tab="{t}" aria-selected="false">{_e(n)}</button>' for t, n, _ in TABLE_TABS)
+    tabs = "".join(f'<button type="button" role="tab" data-tab="{t}" aria-selected="false">{_t(f"tabla.{TABLE_KEYS[t]}", n)}</button>' for t, n, _ in TABLE_TABS)
     panels = "".join(f'<div class="tabpanel" data-panel="{t}" hidden>{_table_block(t, n, f, edit)}</div>' for t, n, f in TABLE_TABS)
     return f'<div class="tabs" role="tablist" aria-label="Tablas del proyecto">{tabs}</div>{panels}'
 
@@ -285,7 +334,7 @@ def _system_panel(p: dict[str, Any]) -> str:
         rows.append(_stat("Stagebox", p["stagebox"]["nombre"]))
     if p.get("red_audio", {}).get("protocolo"):
         rows.append(_stat("Red de audio", p["red_audio"]["protocolo"]))
-    return '<section class="panel"><h3>El sistema</h3><dl class="facts">' + "".join(rows) + "</dl></section>"
+    return f'<section class="panel">{_t("panel.sistema", "El sistema", "h3")}<dl class="facts">' + "".join(rows) + "</dl></section>"
 
 
 def _health_panel(counts: dict[str, int], states: dict[str, int]) -> str:
@@ -301,11 +350,11 @@ def _health_panel(counts: dict[str, int], states: dict[str, int]) -> str:
     pending = states["a_verificar"] + states["orientativo"]
     st_total = max(1, states["verificado"] + pending)
     ver_pct = round(100 * states["verificado"] / st_total)
-    return (f'<section class="panel"><h3>Estado del diseño</h3><p class="verdict">{_e(verdict)}</p>'
+    return (f'<section class="panel">{_t("panel.estado", "Estado del diseño", "h3")}<p class="verdict">{_e(verdict)}</p>'
             f'<div class="bar split" role="img" aria-label="{ok} correctas, {warn} avisos, {err} errores">{seg}</div>'
             f'<ul class="legend"><li><span class="led ok"></span>{ok} comprobaciones correctas</li><li><span class="led warn"></span>{warn} avisos</li>'
             f'<li><span class="led err"></span>{err} errores</li></ul>'
-            f'<div class="cap"><b>Datos de los equipos</b>: {states["verificado"]} verificados, {pending} sin verificar'
+            f'<div class="cap"><b>{_e(_tx("panel.datos_equipos", "Datos de los equipos"))}</b>: {states["verificado"]} verificados, {pending} sin verificar'
             f'<div class="bar" role="img" aria-label="{ver_pct} % verificado"><i style="width:{ver_pct}%"></i></div></div></section>')
 
 
@@ -415,8 +464,11 @@ def _media_view(media: list[dict[str, str]]) -> str:
 def _doc_view(p: dict[str, Any]) -> str:
     sections = html_report.report_sections(p, idp="doc-", uid="rp")
     short = dict(html_report.SECTIONS)
-    toc = "".join(f'<button type="button" class="tocb" data-doc="{_e(i)}">{_e(short.get(i[4:], t))}</button>' for i, t, _ in sections)
-    body = "".join(f'<h2 id="{_e(i)}">{_e(t)}</h2>{b}' for i, t, b in sections)
+    textos = p.get("textos") or {}
+    for i, _, _ in sections:
+        _tx("informe." + i[4:], html_report.FULL_TITLES.get(i[4:], ""))
+    toc = "".join(f'<button type="button" class="tocb" data-doc="{_e(i)}">{_e(textos.get("informe." + i[4:]) or short.get(i[4:], t))}</button>' for i, t, _ in sections)
+    body = "".join(f'<h2 id="{_e(i)}"{_dx("informe." + i[4:])}>{_e(t)}</h2>{b}' for i, t, b in sections)
     return (f'<div class="docwrap"><nav class="toc" aria-label="Contenido del informe"><p>En este informe</p>{toc}</nav>'
             f'<article class="doc">{html_report.report_head(p)}{body}</article></div>')
 
@@ -437,7 +489,17 @@ def _field(label: str, path: list[Any], kind: str, extra: Any, p: dict[str, Any]
     shown = "" if val is None else val
     head = f'<label class="fld"><span>{_e(label)}</span>'
     if kind == "select":
-        opts = "".join(f'<option value="{_e(o)}"{" selected" if o == shown else ""}>{_e(o)}</option>' for o in extra)
+        if isinstance(extra, str) and extra.startswith("cat:"):
+            choices = [("", "(ninguno)")] + sorted(((i, catalog.label(it) or i) for i, it in catalog.load(extra[4:]).items()), key=lambda c: c[1].lower())
+        elif extra == "protocolos":
+            choices = [(o, o) for o in editcfg.PROTOCOLOS]
+            match = next((o for o in editcfg.PROTOCOLOS if o.lower() == str(shown).lower()), None)
+            shown = match or shown
+        else:
+            choices = [(o, o) for o in extra]
+        if shown not in [c[0] for c in choices]:
+            choices.append((shown, str(shown)))
+        opts = "".join(f'<option value="{_e(v)}"{" selected" if v == shown else ""}>{_e(lab)}</option>' for v, lab in choices)
         return f'{head}<select data-path="{_attr(path)}" data-t="text">{opts}</select></label>'
     if kind == "bool":
         return f'<label class="fld chk"><input type="checkbox" data-path="{_attr(path)}" data-t="bool"{" checked" if val else ""}><span>{_e(label)}</span></label>'
@@ -454,24 +516,121 @@ def _field(label: str, path: list[Any], kind: str, extra: Any, p: dict[str, Any]
 def _project_view(p: dict[str, Any]) -> str:
     out = ['<p class="note">Aqui se editan los datos generales. Al guardar se actualizan la planta, el 3D, los diagramas, el informe y las tablas.</p>']
     for title, hint, fields in PROJECT_FIELDS:
+        if title in OPTIONAL_PANELS and _get(p, fields[0][1][:1]) is None:
+            continue
         out.append(f'<section class="panel" id="pj-{_e(title.lower().split()[0])}"><h3>{_e(title)}</h3><p class="hint-ed">{_e(hint)}</p>'
                    f'<div class="fgrid">{"".join(_field(l, path, k, e, p) for l, path, k, e in fields)}</div></section>')
     return "".join(out)
 
 
+COLL_COLS: dict[str, list[tuple[str, str]]] = {
+    "amplificadores": [("Id", "id"), ("Modelo", "modelo"), ("Cant.", "cantidad"), ("Notas", "notas")],
+    "consolas_extra": [("Nombre", "modelo"), ("Cant.", "cantidad"), ("Notas", "notas")],
+    "stageboxes_extra": [("Nombre", "modelo"), ("Cant.", "cantidad"), ("Notas", "notas")],
+    "ups": [("Nombre", "modelo"), ("Cant.", "cantidad"), ("Notas", "notas")],
+    "accesorios": [("Accesorio", "modelo"), ("Cant.", "cantidad"), ("Notas", "notas")],
+    "enlaces": [("Origen", "origen"), ("Destino", "destino"), ("Cable", "cable"), ("Long. m", "longitud_m"), ("Vista", "vista"), ("Notas", "notas")],
+}
+GROUP_SLUG = {"Revisión": "revision", "Planos": "planos", "Conexionado": "conexionado", "Datos": "datos", "Documentos": "documentos"}
+
+
 def _pending_view(p: dict[str, Any], edit: bool) -> str:
     items = p.get("pendientes", [])
+    ro = f'<section class="panel{" ro-only" if edit else ""}"><ul class="pend">' + "".join(f"<li>{_e(x)}</li>" for x in items) + "</ul></section>"
     if not edit:
-        return '<section class="panel"><ul class="pend">' + "".join(f"<li>{_e(x)}</li>" for x in items) + "</ul></section>"
+        return ro
     rows = "".join(f'<li class="pitem"><textarea rows="2" aria-label="Pendiente {i + 1}" data-path="{_attr(["pendientes", i])}" data-t="text">{_e(x)}</textarea>'
                    f'<button class="b" type="button" data-del="{_attr(["pendientes", i])}" data-what="este pendiente">Resuelto</button></li>' for i, x in enumerate(items))
-    return ('<section class="panel"><p class="hint-ed ed-only">Cuando confirmes un dato, edita el texto o pulsa Resuelto para quitarlo de la lista.</p>'
-            f'<ul class="plist">{rows}</ul>'
-            '<div class="padd ed-only"><textarea rows="2" id="newpend" aria-label="Nuevo pendiente" placeholder="Nuevo dato por confirmar"></textarea>'
-            '<button class="b pri" type="button" data-add="pendiente">Agregar pendiente</button></div></section>')
+    return ro + ('<section class="panel ed-only"><p class="hint-ed">Cuando confirmes un dato, edita el texto o pulsa Resuelto para quitarlo de la lista.</p>'
+                 f'<ul class="plist">{rows}</ul>'
+                 '<div class="padd"><textarea rows="2" id="newpend" aria-label="Nuevo pendiente" placeholder="Nuevo dato por confirmar"></textarea>'
+                 '<button class="b pri" type="button" data-add="pendiente">Agregar pendiente</button></div></section>')
 
 
-def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str, str]] | None = None, edit: dict[str, Any] | None = None) -> str:
+def _coll_cell(sect: str, key: str, item: dict[str, Any]) -> str:
+    val = item.get(key)
+    if key == "vista":
+        return _e(editcfg.VISTAS.get(val or "senal", val))
+    if key == "modelo" and not val:
+        val = item.get("ref", "")
+    return _e("" if val is None else val)
+
+
+def _equip_view(p: dict[str, Any]) -> str:
+    out = ['<p class="note">Agrega, cambia o quita equipos y conexiones. Cada cambio actualiza las tablas, los diagramas, el BOM, el informe y el 3D.</p>']
+    for sect, cfg in editcfg.COLECCIONES.items():
+        rows = p.get(sect, [])
+        cols = COLL_COLS[sect]
+        head = "".join(f"<th>{_e(h)}</th>" for h, _ in cols) + '<th class="noclick">Acciones</th>'
+        body = "".join("<tr>" + "".join(f"<td>{_coll_cell(sect, k, item)}</td>" for _, k in cols)
+                       + f'<td class="rowact"><button class="b sm" type="button" data-editc="{sect}" data-i="{i}">Editar</button> '
+                         f'<button class="b sm" type="button" data-rmc="{sect}" data-i="{i}">Quitar</button></td></tr>' for i, item in enumerate(rows))
+        if not rows:
+            body = f'<tr><td colspan="{len(cols) + 1}" class="empty">Todavia no hay {_e(cfg["titulo"].lower())} en el proyecto.</td></tr>'
+        out.append(f'<section class="panel" id="eq-{sect}"><div class="tbar"><h3>{_t(f"coleccion.{sect}", cfg["titulo"])} <small class="cnt2">{len(rows)}</small></h3>'
+                   f'<button class="b pri" type="button" data-addc="{sect}">Agregar {_e(cfg["uno"])}</button></div>'
+                   f'<div class="tscroll"><table><thead><tr>{head}</tr></thead><tbody>{body}</tbody></table></div></section>')
+    return "".join(out)
+
+
+def _coll_data(p: dict[str, Any]) -> dict[str, list[dict[str, Any]]]:
+    out = {}
+    for sect, cfg in editcfg.COLECCIONES.items():
+        names = {c["f"] for c in cfg["campos"]}
+        out[sect] = [{k: v for k, v in item.items() if k in names} for item in p.get(sect, [])]
+    return out
+
+
+def _conn_info(c: dict[str, Any]) -> dict[str, Any]:
+    ov = c.get("ov") or {}
+    return {"k": c["key"], "c": c["cable"], "m": c["cable_modelo"], "l": c["longitud_m"], "u": c["uds"], "n": ov.get("notas", ""), "o": bool(ov.get("omitir")),
+            "e": c.get("edit"), "t": f"{c['origen']} → {c['destino']}"}
+
+
+def _diag_data(p: dict[str, Any]) -> dict[str, list[list[dict[str, Any]]]]:
+    """Por cada diagrama de conexionado y flecha (mismo indice que data-i del SVG): las conexiones que agrupa."""
+    return {view: [[_conn_info(c) for c in links] for _, links in cabling.grouped_connections(p, view)] for view in ("senal", "red", "potencia")}
+
+
+def _node_targets(p: dict[str, Any]) -> dict[str, dict[str, Any]]:
+    """Etiqueta de cada bloque de los diagramas -> el dato que la origina, para que un clic abra su edicion."""
+    t: dict[str, dict[str, Any]] = {}
+    for i, s in enumerate(p.get("altavoces", [])):
+        tgt = {"k": "altavoz", "i": i}
+        t[f"{s['id']} ({s.get('modelo', s['rol'])})"] = tgt
+        t[f'{s["id"]}: {s.get("modelo", s["rol"])} x{s.get("cantidad", 1)}'] = tgt
+    for i, a in enumerate(p.get("amplificadores", [])):
+        tgt = {"k": "lista", "s": "amplificadores", "i": i}
+        t[a["id"]] = tgt
+        t[a.get("modelo", a["id"])] = tgt
+    for sect, key in (("consolas_extra", "modelo"), ("stageboxes_extra", "modelo"), ("ups", "modelo")):
+        for i, x in enumerate(p.get(sect, [])):
+            if x.get(key) or x.get("ref"):
+                t[x.get(key) or x["ref"]] = {"k": "lista", "s": sect, "i": i}
+    cons = p.get("consola", {}).get("modelo", "Consola FOH")
+    t[cons] = {"k": "campo", "path": ["consola", "modelo"], "l": "Nombre de la consola", "v": p.get("consola", {}).get("modelo", "")}
+    sb = p.get("stagebox", {}).get("nombre") or p.get("stagebox", {}).get("modelo")
+    if sb:
+        t[sb] = {"k": "campo", "path": ["stagebox", "nombre"], "l": "Nombre del stagebox", "v": p.get("stagebox", {}).get("nombre", "")}
+    iem = p.get("iem") or {}
+    if iem.get("amplificador"):
+        t[iem["amplificador"]] = {"k": "campo", "path": ["iem", "amplificador"], "l": "Nombre del amplificador de retornos", "v": iem["amplificador"]}
+    for i, e in enumerate(p.get("entradas", [])):
+        t[f"CH{e['ch']} {e.get('fuente', '')}".strip()] = {"k": "campo", "path": ["entradas", i, "fuente"], "l": f"Nombre de la fuente del canal {e['ch']}", "v": e.get("fuente", "")}
+    return t
+
+
+def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str, str]] | None = None, edit: dict[str, Any] | bool | None = None) -> str:
+    """Dashboard autocontenido. `edit`: None/False = solo lectura; dict (de `editcfg.config`) = con herramientas de edicion,
+    en modo `local` (editor de este equipo) o `github` (web publicada: solo el propietario del repositorio puede activarlas)."""
+    _TX.state = {"over": dict(p.get("textos") or {}), "defaults": {}, "edit": bool(edit)}
+    try:
+        return _dashboard_html(p, tour3d, media or [], edit or None)
+    finally:
+        _TX.state = None
+
+
+def _dashboard_html(p: dict[str, Any], tour3d: bool, media: list[dict[str, str]], edit: dict[str, Any] | None) -> str:
     meta = p["meta"]
     findings = rules.analyze(p)
     counts = {lvl: sum(1 for f in findings if f.level == lvl) for lvl in (rules.OK, rules.WARN, rules.ERROR)}
@@ -479,18 +638,18 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
     findings = sorted(findings, key=lambda f: order[f.level])
     states = _states(p)
     top = [f for f in findings if f.level != rules.OK][:6]
-    top_html = ('<section class="panel"><h3>Lo más importante</h3>' + ("<ul class='pend'>" + "".join(f"<li><span class='badge b-{f.level}'>{f.level}</span> {_e(f.area)}: {_e(f.message)}</li>" for f in top) + "</ul>"
+    top_html = (f'<section class="panel">{_t("panel.importante", "Lo más importante", "h3")}' + ("<ul class='pend'>" + "".join(f"<li><span class='badge b-{f.level}'>{f.level}</span> {_e(f.area)}: {_e(f.message)}</li>" for f in top) + "</ul>"
                 '<p class="more"><button class="b" type="button" data-go="hallazgos">Ver todos los hallazgos</button></p>' if top else "<p>Sin avisos.</p>") + "</section>")
+    titles = {k: _tx(f"vista.{k}", v) for k, v in TITLES.items()}
 
     tour = None
     if tour3d:
         tour = tour3d_assets(p)
-    media = media or []
 
     views: dict[str, str] = {}
     plan = diagrams.floor_plan_svg(p, uid="pl")
     views["planta"] = _viewer("v-planta", plan, '<div class="info" id="plan-info" hidden></div>') if plan else \
-        '<p class="note">Define recinto.ancho_m y recinto.fondo_m para ver la planta.</p>'
+        f'<p class="note">{_e(_tx("nota.planta", "Define recinto.ancho_m y recinto.fondo_m para ver la planta."))}</p>'
     detail = diagrams.stage_detail_svg(p, uid="dt")
     if detail:
         views["detalle"] = _viewer("v-detalle", detail)
@@ -502,10 +661,10 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
     views["escenario"] = _viewer("v-escenario", reports.stage_plot_svg(p))
 
     pend = p.get("pendientes", [])
-    quick = '<p class="quick">' + "".join(f'<button class="b{" pri" if k == "recorrido" else ""}" type="button" data-go="{k}">{_icon(k)}{_e(lbl)}</button>'
+    quick = '<p class="quick">' + "".join(f'<button class="b{" pri" if k == "recorrido" else ""}" type="button" data-go="{k}">{_icon(k)}{_t(f"quick.{k}", lbl)}</button>'
                                          for k, lbl in (("recorrido", "Abrir el recorrido 3D"), ("informe", "Leer el informe completo"), ("planta", "Ver la planta"))
                                          if k != "recorrido" or tour) + "</p>"
-    notes = (f'<section class="panel"><h3>Descripción</h3><p class="prose">{_e(p["recinto"].get("notas", ""))}</p></section>' if p.get("recinto", {}).get("notas") else "")
+    notes = (f'<section class="panel">{_t("panel.descripcion", "Descripción", "h3")}<p class="prose">{_e(p["recinto"].get("notas", ""))}</p></section>' if p.get("recinto", {}).get("notas") else "")
     sections = {
         "resumen": quick + '<div class="sum"><div>' + _health_panel(counts, states) + _capacity_panel(p) + "</div><div>" + top_html + _system_panel(p) + "</div></div>" + notes,
         "hallazgos": '<div class="chips fbar">' + "".join(
@@ -516,15 +675,17 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
         "equipos": '<p class="note">Solo <b>verificado</b> indica cifras contrastadas con la pagina oficial del fabricante (fuente y fecha). '
                    '<b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos.</p>' + _table_block("t-cat", "Equipos del proyecto", "equipos", bool(edit)),
         "pendientes": _pending_view(p, bool(edit)),
-        "informe": ('<p class="note ed-only">El informe se genera con los datos del proyecto: edita en Datos del proyecto o en las tablas y se actualiza solo.</p>' if edit else "") + _doc_view(p),
+        "informe": ('<p class="note ed-only">El informe se genera con los datos del proyecto: edita en Datos del proyecto o en las tablas y se actualiza solo. '
+                    'Los titulos de cada apartado se cambian con un clic.</p>' if edit else "") + _doc_view(p),
     }
     if edit:
         sections["proyecto"] = _project_view(p)
+        sections["equipamiento"] = _equip_view(p)
     if tour:
         payload, code = tour
         sections["recorrido"] = (
             '<div id="tour3d" aria-label="Recorrido 3D del sistema de sonido"></div>'
-            '<p class="note">Recorrido 3D con formas simples: las posiciones y los tamaños son estimados salvo los que indica el fabricante. Confirmar en sitio.</p>'
+            f'<p class="note">{_e(_tx("nota.recorrido", "Recorrido 3D con formas simples: las posiciones y los tamaños son estimados salvo los que indica el fabricante. Confirmar en sitio."))}</p>'
             f'<script type="application/json" id="data3d">{_json_for_html(payload)}</script><script type="text/plain" id="code3d">{_code_for_html(code)}</script>')
     if media:
         sections["archivos"] = _media_view(media)
@@ -532,35 +693,52 @@ def dashboard_html(p: dict[str, Any], tour3d: bool = False, media: list[dict[str
 
     present = [k for _, keys in GROUPS for k in keys if k in sections and (k != "pendientes" or pend or edit)]
     badges = {"hallazgos": counts[rules.WARN] + counts[rules.ERROR], "pendientes": len(pend)}
+    edit_only = [k for k in EDIT_ONLY_VIEWS if k in present] + (["pendientes"] if edit and not pend else [])
     nav_html = ""
     for title, keys in GROUPS:
         items = [k for k in keys if k in present]
         if not items:
             continue
-        nav_html += '<div class="grp">' + (f'<p class="grp-t">{_e(title)}</p>' if title else "")
+        nav_html += '<div class="grp">' + (f'<p class="grp-t">{_t(f"grupo.{GROUP_SLUG[title]}", title)}</p>' if title else "")
         for k in items:
-            nav_html += (f'<button class="nav" type="button" data-v="{k}">{_icon(k)}<span>{_e(TITLES[k])}</span>'
+            nav_html += (f'<button class="nav{" ed-only" if k in edit_only else ""}" type="button" data-v="{k}">{_icon(k)}<span{_dx(f"vista.{k}")}>{_e(titles[k])}</span>'
                          + (f'<span class="cnt">{badges[k]}</span>' if badges.get(k) else "") + "</button>")
         nav_html += "</div>"
     body = "".join(f'<section class="view" id="s-{k}">{sections[k]}</section>' for k in present)
-    data = {"titles": {k: TITLES[k] for k in present}, "findings": [{"level": f.level, "area": f.area, "message": f.message} for f in findings],
-            "tables": _tables(p, bool(edit)), "speakers": _speaker_info(p), "has3d": bool(tour)}
+    build = hashlib.sha1(json.dumps(p, sort_keys=True, ensure_ascii=False, default=str).encode("utf-8")).hexdigest()[:12]
+    data = {"titles": {k: titles[k] for k in present}, "findings": [{"level": f.level, "area": f.area, "message": f.message} for f in findings],
+            "tables": _tables(p, bool(edit)), "speakers": _speaker_info(p), "has3d": bool(tour), "build": build}
     if edit:
-        data["edit"] = {**edit, "tablas": EDIT_TABLES, "altIds": [s["id"] for s in p.get("altavoces", [])]}
+        data["edit"] = {**edit, "tablas": EDIT_TABLES, "altIds": [s["id"] for s in p.get("altavoces", [])], "textos": dict(_TX.state["defaults"]),
+                        "col": _coll_data(p)}
+        r = p.get("recinto", {})
+        geo = {"pulpito": r.get("pulpito_m"), "foh": r.get("foh_m"), "escenario": r.get("escenario"), "zona_musicos": r.get("zona_musicos")}
+        data["edit"]["geo"] = {k: v for k, v in geo.items() if v}
+        data["edOnly"] = edit_only
+        data["diag"] = _diag_data(p)
+        data["nodes"] = _node_targets(p)
     css = (ASSETS / "dashboard.css").read_text(encoding="utf-8")
-    js = (ASSETS / "dashboard.js").read_text(encoding="utf-8").replace("</script", "<\\/script")
+    js = (ASSETS / "dashboard.js").read_text(encoding="utf-8")
+    frag = "".join((ASSETS / f).read_text(encoding="utf-8") for f in EDIT_FRAGMENTS) if edit else ""
+    js = js.replace("/*EDIT_MODULES*/", frag).replace("</script", "<\\/script")
+    local = bool(edit and edit.get("modo") == "local")
+    tools = ""
+    if edit:
+        tools = (f'<button class="b" type="button" id="edt" aria-pressed="false">{_icon("edit")}<span class="lbl">Editar</span></button>'
+                 + (f'<button class="b ed-only" type="button" id="undo">{_icon("undo")}<span class="lbl">Deshacer</span></button>' if local else "")
+                 + (f'<button class="b pri ed-only" type="button" id="pub">{_icon("publish")}<span class="lbl">Publicar</span></button>' if local else
+                    f'<button class="b ed-only" type="button" id="logout" title="Cerrar la sesion de administrador">{_icon("lock")}<span class="lbl">Salir</span></button>'))
+    foot = ("Editor local: " + _e(edit["archivo"])) if local else _t("pie", "Generado automáticamente")
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
-            f'<meta name="color-scheme" content="light dark"><title>{_e(meta["nombre"])} - Dashboard</title><style>{css}</style></head><body>'
+            f'<meta name="color-scheme" content="light dark"><meta name="build" content="{build}"><title>{_e(meta["nombre"])} - Dashboard</title><style>{css}</style></head><body>'
             f'<aside id="side" aria-label="Secciones"><div class="brand"><b>{_e(meta["nombre"])}</b><span>{_e(meta["tipo"])} &middot; v{_e(meta.get("version", "1.0"))}</span></div>'
-            f'<nav>{nav_html}</nav><div class="foot">{("Editor local: " + _e(edit["archivo"])) if edit else "Generado automáticamente"}</div></aside><div id="scrim"></div>'
+            f'<nav>{nav_html}</nav><div class="foot">{foot}</div></aside><div id="scrim"></div>'
             f'<main><header class="top"><button class="ib" type="button" id="menu" aria-label="Abrir el menú">{_icon("menu")}</button>'
             f'<h1 id="title"></h1>'
             f'<div class="gsbox"><label class="sr" for="gs">Buscar en el proyecto</label>{_icon("search")}'
             f'<input id="gs" type="search" placeholder="Buscar en el proyecto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gs-res"><kbd>Ctrl K</kbd>'
             f'<div id="gs-res" role="listbox" hidden></div></div>'
-            + ("" if not edit else f'<button class="b" type="button" id="edt" aria-pressed="true">{_icon("edit")}<span class="lbl">Editando</span></button>'
-                                  f'<button class="b ed-only" type="button" id="undo">{_icon("undo")}<span class="lbl">Deshacer</span></button>'
-                                  f'<button class="b pri ed-only" type="button" id="pub">{_icon("publish")}<span class="lbl">Publicar</span></button>') +
+            + tools +
             f'<button class="b" type="button" id="dark" aria-pressed="false">{_icon("tema")}<span class="lbl">Modo oscuro</span></button>'
             f'<button class="b" type="button" id="print" aria-label="Imprimir" title="Imprimir">{_icon("print")}<span class="lbl">Imprimir</span></button></header>'
             f'<div class="views">{body}</div></main>'

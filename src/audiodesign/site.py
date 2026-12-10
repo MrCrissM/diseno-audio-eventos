@@ -6,7 +6,7 @@ import shutil
 from pathlib import Path
 from typing import Any
 
-from . import cabling, dashboard, html_report
+from . import cabling, dashboard, editcfg, html_report
 from .reports import stage_plot_svg
 
 OBSOLETE = ("video.html", "video_3d.html")
@@ -44,6 +44,7 @@ def build_site(p: dict[str, Any], outdir: str | Path, source: str | Path | None 
     put("bom.csv", cabling.bom_csv(p))
     put("informe.html", html_report.html_report(p))
     put(".nojekyll", "")
-    put("index.html", dashboard.dashboard_html(p, tour3d=tour3d, media=dashboard.detect_media(out)))
+    repo = editcfg.repo_from_git(src or out)
+    put("index.html", dashboard.dashboard_html(p, tour3d=tour3d, media=dashboard.detect_media(out), edit=editcfg.config(p, "github", repo=repo)))
     put("dashboard.html", REDIRECT)
     return written

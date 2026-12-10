@@ -65,6 +65,24 @@ def _cmd_editar(args: argparse.Namespace) -> int:
     return 0
 
 
+def _cmd_aplicar(args: argparse.Namespace) -> int:
+    from . import editor
+
+    project = args.proyecto
+    if not project:
+        found = sorted(Path("proyectos").glob("*/*.json"))
+        if len(found) != 1:
+            print("Error: indica el proyecto con --proyecto (hay " + str(len(found)) + " candidatos en proyectos/).", file=sys.stderr)
+            return 2
+        project = str(found[0])
+    try:
+        editor.apply_pending(project, args.ediciones, args.sitio, tour3d=not args.sin_3d)
+    except (editor.EditError, ProjectError) as exc:
+        print(f"Error: {exc}", file=sys.stderr)
+        return 2
+    return 0
+
+
 def _cmd_publicar(args: argparse.Namespace) -> int:
     from . import site
 
@@ -231,6 +249,13 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("--sin-3d", action="store_true", help="no incluir el recorrido 3D (no requiere Node.js)")
     s.add_argument("--no-abrir", action="store_true", help="no abrir el navegador automaticamente")
     s.set_defaults(fn=_cmd_editar)
+
+    s = sub.add_parser("aplicar", help="aplicar al proyecto las ediciones enviadas desde la web publicada (lo usa el workflow de GitHub)")
+    s.add_argument("--proyecto", help="JSON del proyecto (por defecto, el unico de proyectos/)")
+    s.add_argument("--ediciones", default=".ediciones", help="carpeta con los lotes de cambios (por defecto .ediciones)")
+    s.add_argument("--sitio", default="docs_site", help="carpeta del sitio a regenerar (por defecto docs_site)")
+    s.add_argument("--sin-3d", action="store_true", help="no incluir el recorrido 3D")
+    s.set_defaults(fn=_cmd_aplicar)
 
     s = sub.add_parser("publicar", help="generar un sitio estatico (index.html) para publicar online gratis")
     s.add_argument("proyecto")

@@ -15,6 +15,12 @@ node tests/js/dashboard_e2e.mjs salida/dashboard.html
 node tests/js/editor_e2e.mjs "http://127.0.0.1:8765/?k=CLAVE" [carpeta-de-capturas]
 ```
 
+`github_e2e.mjs` prueba la **web publicada** (boton Editar con GitHub simulado): rechaza a otra cuenta y a un token sin permiso de escritura, deja entrar al propietario, y comprueba que **Guardar** envia el lote de cambios a `.ediciones/`.
+
+```bash
+node tests/js/github_e2e.mjs docs_site/index.html
+```
+
 `pytest` lo ejecuta solo (`tests/test_dashboard_browser.py`) cuando `tools/video/node_modules` existe; si no, esas pruebas se omiten.
 
 Los textos esperados (26 canales, 10 cajas, EON510) corresponden a `proyectos/amplificacion_rukakura/amplificacion_rukakura.json`. Para otro proyecto, `tests/test_dashboard_browser.py::test_templates_without_room_geometry_load_without_errors` comprueba que una plantilla sin medidas del local (sin planta ni recorrido 3D) abre sin errores de JavaScript.

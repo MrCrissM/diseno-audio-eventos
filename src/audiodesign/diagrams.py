@@ -220,7 +220,7 @@ def flow_svg(text: str, edge_color: str = "#475569", uid: str = "", wrap: int = 
            f'<path d="M0,0 L10,5 L0,10 z" fill="{edge_color}"/></marker></defs>']
     labels = []
     placed_labels: list[tuple[float, float, float, float]] = []
-    for s, d, lab in edges:
+    for ei, (s, d, lab) in enumerate(edges):
         if s not in layer or d not in layer:
             continue
         sx, sy = x0[layer[s]] + size[s][0], y[s] + size[s][1] / 2
@@ -228,7 +228,7 @@ def flow_svg(text: str, edge_color: str = "#475569", uid: str = "", wrap: int = 
         if layer[d] <= layer[s]:
             continue
         dx = (tx - sx) * 0.5
-        out.append(f'<path class="e" data-l="{layer[d]}" pathLength="1" d="M{sx:.1f},{sy:.1f} C{sx + dx:.1f},{sy:.1f} {tx - dx:.1f},{ty:.1f} {tx:.1f},{ty:.1f}" fill="none" '
+        out.append(f'<path class="e" data-i="{ei}" data-l="{layer[d]}" pathLength="1" d="M{sx:.1f},{sy:.1f} C{sx + dx:.1f},{sy:.1f} {tx - dx:.1f},{ty:.1f} {tx:.1f},{ty:.1f}" fill="none" '
                    f'stroke="{edge_color}" stroke-width="1.1" marker-end="url(#arr)" opacity="0.8"/>')
         if lab:
             bx, by = (sx + tx) / 2, (sy + ty) / 2
@@ -240,7 +240,7 @@ def flow_svg(text: str, edge_color: str = "#475569", uid: str = "", wrap: int = 
                 else:
                     break
             placed_labels.append((bx - lw / 2, by - 10, bx + lw / 2, by + 3))
-            labels.append(f'<text class="el" data-l="{layer[d]}" x="{bx:.1f}" y="{by:.1f}" font-size="9.5" fill="#334155" text-anchor="middle" '
+            labels.append(f'<text class="el" data-i="{ei}" data-l="{layer[d]}" x="{bx:.1f}" y="{by:.1f}" font-size="9.5" fill="#334155" text-anchor="middle" '
                           f'style="paint-order:stroke;stroke:#fff;stroke-width:3px">{_esc(lab)}</text>')
     for n, label in nodes.items():
         w, h, lines = size[n]
@@ -251,7 +251,7 @@ def flow_svg(text: str, edge_color: str = "#475569", uid: str = "", wrap: int = 
             fill, stroke = "#dcfce7", "#16a34a"
         else:
             fill, stroke = "#f1f5f9", "#64748b"
-        out.append(f'<g class="n" data-l="{layer[n]}"><rect x="{x:.1f}" y="{y[n]:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>')
+        out.append(f'<g class="n" data-l="{layer[n]}" data-n="{_esc(label)}"><rect x="{x:.1f}" y="{y[n]:.1f}" width="{w:.1f}" height="{h:.1f}" rx="6" fill="{fill}" stroke="{stroke}" stroke-width="1.2"/>')
         for i, line in enumerate(lines):
             out.append(f'<text x="{x + w / 2:.1f}" y="{y[n] + 6 + LINE_H * (i + 1) - 3:.1f}" font-size="11" text-anchor="middle" fill="#0f172a">{_esc(line)}</text>')
         out.append("</g>")
@@ -300,7 +300,7 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
         return mt + (m - ry0) * scale
 
     px0, py0, px1, py1 = X(rx0), Y(ry0), X(rx1), Y(ry1)
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}" style="{FONT}">',
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" width="{W:.0f}" height="{H:.0f}" viewBox="0 0 {W:.0f} {H:.0f}" data-scale="{scale:g}" data-ox="{ml - rx0 * scale:.3f}" data-oy="{mt - ry0 * scale:.3f}" style="{FONT}">',
          f'<defs><clipPath id="plot"><rect x="{px0:.1f}" y="{py0:.1f}" width="{px1 - px0:.1f}" height="{py1 - py0:.1f}"/></clipPath>'
          '<marker id="a2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">'
          '<path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>',
@@ -330,13 +330,13 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
 
     if st:
         sx, sy, sw, sh = X(st["x_m"]), Y(0), st["ancho_m"] * scale, st["fondo_m"] * scale
-        o.append(f'<rect class="stage" x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 3"/>')
+        o.append(f'<rect class="stage" data-k="escenario" x="{sx:.1f}" y="{sy:.1f}" width="{sw:.1f}" height="{sh:.1f}" fill="#fde68a" stroke="#b45309" stroke-width="1.5" stroke-dasharray="6 3"/>')
         boxes.append((sx, sy, sx + sw, sy + sh))
         if detail:
             o.append(f'<text class="zlbl" x="{sx + sw - 8:.1f}" y="{sy + sh - 8:.1f}" font-size="12" fill="#92400e" text-anchor="end" font-weight="700">Escenario</text>')
     if mz:
         zx, zy, zw, zh = X(mz["x_m"]), Y(mz["y_m"]), mz["ancho_m"] * scale, mz["fondo_m"] * scale
-        o.append(f'<rect class="zone" x="{zx:.1f}" y="{zy:.1f}" width="{zw:.1f}" height="{zh:.1f}" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 3" opacity="0.95"/>')
+        o.append(f'<rect class="zone" data-k="musicos" x="{zx:.1f}" y="{zy:.1f}" width="{zw:.1f}" height="{zh:.1f}" fill="#bbf7d0" stroke="#16a34a" stroke-dasharray="3 3" opacity="0.95"/>')
         if detail:
             o.append(f'<text class="zlbl" x="{zx + 8:.1f}" y="{zy + 16:.1f}" font-size="12" fill="#166534" font-weight="700">Zona de musicos</text>')
             for i, g in enumerate(stage_groups(p)):
@@ -346,7 +346,7 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
                 o.append(f'<g class="chip" data-i="{i}"><circle cx="{zx + 14:.1f}" cy="{yy - 3.5:.1f}" r="4.6" fill="{g["color"]}"/>'
                          f'<text x="{zx + 24:.1f}" y="{yy:.1f}" font-size="11" fill="#0f172a">{_esc(g["nombre"])} - {g["canales"]} CH</text></g>')
     if pul:
-        o.append(f'<rect class="pulpit" x="{X(pul[0]) - 7 * k:.1f}" y="{Y(pul[1]) - 7 * k:.1f}" width="{14 * k:.0f}" height="{14 * k:.0f}" fill="#7c2d12"/>')
+        o.append(f'<rect class="pulpit" data-k="pulpito" x="{X(pul[0]) - 7 * k:.1f}" y="{Y(pul[1]) - 7 * k:.1f}" width="{14 * k:.0f}" height="{14 * k:.0f}" fill="#7c2d12"/>')
         boxes.append((X(pul[0]) - 8 * k, Y(pul[1]) - 8 * k, X(pul[0]) + 8 * k, Y(pul[1]) + 8 * k))
         if detail:
             o.append(f'<text class="zlbl" x="{X(pul[0]) + 14 * k:.1f}" y="{Y(pul[1]) + 4:.1f}" font-size="12" fill="#7c2d12" font-weight="700">Pulpito</text>')
@@ -414,9 +414,9 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
     o += labels
 
     if foh and not detail:
-        o.append(f'<rect class="foh" x="{X(foh[0]) - 14:.1f}" y="{Y(foh[1]) - 9:.1f}" width="28" height="18" rx="3" fill="#0ea5e9" stroke="#075985" stroke-width="1.5"/>')
-        o.append(f'<text class="foh" x="{X(foh[0]):.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">FOH</text>')
-        o.append(f'<text class="foh" x="{X(foh[0]) + 20:.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#075985">X32 + X32 Compact</text>')
+        o.append(f'<rect class="foh" data-k="foh" x="{X(foh[0]) - 14:.1f}" y="{Y(foh[1]) - 9:.1f}" width="28" height="18" rx="3" fill="#0ea5e9" stroke="#075985" stroke-width="1.5"/>')
+        o.append(f'<text class="foh" data-k="foh" x="{X(foh[0]):.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">FOH</text>')
+        o.append(f'<text class="foh" data-k="foh" x="{X(foh[0]) + 20:.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#075985">X32 + X32 Compact</text>')
     if foh and pul:
         dist = ((foh[0] - pul[0]) ** 2 + (foh[1] - pul[1]) ** 2) ** 0.5
         if not detail:
