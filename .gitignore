@@ -25,3 +25,6 @@ __pycache__/
 
 # documentacion interna: solo en este equipo
 docs/interno/
+
+# paquete instalado en modo editable (lo genera pip install -e .)
+*.egg-info/
