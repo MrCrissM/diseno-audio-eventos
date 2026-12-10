@@ -1,53 +1,238 @@
-<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Dashboard - Concierto Rock - Sala 3000 pax</title><style>*{box-sizing:border-box}
-:root{--bg:#f1f5f9;--panel:#fff;--ink:#0f172a;--mut:#64748b;--line:#e2e8f0;--side:#0f172a;--acc:#2563eb}
-body.dark{--bg:#0b1220;--panel:#111a2e;--ink:#e2e8f0;--mut:#94a3b8;--line:#223049;--side:#050912;--acc:#60a5fa}
-body{margin:0;font:14px/1.5 "Segoe UI",Arial,sans-serif;color:var(--ink);background:var(--bg)}
-aside{position:fixed;top:0;left:0;bottom:0;width:220px;background:var(--side);color:#cbd5e1;display:flex;flex-direction:column}
-aside h1{font-size:14px;color:#fff;margin:0;padding:16px 16px 4px}
-aside .ev{font-size:11px;padding:0 16px 12px;color:#94a3b8}
-aside button.nav{all:unset;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:8px 16px;font-size:13px}
-aside button.nav:hover{background:#1e293b;color:#fff}
-aside button.nav.on{background:var(--acc);color:#fff}
-aside .cnt{background:#334155;border-radius:9px;padding:0 7px;font-size:11px}
-aside .foot{margin-top:auto;padding:12px 16px;font-size:11px;color:#64748b}
-main{margin-left:220px;padding:0 24px 40px}
-header.top{position:sticky;top:0;z-index:5;background:var(--bg);padding:14px 0 10px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;border-bottom:1px solid var(--line)}
-header.top h2{margin:0;font-size:20px;flex:1}
-input.q,select{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
-button.b{cursor:pointer;padding:6px 12px;border:1px solid var(--line);border-radius:6px;background:var(--panel);color:var(--ink);font:inherit}
-button.b:hover{border-color:var(--acc)}
-section.view{display:none;padding-top:16px}section.view.on{display:block}
-.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-bottom:16px}
-.card{background:var(--panel);border-radius:10px;padding:12px 16px;box-shadow:0 1px 3px #0002}
-.card b{display:block;font-size:26px}.card span{color:var(--mut);font-size:12px}
-.card.err b{color:#dc2626}.card.warn b{color:#d97706}.card.ok b{color:#16a34a}
-.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:1100px){.grid2{grid-template-columns:1fr}}
-.panel{background:var(--panel);border-radius:10px;box-shadow:0 1px 3px #0002;padding:14px 16px;margin-bottom:16px}
-.panel h3{margin:0 0 10px;font-size:15px}
-.bar{height:14px;background:var(--line);border-radius:7px;overflow:hidden;margin:4px 0 10px}
-.bar i{display:block;height:100%;background:#16a34a}.bar i.hi{background:#d97706}.bar i.full{background:#dc2626}
+<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="color-scheme" content="light dark"><title>Concierto Rock - Sala 3000 pax - Dashboard</title><style>*{box-sizing:border-box}
+:root{--bg:#f1f3f5;--panel:#fff;--sub:#f6f7f9;--ink:#141a22;--mut:#586374;--line:#dadfe6;--acc:#0b6e75;--acc-ink:#fff;--hover:#e9edf1;--paper:#f8f9fb;--off:#d5dae1;--th:#222b36;--th-ink:#f1f4f8;
+  --ok:#16793f;--warn:#a15c07;--err:#b3261e;--neu:#566070;--led-ok:#2fb264;--led-warn:#f0a020;--led-err:#e5453b;
+  --side:#151a21;--side-ink:#d3dae3;--side-mut:#8e99a8;--side-hover:#212a35;--nav-on:#0b7a82;--ring:#0b6e75;--shadow:0 10px 30px rgb(15 23 42/.16)}
+body.dark{--bg:#0d1115;--panel:#151b22;--sub:#1a212a;--ink:#e7ebf0;--mut:#98a4b3;--line:#27303a;--acc:#4cc9c0;--acc-ink:#04211f;--hover:#1f2832;--off:#2a333e;--th:#26303b;--th-ink:#eef2f6;
+  --ok:#3ccf7a;--warn:#f0b04a;--err:#ff8077;--neu:#9aa6b6;--side:#0a0d11;--side-hover:#18202a;--nav-on:#177f86;--ring:#4cc9c0;--shadow:0 10px 30px rgb(0 0 0/.5)}
+@media (prefers-color-scheme:dark){body:not(.light){--bg:#0d1115;--panel:#151b22;--sub:#1a212a;--ink:#e7ebf0;--mut:#98a4b3;--line:#27303a;--acc:#4cc9c0;--acc-ink:#04211f;--hover:#1f2832;--off:#2a333e;--th:#26303b;--th-ink:#eef2f6;
+  --ok:#3ccf7a;--warn:#f0b04a;--err:#ff8077;--neu:#9aa6b6;--side:#0a0d11;--side-hover:#18202a;--nav-on:#177f86;--ring:#4cc9c0;--shadow:0 10px 30px rgb(0 0 0/.5)}}
+html{color-scheme:light dark}body.light{color-scheme:light}body.dark{color-scheme:dark}
+body{margin:0;font:14px/1.5 "Segoe UI Variable Text","Segoe UI",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg);font-variant-numeric:tabular-nums;scrollbar-color:var(--line) transparent;accent-color:var(--acc)}
+::selection{background:color-mix(in srgb,var(--acc) 32%,transparent)}
+:focus-visible{outline:2px solid var(--ring);outline-offset:2px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.ic{width:18px;height:18px;flex:none;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+a{color:var(--acc);text-underline-offset:2px}
+
+/* barra lateral */
+aside#side{position:fixed;top:0;left:0;bottom:0;width:252px;background:var(--side);color:var(--side-ink);display:flex;flex-direction:column;overflow:auto;z-index:40}
+.brand{padding:18px 18px 14px;border-bottom:1px solid #ffffff14}
+.brand b{display:block;font-size:15px;font-weight:650;color:#fff;line-height:1.3}
+.brand span{font-size:12px;color:var(--side-mut)}
+aside nav{padding:6px 0 12px}
+.grp-t{margin:16px 18px 4px;font-size:12px;color:var(--side-mut)}
+button.nav{display:flex;align-items:center;gap:10px;width:calc(100% - 16px);margin:1px 8px;padding:8px 10px;border:0;border-radius:7px;background:none;color:var(--side-ink);font:inherit;text-align:left;cursor:pointer;transition:background .15s}
+button.nav:hover{background:var(--side-hover);color:#fff}
+button.nav.on{background:var(--nav-on);color:#fff}
+button.nav:focus-visible{outline-color:#8ee6df}
+.cnt{margin-left:auto;background:#ffffff22;border-radius:999px;padding:0 8px;font-size:11px;line-height:18px;color:#fff}
+aside .foot{margin-top:auto;padding:14px 18px;font-size:12px;color:var(--side-mut)}
+#scrim{display:none;position:fixed;inset:0;background:#0008;z-index:35}
+
+/* cabecera */
+main{margin-left:252px;min-width:0}
+header.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:10px;padding:12px 28px;background:var(--bg);border-bottom:1px solid var(--line)}
+header.top h1{margin:0;font-size:20px;font-weight:650;letter-spacing:-.01em;flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.views{padding:22px 28px 64px;max-width:1560px}
+.ib{display:none;align-items:center;justify-content:center;width:38px;height:38px;border:1px solid var(--line);border-radius:8px;background:var(--panel);color:var(--ink);cursor:pointer}
+button.b,input.q,input[type=search]{font:inherit;color:var(--ink)}
+button.b{display:inline-flex;align-items:center;gap:7px;min-height:34px;padding:5px 12px;border:1px solid var(--line);border-radius:7px;background:var(--panel);cursor:pointer;transition:border-color .15s,background .15s}
+button.b:hover{border-color:var(--acc);background:var(--hover)}
+button.b.pri,button.b.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+button.b.pri:hover{filter:brightness(1.08)}
+button.b[aria-pressed=true].on{background:var(--acc)}
+input.q,.gsbox input{min-height:34px;padding:5px 10px;border:1px solid var(--line);border-radius:7px;background:var(--sub);color:var(--ink)}
+input.q{min-width:220px}
+input::placeholder{color:var(--mut)}
+.gsbox{position:relative;display:flex;align-items:center;flex:0 1 360px}
+.gsbox .ic{position:absolute;left:10px;color:var(--mut);pointer-events:none}
+.gsbox input{width:100%;padding-left:34px;padding-right:62px}
+.gsbox kbd{position:absolute;right:8px;font:11px/1 inherit;color:var(--mut);border:1px solid var(--line);border-radius:5px;padding:3px 5px;background:var(--panel)}
+#gs-res{position:absolute;top:calc(100% + 6px);left:0;width:min(520px,92vw);max-height:62vh;overflow:auto;background:var(--panel);border:1px solid var(--line);border-radius:10px;box-shadow:var(--shadow);padding:6px;z-index:60}
+#gs-res[hidden]{display:none}
+.gs-item{display:flex;gap:10px;align-items:baseline;width:100%;padding:8px 10px;border:0;border-radius:7px;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.gs-item:hover,.gs-item.on{background:var(--hover)}
+.gs-kind{flex:none;min-width:74px;font-size:12px;color:var(--mut)}
+.gs-main{display:flex;flex-direction:column;min-width:0}.gs-main b{font-weight:600}.gs-main small{color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.gs-empty{padding:12px;color:var(--mut)}
+
+/* contenedores */
+section.view{display:none}section.view.on{display:block}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:16px 18px;margin:0 0 16px}
+.panel h3{margin:0 0 12px;font-size:15px;font-weight:650}
+.sum{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 16px;align-items:start}
+.quick{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.verdict{margin:0 0 10px;font-size:17px;font-weight:600;line-height:1.35}
+.legend{display:flex;flex-wrap:wrap;gap:4px 18px;list-style:none;margin:0 0 16px;padding:0;color:var(--mut);font-size:13px}
+.led{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:7px;background:var(--neu)}
+.led.ok{background:var(--led-ok)}.led.warn{background:var(--led-warn)}.led.err{background:var(--led-err)}
+.cap{margin:0 0 4px}.cap+.cap{margin-top:12px}
+.bar{height:12px;margin:6px 0 4px;border-radius:3px;background:var(--off);overflow:hidden;-webkit-mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px);mask:repeating-linear-gradient(90deg,#000 0 7px,transparent 7px 9px)}
+.bar i{display:block;height:100%;background:var(--led-ok)}.bar i.hi{background:var(--led-warn)}.bar i.full{background:var(--led-err)}
+.bar.split{display:flex;gap:0;background:none;margin-bottom:10px}
+.bar.split i.ok{background:var(--led-ok)}.bar.split i.warn{background:var(--led-warn)}.bar.split i.err{background:var(--led-err)}
+.facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px 20px;margin:0}
+.facts div{min-width:0}.facts dt{font-size:12px;color:var(--mut)}.facts dd{margin:1px 0 0;font-weight:600;overflow-wrap:anywhere}
+.prose{margin:0;max-width:78ch}
+ul.pend{margin:0;padding-left:18px}ul.pend li{margin:6px 0}
+.more{margin:12px 0 0}
+.note{margin:0 0 14px;padding:9px 12px;border:1px solid color-mix(in srgb,var(--warn) 45%,var(--line));border-radius:8px;background:color-mix(in srgb,var(--warn) 9%,var(--panel));font-size:13px}
+
+/* insignias, filtros y pestañas */
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:11px;font-weight:650;line-height:18px;color:#fff;white-space:nowrap}
+.b-OK,.b-verificado{background:#1a7f45}.b-AVISO,.b-a_verificar{background:#a15c07}.b-ERROR{background:#b3261e}.b-orientativo{background:#566070}
+.chips,.fbar{display:flex;gap:6px;flex-wrap:wrap;align-items:center}.fbar{margin-bottom:12px}
+.chip{cursor:pointer;padding:5px 13px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);font:inherit;font-size:13px}
+.chip:hover{border-color:var(--acc)}.chip.on{background:var(--acc);color:var(--acc-ink);border-color:var(--acc)}
+.cnt2{color:var(--mut);font-weight:400;font-size:13px}
+.fbar .cnt2{margin:0 8px}
+.tabs{display:flex;gap:2px;margin:0 0 16px;border-bottom:1px solid var(--line);overflow-x:auto}
+.tabs button{padding:9px 14px;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;background:none;color:var(--mut);font:inherit;cursor:pointer;white-space:nowrap}
+.tabs button:hover{color:var(--ink)}.tabs button.on{color:var(--ink);font-weight:600;border-bottom-color:var(--acc)}
+.tbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}.tbar h3{margin:0;flex:1;min-width:140px}
+.tabpanel[hidden]{display:none}
+
+/* tablas */
+.tscroll{overflow:auto;max-height:calc(100dvh - 300px);border-radius:6px}
 table{border-collapse:collapse;width:100%;font-size:13px}
-th{background:#1e293b;color:#fff;text-align:left;padding:6px 9px;position:sticky;top:57px;cursor:pointer;white-space:nowrap}
-td{padding:5px 9px;border-top:1px solid var(--line);vertical-align:top}
-tr:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
-.badge{display:inline-block;padding:1px 8px;border-radius:10px;font-size:11px;font-weight:700;color:#fff}
-.b-OK,.b-verificado{background:#16a34a}.b-AVISO,.b-a_verificar{background:#d97706}.b-ERROR{background:#dc2626}.b-orientativo{background:#64748b}
-.chips{display:flex;gap:6px;flex-wrap:wrap}.chip{cursor:pointer;padding:3px 11px;border-radius:14px;border:1px solid var(--line);background:var(--panel);font-size:12px}
-.chip.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.viewer{position:relative;background:var(--panel);border-radius:10px;box-shadow:0 1px 3px #0002;height:calc(100vh - 150px);min-height:380px;overflow:hidden;cursor:grab}
+th{position:sticky;top:0;z-index:1;background:var(--th);color:var(--th-ink);text-align:left;padding:8px 10px;white-space:nowrap;cursor:pointer;font-weight:600}
+th:hover{filter:brightness(1.15)}
+td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+tbody tr:hover td{background:color-mix(in srgb,var(--acc) 8%,transparent)}
+td.empty{padding:22px;text-align:center;color:var(--mut)}
+
+/* visores de diagramas (siempre sobre fondo claro, como un plano en papel) */
+.viewer{position:relative;background:var(--paper);color:#141a22;border:1px solid var(--line);border-radius:10px;height:calc(100dvh - 130px);min-height:420px;overflow:hidden;cursor:grab;touch-action:none}
 .viewer.drag{cursor:grabbing}
 .viewer .inner{transform-origin:0 0;position:absolute;left:0;top:0}
 .tools{position:absolute;right:10px;top:10px;display:flex;gap:6px;z-index:2}
-.hint{position:absolute;left:10px;bottom:8px;font-size:11px;color:var(--mut);z-index:2}
-.info{position:absolute;left:10px;top:10px;background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:8px 12px;font-size:12px;max-width:300px;z-index:3;box-shadow:0 2px 8px #0003}
-.info[hidden]{display:none}
-.note{background:#fef3c7;color:#78350f;border-left:4px solid #d97706;padding:8px 12px;margin:0 0 12px;font-size:13px}
-ul.pend{margin:0;padding-left:20px}ul.pend li{margin:4px 0}
-.sp.hl polygon,.sp.hl rect{stroke:#2563eb;stroke-width:3}
-a{color:var(--acc)}
-@media print{aside,header.top,.tools{display:none}main{margin:0}section.view{display:block!important;page-break-after:always}.viewer{height:auto;overflow:visible}}
-</style></head><body><aside><h1>Concierto Rock - Sala 3000 pax</h1><div class="ev">concierto &middot; v1.0</div><button class="nav" data-v="resumen"><span>Resumen</span></button><button class="nav" data-v="hallazgos"><span>Hallazgos</span><span class="cnt">2</span></button><button class="nav" data-v="planta"><span>Planta del local</span></button><button class="nav" data-v="bloques"><span>Diagrama de bloques</span></button><button class="nav" data-v="senal"><span>Conexionado de senal</span></button><button class="nav" data-v="red"><span>Red de audio</span></button><button class="nav" data-v="potencia"><span>Distribucion electrica</span></button><button class="nav" data-v="escenario"><span>Stage plot</span></button><button class="nav" data-v="tablas"><span>Tablas</span></button><button class="nav" data-v="equipos"><span>Equipos y estado de datos</span></button><div class="foot">Generado automaticamente</div></aside><main><header class="top"><h2 id="title"></h2><button class="b" id="dark">Modo oscuro</button><button class="b" id="print">Imprimir</button></header><section class="view" id="s-resumen"><div class="cards"><div class="card "><b>9</b><span>canales de entrada</span></div><div class="card "><b>20</b><span>altavoces</span></div><div class="card "><b>0</b><span>mezclas de retorno</span></div><div class="card ok"><b>11</b><span>comprobaciones OK</span></div><div class="card warn"><b>2</b><span>avisos</span></div><div class="card err"><b>0</b><span>errores</span></div><div class="card ok"><b>1</b><span>equipos verificados</span></div><div class="card warn"><b>13</b><span>equipos sin verificar</span></div></div><div class="grid2"><div class="panel"><h3>Capacidad</h3><div><b>Canales de la consola</b>: 9 de 48 (19 %)<div class="bar"><i class="" style="width:19%"></i></div></div></div><div class="panel"><h3>Lo mas importante</h3><ul class='pend'><li><span class='badge b-AVISO'>AVISO</span> cable MAIN-L: perdida 0.54 dB (30 m, 4 mm2, 4.0 ohm); objetivo &lt;= 0.5 dB</li><li><span class='badge b-AVISO'>AVISO</span> RF: 4 canales RF: realizar coordinacion de frecuencias in situ</li></ul></div></div></section><section class="view" id="s-hallazgos"><div class="chips" style="margin-bottom:10px"><span class="chip on" data-l="TODOS">Todos</span><span class="chip" data-l="ERROR">ERROR</span><span class="chip" data-l="AVISO">AVISO</span><span class="chip" data-l="OK">OK</span><small id="find-n" style="margin-left:8px;color:var(--mut)"></small></div><input class="q" data-t="t-find" placeholder="Buscar en hallazgos..." style="margin-bottom:8px;width:280px"><div class="panel" id="t-find" style="overflow:auto"></div></section><section class="view" id="s-planta"><p class="note">Define recinto.ancho_m y recinto.fondo_m para ver la planta.</p></section><section class="view" id="s-bloques"><div class="viewer" id="v-bloques"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1176" height="258" viewBox="0 0 1176 258" style="font-family:Segoe UI,Arial,sans-serif">
+.viewer .b{background:#fff;color:#141a22;border-color:#cdd3db}
+.viewer .b:hover{background:#eef1f5;border-color:#0b6e75}
+.hint{position:absolute;left:12px;bottom:8px;font-size:12px;color:#586374;z-index:2}
+.info{position:absolute;left:12px;top:12px;max-width:310px;padding:10px 14px;border:1px solid #cdd3db;border-radius:9px;background:#fff;color:#141a22;font-size:13px;z-index:3;box-shadow:var(--shadow)}
+.info[hidden]{display:none}.info .acts{margin-top:8px}
+.sp.hl polygon,.sp.hl rect{stroke:#0b6e75;stroke-width:3}
+.sp{cursor:pointer}
+
+/* informe */
+.docwrap{display:grid;grid-template-columns:190px minmax(0,1fr);gap:28px;align-items:start}
+.toc{position:sticky;top:78px;display:flex;flex-direction:column;gap:1px}
+.toc p{margin:0 0 6px 8px;font-size:12px;color:var(--mut)}
+.tocb{padding:5px 8px;border:0;border-radius:6px;background:none;color:var(--mut);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.tocb:hover{color:var(--ink)}.tocb.on{background:var(--hover);color:var(--ink);font-weight:600}
+.doc{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:30px 38px;max-width:1040px}
+.doc h1{margin:0 0 4px;font-size:26px;letter-spacing:-.01em}.doc .sub{color:var(--mut);margin-bottom:8px}
+.doc h2{margin:38px 0 12px;padding-bottom:7px;border-bottom:1px solid var(--line);font-size:19px;scroll-margin-top:80px}
+.doc th{position:static}
+.doc .fig{background:var(--paper);color:#141a22;border:1px solid var(--line);border-radius:8px;padding:10px;overflow:auto}
+.doc .fig svg{max-width:100%;height:auto}
+.doc .cards{display:flex;flex-wrap:wrap;gap:8px 22px;margin:8px 0 14px}
+.doc .card{min-width:96px}.doc .card b{display:block;font-size:22px;line-height:1.15}.doc .card span{font-size:12px;color:var(--mut)}
+.doc .err b{color:var(--err)}.doc .warn b{color:var(--warn)}.doc .ok b{color:var(--ok)}
+.doc table{margin:4px 0 8px}.doc td,.doc th{padding:6px 9px}
+.doc code{background:var(--hover);padding:0 4px;border-radius:3px}
+
+/* videos y descargas */
+.vid{margin:0 0 22px;max-width:980px}.vid video{display:block;width:100%;max-height:72vh;background:#000;border-radius:10px}
+.vid figcaption{margin-top:8px;color:var(--mut);font-size:13px}
+ul.dl{margin:0;padding-left:18px}ul.dl li{margin:5px 0}
+
+/* recorrido 3D */
+.t3{display:grid;grid-template-columns:minmax(0,1fr) 300px;grid-template-rows:minmax(420px,calc(100dvh - 235px)) auto;gap:12px;margin-bottom:14px}
+.t3-stage{grid-column:1;grid-row:1;position:relative;overflow:hidden;border-radius:10px;border:1px solid var(--line);background:#0a1020}
+.t3-gl,.t3-labels{position:absolute;inset:0}.t3-labels{pointer-events:none}
+.t3-gl canvas{display:block;width:100%;height:100%;cursor:grab;touch-action:none}
+.t3 .tag{position:absolute;left:0;top:0;opacity:0;white-space:nowrap;background:rgba(10,16,32,.88);color:#e2e8f0;border:2px solid #e2e8f0;border-radius:7px;padding:3px 9px;font-size:12px;line-height:1.2;box-shadow:0 2px 10px #0009}
+.t3 .tag b{display:block;font-size:13px}.t3 .tag span{display:block;font-size:11px;color:#a3b1c6}
+.t3-title{position:absolute;left:16px;top:14px;max-width:60%;color:#f1f5f9;font-size:17px;font-weight:650;text-shadow:0 1px 8px #000}
+.t3-cap{position:absolute;left:16px;right:16px;bottom:16px;max-width:780px;padding:10px 14px;border-radius:8px;background:rgba(8,13,26,.84);color:#f8fafc;font-size:16px;line-height:1.4;opacity:0;transition:opacity .25s;pointer-events:none}
+.t3-cap.on{opacity:1}
+.t3-hint{position:absolute;left:16px;right:16px;bottom:14px;color:#cbd5e1;font-size:12px;text-shadow:0 1px 6px #000;pointer-events:none}
+.t3-follow{position:absolute;top:12px;right:12px}
+.t3-tip{position:absolute;left:0;top:0;padding:3px 8px;border-radius:6px;background:rgba(8,13,26,.92);color:#f8fafc;font-size:12px;pointer-events:none;white-space:nowrap;z-index:4}
+.t3-tip[hidden],.t3-card[hidden],.t3-msg[hidden],.t3-follow[hidden],.t3-stop[hidden],.t3-voice[hidden]{display:none}
+.t3-card{position:absolute;top:50px;right:12px;width:min(300px,calc(100% - 24px));max-height:calc(100% - 62px);overflow:auto;padding:12px 14px;border:1px solid var(--line);border-radius:10px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow);z-index:3}
+.t3-card-head{display:flex;align-items:center;gap:8px}.t3-card h4{margin:0;flex:1;font-size:16px}
+.t3-x{width:28px;height:28px;border:0;border-radius:6px;background:none;color:var(--mut);font-size:20px;line-height:1;cursor:pointer}.t3-x:hover{background:var(--hover);color:var(--ink)}
+.t3-sub{margin:2px 0 8px;color:var(--mut);font-size:13px}
+.t3-card dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:5px 12px;font-size:13px}.t3-card dt{color:var(--mut)}.t3-card dd{margin:0;overflow-wrap:anywhere}
+.t3-acts{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.t3-msg{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;padding:30px;text-align:center;color:#e2e8f0;background:#0a1020;z-index:5}
+.t3-bar{grid-column:1;grid-row:2;display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.t3-slider{flex:1;min-width:150px}.t3-time{color:var(--mut);min-width:76px;text-align:right}
+.t3-side{grid-column:2;grid-row:1 / span 2;overflow:auto;max-height:calc(100dvh - 190px);padding:2px 14px 12px;border:1px solid var(--line);border-radius:10px;background:var(--panel)}
+.t3-group h3{margin:14px 0 8px;font-size:13px;font-weight:650}
+.t3-chips{display:flex;flex-wrap:wrap;gap:5px}
+.t3-chip{padding:4px 10px;border:1px solid var(--line);border-radius:999px;background:var(--sub);color:var(--ink);font:inherit;font-size:12.5px;cursor:pointer}
+.t3-chip:hover{border-color:var(--acc)}.t3-chip.on{background:var(--acc);border-color:var(--acc);color:var(--acc-ink)}
+.t3-layers{display:grid;gap:6px;font-size:13px}.t3-check{display:flex;align-items:center;gap:6px;cursor:pointer}
+.t3-chapters{list-style:none;margin:0;padding:0;display:grid;gap:1px;counter-reset:cap}
+.t3-chap{width:100%;padding:6px 9px;border:0;border-radius:6px;background:none;color:var(--ink);font:inherit;font-size:13px;text-align:left;cursor:pointer}
+.t3-chap:hover{background:var(--hover)}.t3-chap.on{background:var(--acc);color:var(--acc-ink)}
+
+/* adaptable */
+@media (max-width:1180px){
+  .t3{grid-template-columns:1fr;grid-template-rows:minmax(360px,62dvh) auto auto}
+  .t3-side{grid-column:1;grid-row:auto;max-height:none}
+  .sum{grid-template-columns:1fr}
+}
+@media (max-width:960px){
+  aside#side{width:min(86vw,300px);transform:translateX(-103%);transition:transform .2s;box-shadow:var(--shadow)}
+  body.nav-open aside#side{transform:none}body.nav-open #scrim{display:block}
+  main{margin-left:0}.ib{display:inline-flex}
+  header.top{padding:10px 14px}.views{padding:16px 14px 48px}
+  .gsbox{flex:1 1 56px}.gsbox kbd,.lbl{display:none}.gsbox input{padding-right:8px}.gsbox input::placeholder{color:transparent}
+  header.top h1{flex:none;max-width:40vw;font-size:17px}
+  .docwrap{grid-template-columns:1fr}.toc{position:static;flex-direction:row;flex-wrap:wrap}.toc p{width:100%}
+  .doc{padding:20px 16px}.viewer{height:calc(100dvh - 190px)}.tscroll{max-height:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+@media print{
+  aside#side,#scrim,header.top,.tools,.hint,.t3,.tabs,.toc,.tbar input,.tbar button,.quick,.fbar,.more{display:none!important}
+  body{background:#fff;color:#000}main{margin:0}.views{padding:0}
+  section.view{display:none!important}section.view.on{display:block!important}
+  .panel,.doc{border:0;padding:0;box-shadow:none}.docwrap{display:block}.doc{max-width:none}
+  .viewer{height:auto;min-height:0;overflow:visible;border:0}.viewer .inner{position:static;transform:none!important}.viewer svg{max-width:100%;height:auto}
+  .tscroll{max-height:none;overflow:visible}th{position:static}.tabpanel[hidden]{display:block}
+  .doc h2{break-after:avoid}.fig,.viewer,table{break-inside:avoid-page}
+}
+</style></head><body><aside id="side" aria-label="Secciones"><div class="brand"><b>Concierto Rock - Sala 3000 pax</b><span>concierto &middot; v1.0</span></div><nav><div class="grp"><button class="nav" type="button" data-v="resumen"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="7" height="9" rx="1.5"/><rect x="14" y="3" width="7" height="5" rx="1.5"/><rect x="14" y="12" width="7" height="9" rx="1.5"/><rect x="3" y="16" width="7" height="5" rx="1.5"/></svg><span>Resumen</span></button></div><div class="grp"><p class="grp-t">Revisión</p><button class="nav" type="button" data-v="hallazgos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 3.5l9.5 16.5h-19L12 3.5z"/><path d="M12 10v4.5M12 17.4v.1"/></svg><span>Hallazgos</span><span class="cnt">2</span></button></div><div class="grp"><p class="grp-t">Planos</p><button class="nav" type="button" data-v="planta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5V6.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Planta del local</span></button><button class="nav" type="button" data-v="escenario"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="18" height="12" rx="1.5"/><path d="M8 20h8M12 16v4"/><circle cx="12" cy="10" r="2"/></svg><span>Stage plot</span></button></div><div class="grp"><p class="grp-t">Conexionado</p><button class="nav" type="button" data-v="bloques"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4" width="6" height="5" rx="1"/><rect x="15" y="4" width="6" height="5" rx="1"/><rect x="9" y="15" width="6" height="5" rx="1"/><path d="M6 9v3h12V9M12 12v3"/></svg><span>Diagrama de bloques</span></button><button class="nav" type="button" data-v="senal"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M2.5 12H6l2.5-7 4 14 2.5-7h6.5"/></svg><span>Conexionado de señal</span></button><button class="nav" type="button" data-v="red"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="5" r="2"/><circle cx="5" cy="19" r="2"/><circle cx="19" cy="19" r="2"/><path d="M12 7v5M12 12l-6 5.2M12 12l6 5.2"/></svg><span>Red de audio</span></button><button class="nav" type="button" data-v="potencia"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M13 2.5L4.5 13.5H11L10 21.5l8.5-11H12l1-8z"/></svg><span>Distribución eléctrica</span></button></div><div class="grp"><p class="grp-t">Datos</p><button class="nav" type="button" data-v="tablas"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="4.5" width="18" height="15" rx="1.5"/><path d="M3 9.5h18M3 14.5h18M9 4.5v15"/></svg><span>Tablas</span></button><button class="nav" type="button" data-v="equipos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="6" y="3" width="12" height="18" rx="1.5"/><circle cx="12" cy="8" r="1.3"/><circle cx="12" cy="15" r="3"/></svg><span>Equipos y estado de datos</span></button></div><div class="grp"><p class="grp-t">Documentos</p><button class="nav" type="button" data-v="informe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8.5L19 7.5V21H6V3z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></svg><span>Informe completo</span></button><button class="nav" type="button" data-v="archivos"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M10 9.5l5 2.5-5 2.5v-5z"/></svg><span>Videos y descargas</span></button></div></nav><div class="foot">Generado automáticamente</div></aside><div id="scrim"></div><main><header class="top"><button class="ib" type="button" id="menu" aria-label="Abrir el menú"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button><h1 id="title"></h1><div class="gsbox"><label class="sr" for="gs">Buscar en el proyecto</label><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input id="gs" type="search" placeholder="Buscar en el proyecto" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="gs-res"><kbd>Ctrl K</kbd><div id="gs-res" role="listbox" hidden></div></div><button class="b" type="button" id="dark" aria-pressed="false"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20 14.5A8 8 0 019.5 4a8.5 8.5 0 1010.5 10.5z"/></svg><span class="lbl">Modo oscuro</span></button><button class="b" type="button" id="print"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M7 8V3.5h10V8M7 17H4.5v-7h15v7H17"/><rect x="7" y="14" width="10" height="6.5"/></svg><span class="lbl">Imprimir</span></button></header><div class="views"><section class="view" id="s-resumen"><p class="quick"><button class="b" type="button" data-go="informe"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 3h8.5L19 7.5V21H6V3z"/><path d="M14 3v5h5M9 12.5h7M9 16.5h7"/></svg>Leer el informe completo</button><button class="b" type="button" data-go="planta"><svg class="ic" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M3 6.5l6-2.5 6 2.5 6-2.5v13.5l-6 2.5-6-2.5-6 2.5V6.5z"/><path d="M9 4v13.5M15 6.5V20"/></svg>Ver la planta</button></p><div class="sum"><div><section class="panel"><h3>Estado del diseño</h3><p class="verdict">Sin errores. 2 avisos por revisar.</p><div class="bar split" role="img" aria-label="11 correctas, 2 avisos, 0 errores"><i class="ok" style="flex:11" title="11 correctas"></i><i class="warn" style="flex:2" title="2 avisos"></i></div><ul class="legend"><li><span class="led ok"></span>11 comprobaciones correctas</li><li><span class="led warn"></span>2 avisos</li><li><span class="led err"></span>0 errores</li></ul><div class="cap"><b>Datos de los equipos</b>: 1 verificados, 13 sin verificar<div class="bar" role="img" aria-label="7 % verificado"><i style="width:7%"></i></div></div></section><section class="panel"><h3>Capacidad</h3><div class="cap"><b>Canales de la consola</b>: 9 de 48 (19 %)<div class="bar" role="img" aria-label="Canales de la consola: 19 %"><i class="" style="width:19%"></i></div></div></section></div><div><section class="panel"><h3>Lo más importante</h3><ul class='pend'><li><span class='badge b-AVISO'>AVISO</span> cable MAIN-L: perdida 0.54 dB (30 m, 4 mm2, 4.0 ohm); objetivo &lt;= 0.5 dB</li><li><span class='badge b-AVISO'>AVISO</span> RF: 4 canales RF: realizar coordinacion de frecuencias in situ</li></ul><p class="more"><button class="b" type="button" data-go="hallazgos">Ver todos los hallazgos</button></p></section><section class="panel"><h3>El sistema</h3><dl class="facts"><div><dt>Audiencia</dt><dd>3000 personas</dd></div><div><dt>Canales de entrada</dt><dd>9</dd></div><div><dt>Altavoces</dt><dd>20</dd></div><div><dt>Consola</dt><dd>Digico SD9 (FOH)</dd></div><div><dt>Stagebox</dt><dd>Stagebox 32/16</dd></div><div><dt>Red de audio</dt><dd>Dante</dd></div></dl></section></div></div></section><section class="view" id="s-hallazgos"><div class="chips fbar"><button type="button" class="chip on" data-l="TODOS" aria-pressed="true">Todos</button><button type="button" class="chip" data-l="ERROR" aria-pressed="false">ERROR</button><button type="button" class="chip" data-l="AVISO" aria-pressed="false">AVISO</button><button type="button" class="chip" data-l="OK" aria-pressed="false">OK</button><small id="find-n" class="cnt2"></small><input class="q" data-t="t-find" type="search" placeholder="Buscar en hallazgos" aria-label="Buscar en hallazgos"></div><section class="panel"><div id="t-find" class="tscroll"></div></section></section><section class="view" id="s-planta"><p class="note">Define recinto.ancho_m y recinto.fondo_m para ver la planta.</p></section><section class="view" id="s-escenario"><div class="viewer" id="v-escenario"><div class="tools"><button class="b" type="button" data-z="out" aria-label="Alejar">&minus;</button><button class="b" type="button" data-z="in" aria-label="Acercar">+</button><button class="b" type="button" data-z="fit">Ajustar</button><button class="b" type="button" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+<rect x="10" y="10" width="780" height="440" fill="#fafafa" stroke="#333"/>
+<text x="400.0" y="480" text-anchor="middle" font-family="sans-serif" font-size="14">PUBLICO</text>
+<circle cx="400" cy="83" r="12" fill="#1f77b4"/>
+<text x="400" y="87" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">1</text>
+<text x="400" y="109" text-anchor="middle" font-size="10" font-family="sans-serif">Bombo in</text>
+<circle cx="415" cy="104" r="12" fill="#1f77b4"/>
+<text x="415" y="108" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">2</text>
+<text x="415" y="130" text-anchor="middle" font-size="10" font-family="sans-serif">Bombo out</text>
+<circle cx="370" cy="104" r="12" fill="#1f77b4"/>
+<text x="370" y="108" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">3</text>
+<text x="370" y="130" text-anchor="middle" font-size="10" font-family="sans-serif">Caja</text>
+<circle cx="339" cy="70" r="12" fill="#1f77b4"/>
+<text x="339" y="74" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">4</text>
+<text x="339" y="96" text-anchor="middle" font-size="10" font-family="sans-serif">OH L</text>
+<circle cx="461" cy="70" r="12" fill="#1f77b4"/>
+<text x="461" y="74" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">5</text>
+<text x="461" y="96" text-anchor="middle" font-size="10" font-family="sans-serif">OH R</text>
+<circle cx="628" cy="146" r="12" fill="#2ca02c"/>
+<text x="628" y="150" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">6</text>
+<text x="628" y="172" text-anchor="middle" font-size="10" font-family="sans-serif">Bajo DI</text>
+<circle cx="172" cy="146" r="12" fill="#1f77b4"/>
+<text x="172" y="150" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">7</text>
+<text x="172" y="172" text-anchor="middle" font-size="10" font-family="sans-serif">Guitarra</text>
+<circle cx="400" cy="335" r="12" fill="#1f77b4"/>
+<text x="400" y="339" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">8</text>
+<text x="400" y="361" text-anchor="middle" font-size="10" font-family="sans-serif">Voz principal</text>
+<circle cx="248" cy="272" r="12" fill="#1f77b4"/>
+<text x="248" y="276" text-anchor="middle" font-size="10" fill="#fff" font-family="sans-serif">9</text>
+<text x="248" y="298" text-anchor="middle" font-size="10" font-family="sans-serif">Coro 1</text>
+<polygon points="82,240 110,240 96,220" fill="#d62728"/>
+<text x="96" y="254" text-anchor="middle" font-size="10" font-family="sans-serif">MAIN-L</text>
+<polygon points="196,408 224,408 210,388" fill="#d62728"/>
+<text x="210" y="422" text-anchor="middle" font-size="10" font-family="sans-serif">SUB-L</text>
+<polygon points="386,408 414,408 400,388" fill="#d62728"/>
+<text x="400" y="422" text-anchor="middle" font-size="10" font-family="sans-serif">WEDGE-1</text>
+</svg></div><div class="hint">rueda o pellizco: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-bloques"><div class="viewer" id="v-bloques"><div class="tools"><button class="b" type="button" data-z="out" aria-label="Alejar">&minus;</button><button class="b" type="button" data-z="in" aria-label="Acercar">+</button><button class="b" type="button" data-z="fit">Ajustar</button><button class="b" type="button" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1176" height="258" viewBox="0 0 1176 258" style="font-family:Segoe UI,Arial,sans-serif">
 <defs><marker id="arrbl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <path class="e" data-l="1" pathLength="1" d="M125.4,164.8 C160.4,164.8 160.4,164.8 195.4,164.8" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
 <path class="e" data-l="2" pathLength="1" d="M300.8,164.8 C335.8,164.8 335.8,164.8 370.8,164.8" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrbl)" opacity="0.8"/>
@@ -114,7 +299,7 @@ a{color:var(--acc)}
 <text class="el" data-l="5" x="938.8" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
 <text class="el" data-l="5" x="938.8" y="161.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
 <text class="el" data-l="5" x="938.8" y="185.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
-</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-senal"><div class="viewer" id="v-senal"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1884" height="463" viewBox="0 0 1884 463" style="font-family:Segoe UI,Arial,sans-serif">
+</svg></div><div class="hint">rueda o pellizco: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-senal"><div class="viewer" id="v-senal"><div class="tools"><button class="b" type="button" data-z="out" aria-label="Alejar">&minus;</button><button class="b" type="button" data-z="in" aria-label="Acercar">+</button><button class="b" type="button" data-z="fit">Ajustar</button><button class="b" type="button" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="1884" height="463" viewBox="0 0 1884 463" style="font-family:Segoe UI,Arial,sans-serif">
 <defs><marker id="arrsn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
 <path class="e" data-l="2" pathLength="1" d="M113.2,93.7 C391.6,93.7 391.5,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
 <path class="e" data-l="2" pathLength="1" d="M119.3,177.7 C394.6,177.7 394.6,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrsn)" opacity="0.8"/>
@@ -215,7 +400,7 @@ a{color:var(--acc)}
 <text class="el" data-l="6" x="1604.8" y="86.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-4x6-nl4, 25 m</text>
 <text class="el" data-l="6" x="1604.8" y="138.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-2x2.5-nl2, 15 m</text>
 <text class="el" data-l="6" x="1604.8" y="159.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-8x2.5-nl8, 15 m</text>
-</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-red"><div class="viewer" id="v-red"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="638" height="66" viewBox="0 0 638 66" style="font-family:Segoe UI,Arial,sans-serif">
+</svg></div><div class="hint">rueda o pellizco: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-red"><div class="viewer" id="v-red"><div class="tools"><button class="b" type="button" data-z="out" aria-label="Alejar">&minus;</button><button class="b" type="button" data-z="in" aria-label="Acercar">+</button><button class="b" type="button" data-z="fit">Ajustar</button><button class="b" type="button" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="638" height="66" viewBox="0 0 638 66" style="font-family:Segoe UI,Arial,sans-serif">
 <defs><marker id="arrrd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker></defs>
 <path class="e" data-l="1" pathLength="1" d="M125.4,33.0 C193.1,33.0 193.1,33.0 260.8,33.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrd)" opacity="0.8"/>
 <path class="e" data-l="2" pathLength="1" d="M360.1,33.0 C430.4,33.0 430.4,33.0 500.8,33.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrd)" opacity="0.8"/>
@@ -230,7 +415,7 @@ a{color:var(--acc)}
 </g>
 <text class="el" data-l="1" x="193.1" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 5 m</text>
 <text class="el" data-l="2" x="430.4" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 50 m</text>
-</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-potencia"><div class="viewer" id="v-potencia"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="692" height="234" viewBox="0 0 692 234" style="font-family:Segoe UI,Arial,sans-serif">
+</svg></div><div class="hint">rueda o pellizco: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-potencia"><div class="viewer" id="v-potencia"><div class="tools"><button class="b" type="button" data-z="out" aria-label="Alejar">&minus;</button><button class="b" type="button" data-z="in" aria-label="Acercar">+</button><button class="b" type="button" data-z="fit">Ajustar</button><button class="b" type="button" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="692" height="234" viewBox="0 0 692 234" style="font-family:Segoe UI,Arial,sans-serif">
 <defs><marker id="arrpw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
 <path class="e" data-l="1" pathLength="1" d="M94.9,117.0 C178.5,117.0 178.5,117.0 262.1,117.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrpw)" opacity="0.8"/>
 <path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,33.0 554.3,33.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrpw)" opacity="0.8"/>
@@ -265,7 +450,225 @@ a{color:var(--acc)}
 <text class="el" data-l="2" x="454.8" y="114.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko, 10 m</text>
 <text class="el" data-l="2" x="454.8" y="135.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
 <text class="el" data-l="2" x="454.8" y="156.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
-</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-escenario"><div class="viewer" id="v-escenario"><div class="tools"><button class="b" data-z="out">-</button><button class="b" data-z="in">+</button><button class="b" data-z="fit">Ajustar</button><button class="b" data-z="1">100 %</button></div><div class="inner"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+</svg></div><div class="hint">rueda o pellizco: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-tablas"><div class="tabs" role="tablist" aria-label="Tablas del proyecto"><button type="button" role="tab" data-tab="t-inputs" aria-selected="false">Input list</button><button type="button" role="tab" data-tab="t-patch" aria-selected="false">Patch list</button><button type="button" role="tab" data-tab="t-spk" aria-selected="false">Altavoces</button><button type="button" role="tab" data-tab="t-delays" aria-selected="false">Retardos</button><button type="button" role="tab" data-tab="t-cables" aria-selected="false">Cables</button><button type="button" role="tab" data-tab="t-bom" aria-selected="false">BOM</button></div><div class="tabpanel" data-panel="t-inputs" hidden><section class="panel"><div class="tbar"><h3>Input list <small id="t-inputs-n" class="cnt2"></small></h3><input class="q" data-t="t-inputs" type="search" placeholder="Buscar en input list" aria-label="Buscar en input list"><button class="b" type="button" data-csv="t-inputs" data-name="input_list">Descargar CSV</button></div><div id="t-inputs" class="tscroll"></div></section></div><div class="tabpanel" data-panel="t-patch" hidden><section class="panel"><div class="tbar"><h3>Patch list <small id="t-patch-n" class="cnt2"></small></h3><input class="q" data-t="t-patch" type="search" placeholder="Buscar en patch list" aria-label="Buscar en patch list"><button class="b" type="button" data-csv="t-patch" data-name="patch_list">Descargar CSV</button></div><div id="t-patch" class="tscroll"></div></section></div><div class="tabpanel" data-panel="t-spk" hidden><section class="panel"><div class="tbar"><h3>Altavoces <small id="t-spk-n" class="cnt2"></small></h3><input class="q" data-t="t-spk" type="search" placeholder="Buscar en altavoces" aria-label="Buscar en altavoces"><button class="b" type="button" data-csv="t-spk" data-name="altavoces">Descargar CSV</button></div><div id="t-spk" class="tscroll"></div></section></div><div class="tabpanel" data-panel="t-delays" hidden><section class="panel"><div class="tbar"><h3>Retardos <small id="t-delays-n" class="cnt2"></small></h3><input class="q" data-t="t-delays" type="search" placeholder="Buscar en retardos" aria-label="Buscar en retardos"><button class="b" type="button" data-csv="t-delays" data-name="retardos">Descargar CSV</button></div><div id="t-delays" class="tscroll"></div></section></div><div class="tabpanel" data-panel="t-cables" hidden><section class="panel"><div class="tbar"><h3>Cables <small id="t-cables-n" class="cnt2"></small></h3><input class="q" data-t="t-cables" type="search" placeholder="Buscar en cables" aria-label="Buscar en cables"><button class="b" type="button" data-csv="t-cables" data-name="lista_cables">Descargar CSV</button></div><div id="t-cables" class="tscroll"></div></section></div><div class="tabpanel" data-panel="t-bom" hidden><section class="panel"><div class="tbar"><h3>BOM <small id="t-bom-n" class="cnt2"></small></h3><input class="q" data-t="t-bom" type="search" placeholder="Buscar en bom" aria-label="Buscar en bom"><button class="b" type="button" data-csv="t-bom" data-name="bom">Descargar CSV</button></div><div id="t-bom" class="tscroll"></div></section></div></section><section class="view" id="s-equipos"><p class="note">Solo <b>verificado</b> indica cifras contrastadas con la pagina oficial del fabricante (fuente y fecha). <b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos.</p><section class="panel"><div class="tbar"><h3>Equipos del proyecto <small id="t-cat-n" class="cnt2"></small></h3><input class="q" data-t="t-cat" type="search" placeholder="Buscar en equipos del proyecto" aria-label="Buscar en equipos del proyecto"><button class="b" type="button" data-csv="t-cat" data-name="equipos">Descargar CSV</button></div><div id="t-cat" class="tscroll"></div></section></section><section class="view" id="s-informe"><div class="docwrap"><nav class="toc" aria-label="Contenido del informe"><p>En este informe</p><button type="button" class="tocb" data-doc="doc-resumen">Resumen</button><button type="button" class="tocb" data-doc="doc-hallazgos">Hallazgos</button><button type="button" class="tocb" data-doc="doc-planta">Planta del local</button><button type="button" class="tocb" data-doc="doc-bloques">Diagrama de bloques</button><button type="button" class="tocb" data-doc="doc-senal">Conexionado de senal</button><button type="button" class="tocb" data-doc="doc-red">Red de audio</button><button type="button" class="tocb" data-doc="doc-potencia">Distribucion electrica</button><button type="button" class="tocb" data-doc="doc-escenario">Stage plot</button><button type="button" class="tocb" data-doc="doc-retardos">Retardos</button><button type="button" class="tocb" data-doc="doc-altavoces">Altavoces</button><button type="button" class="tocb" data-doc="doc-inputs">Input list</button><button type="button" class="tocb" data-doc="doc-patch">Patch list</button><button type="button" class="tocb" data-doc="doc-cables">Lista de cables</button><button type="button" class="tocb" data-doc="doc-bom">BOM</button><button type="button" class="tocb" data-doc="doc-catalogo">Estado de los datos</button></nav><article class="doc"><h1>Concierto Rock - Sala 3000 pax</h1><div class="sub">Tipo: <b>concierto</b> &middot; Fecha: 2026-01-12 &middot; Version: 1.0 &middot; Informe generado automaticamente</div><h2 id="doc-resumen">Resumen</h2><div class="cards"><div class="card "><b>9</b><span>canales de entrada</span></div><div class="card "><b>20</b><span>altavoces</span></div><div class="card "><b>0</b><span>mezclas de retorno</span></div><div class="card ok"><b>11</b><span>OK</span></div><div class="card warn"><b>2</b><span>avisos</span></div><div class="card err"><b>0</b><span>errores</span></div></div><h2 id="doc-hallazgos">Hallazgos</h2><table><thead><tr><th>Nivel</th><th>Area</th><th>Detalle</th></tr></thead><tbody><tr><td><span class="badge b-AVISO">AVISO</span></td><td>cable MAIN-L</td><td>perdida 0.54 dB (30 m, 4 mm2, 4.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-AVISO">AVISO</span></td><td>RF</td><td>4 canales RF: realizar coordinacion de frecuencias in situ</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz MAIN-L</td><td>1000 W por altavoz vs RMS 600 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz SUB-L</td><td>4000 W por altavoz vs RMS 1600 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cable SUB-L</td><td>perdida 0.31 dB (25 m, 6 mm2, 4.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz FF-1</td><td>600 W por altavoz vs RMS 300 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cable FF-1</td><td>perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>altavoz WEDGE-1</td><td>600 W por altavoz vs RMS 400 W</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cable WEDGE-1</td><td>perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo &lt;= 0.5 dB</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>energia</td><td>demanda estimada 21277 W vs capacidad (80 %) 23552 W en 4 circuito(s)</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>tierra</td><td>resistencia de tierra 3.5 ohm (objetivo &lt;= 5)</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>consola</td><td>9/48 entradas usadas</td></tr><tr><td><span class="badge b-OK">OK</span></td><td>cobertura main</td><td>a 35 m: SPL pico alcanzable 108.9 dB vs objetivo 100+8 dB headroom (potencia necesaria 966 W por caja, 8 cajas)</td></tr></tbody></table><h2 id="doc-planta">Planta del local</h2><p class="note">Define recinto.ancho_m y recinto.fondo_m para ver la planta.</p><h2 id="doc-bloques">Diagrama de bloques</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="1176" height="258" viewBox="0 0 1176 258" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrrpbl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M125.4,164.8 C160.4,164.8 160.4,164.8 195.4,164.8" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M300.8,164.8 C335.8,164.8 335.8,164.8 370.8,164.8" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M488.4,164.8 C523.4,164.8 523.4,104.2 558.4,104.2" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M718.7,104.2 C753.7,104.2 753.7,40.0 788.7,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M718.7,104.2 C753.7,104.2 753.7,96.0 788.7,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M718.7,104.2 C753.7,104.2 753.7,176.5 788.7,176.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,40.0 C938.8,40.0 938.8,40.0 977.3,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,96.0 C938.8,96.0 938.8,96.0 977.3,96.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,176.5 C938.8,176.5 938.8,152.0 977.3,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M900.2,176.5 C938.8,176.5 938.8,201.0 977.3,201.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M488.4,164.8 C523.4,164.8 523.4,225.5 558.4,225.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M700.4,225.5 C744.5,225.5 744.5,225.5 788.7,225.5" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpbl)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="151.8" width="105.4" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="72.7" y="168.8" font-size="11" text-anchor="middle" fill="#0f172a">Fuentes (9 CH)</text>
+</g>
+<g class="n" data-l="1"><rect x="195.4" y="151.8" width="105.4" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="248.1" y="168.8" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<g class="n" data-l="2"><rect x="370.8" y="151.8" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="429.6" y="168.8" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<g class="n" data-l="3"><rect x="558.4" y="84.2" width="160.3" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="638.5" y="101.2" font-size="11" text-anchor="middle" fill="#0f172a">Procesador de sistema /</text>
+<text x="638.5" y="115.2" font-size="11" text-anchor="middle" fill="#0f172a">DSP</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="20.0" width="111.5" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="844.4" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Ampli 4 canales</text>
+<text x="844.4" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">4x2000W@4ohm</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="76.0" width="111.5" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="844.4" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">Ampli 2 canales</text>
+<text x="844.4" y="107.0" font-size="11" text-anchor="middle" fill="#0f172a">2x4000W@4ohm</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="156.5" width="111.5" height="40.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="844.4" y="173.5" font-size="11" text-anchor="middle" fill="#0f172a">Ampli 4 canales</text>
+<text x="844.4" y="187.5" font-size="11" text-anchor="middle" fill="#0f172a">4x1000W@8ohm</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="20.0" width="178.6" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1066.6" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-L: Line array 8 cajas</text>
+<text x="1066.6" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">x8</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="83.0" width="166.4" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1060.5" y="100.0" font-size="11" text-anchor="middle" fill="#0f172a">SUB-L: Sub 18&#x27;&#x27; doble x4</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="132.0" width="172.5" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1063.5" y="149.0" font-size="11" text-anchor="middle" fill="#0f172a">FF-1: Front fill compacto</text>
+<text x="1063.5" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">x4</text>
+</g>
+<g class="n" data-l="5"><rect x="977.3" y="188.0" width="154.2" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1054.4" y="205.0" font-size="11" text-anchor="middle" fill="#0f172a">WEDGE-1: Wedge 12&#x27;&#x27; x4</text>
+</g>
+<g class="n" data-l="3"><rect x="558.4" y="212.5" width="142.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="629.4" y="229.5" font-size="11" text-anchor="middle" fill="#0f172a">Consola de monitores</text>
+</g>
+<g class="n" data-l="4"><rect x="788.7" y="212.5" width="74.9" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="826.1" y="229.5" font-size="11" text-anchor="middle" fill="#0f172a">IEM RF x4</text>
+</g>
+<text class="el" data-l="2" x="335.8" y="161.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Dante</text>
+<text class="el" data-l="4" x="753.7" y="69.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="4" x="753.7" y="97.1" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="4" x="753.7" y="137.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">XLR</text>
+<text class="el" data-l="5" x="938.8" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="5" x="938.8" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="5" x="938.8" y="161.2" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+<text class="el" data-l="5" x="938.8" y="185.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">Speakon</text>
+</svg></div><h2 id="doc-senal">Conexionado de senal (cable y longitud por tramo)</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="1884" height="463" viewBox="0 0 1884 463" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrrpsn" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#475569"/></marker></defs>
+<path class="e" data-l="2" pathLength="1" d="M113.2,93.7 C391.6,93.7 391.5,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M119.3,177.7 C394.6,177.7 394.6,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M90.0,219.7 C379.9,219.7 379.9,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M90.0,261.7 C379.9,261.7 379.9,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M90.0,303.7 C379.9,303.7 379.9,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="1" pathLength="1" d="M107.1,135.7 C227.6,135.7 227.6,93.7 348.0,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M465.6,93.7 C567.8,93.7 567.8,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M113.2,345.7 C391.6,345.7 391.5,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M143.7,387.7 C406.8,387.7 406.8,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M101.0,429.7 C385.4,429.7 385.4,93.7 669.9,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="3" pathLength="1" d="M775.3,93.7 C845.6,93.7 845.6,93.7 916.0,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="4" pathLength="1" d="M1033.6,93.7 C1096.0,93.7 1096.0,93.7 1158.4,93.7" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M1276.0,93.7 C1364.9,93.7 1364.9,40.0 1453.8,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M1276.0,93.7 C1364.9,93.7 1364.9,89.0 1453.8,89.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="5" pathLength="1" d="M1276.0,93.7 C1364.9,93.7 1364.9,152.0 1453.8,152.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,40.0 C1604.8,40.0 1604.8,40.0 1685.7,40.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,89.0 C1604.8,89.0 1604.8,89.0 1685.7,89.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,152.0 C1604.8,152.0 1604.8,131.0 1685.7,131.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<path class="e" data-l="6" pathLength="1" d="M1523.8,152.0 C1604.8,152.0 1604.8,173.0 1685.7,173.0" fill="none" stroke="#475569" stroke-width="1.1" marker-end="url(#arrrpsn)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="80.7" width="93.2" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="66.6" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">CH1 Bombo in</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="164.7" width="99.3" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="69.7" y="181.7" font-size="11" text-anchor="middle" fill="#0f172a">CH2 Bombo out</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="206.7" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="223.7" font-size="11" text-anchor="middle" fill="#0f172a">CH3 Caja</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="248.7" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="265.7" font-size="11" text-anchor="middle" fill="#0f172a">CH4 OH L</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="290.7" width="70.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="55.0" y="307.7" font-size="11" text-anchor="middle" fill="#0f172a">CH5 OH R</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="122.7" width="87.1" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="63.5" y="139.7" font-size="11" text-anchor="middle" fill="#0f172a">CH6 Bajo DI</text>
+</g>
+<g class="n" data-l="1"><rect x="348.0" y="80.7" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="406.8" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Radial JDI (CH6)</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="332.7" width="93.2" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="66.6" y="349.7" font-size="11" text-anchor="middle" fill="#0f172a">CH7 Guitarra</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="374.7" width="123.7" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="81.8" y="391.7" font-size="11" text-anchor="middle" fill="#0f172a">CH8 Voz principal</text>
+</g>
+<g class="n" data-l="0"><rect x="20.0" y="416.7" width="81.0" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="60.5" y="433.7" font-size="11" text-anchor="middle" fill="#0f172a">CH9 Coro 1</text>
+</g>
+<g class="n" data-l="2"><rect x="669.9" y="80.7" width="105.4" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="722.6" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<g class="n" data-l="3"><rect x="916.0" y="80.7" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="974.8" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<g class="n" data-l="4"><rect x="1158.4" y="80.7" width="117.6" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1217.2" y="97.7" font-size="11" text-anchor="middle" fill="#0f172a">Procesador / DSP</text>
+</g>
+<g class="n" data-l="5"><rect x="1453.8" y="27.0" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1488.8" y="44.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MAIN</text>
+</g>
+<g class="n" data-l="5"><rect x="1453.8" y="76.0" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1488.8" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-SUB</text>
+</g>
+<g class="n" data-l="5"><rect x="1453.8" y="139.0" width="70.0" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="1488.8" y="156.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MON</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="20.0" width="142.0" height="40.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1756.7" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">MAIN-L (Line array 8</text>
+<text x="1756.7" y="51.0" font-size="11" text-anchor="middle" fill="#0f172a">cajas)</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="76.0" width="154.2" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1762.8" y="93.0" font-size="11" text-anchor="middle" fill="#0f172a">SUB-L (Sub 18&#x27;&#x27; doble)</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="118.0" width="178.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1775.0" y="135.0" font-size="11" text-anchor="middle" fill="#0f172a">FF-1 (Front fill compacto)</text>
+</g>
+<g class="n" data-l="6"><rect x="1685.7" y="160.0" width="142.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="1756.7" y="177.0" font-size="11" text-anchor="middle" fill="#0f172a">WEDGE-1 (Wedge 12&#x27;&#x27;)</text>
+</g>
+<text class="el" data-l="2" x="391.5" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 1</text>
+<text class="el" data-l="2" x="394.6" y="132.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 2</text>
+<text class="el" data-l="2" x="379.9" y="153.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 3</text>
+<text class="el" data-l="2" x="379.9" y="174.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 4</text>
+<text class="el" data-l="2" x="379.9" y="195.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 5</text>
+<text class="el" data-l="1" x="227.6" y="111.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">instrumento-ts, 2 m</text>
+<text class="el" data-l="2" x="567.8" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 6</text>
+<text class="el" data-l="2" x="391.5" y="216.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 7</text>
+<text class="el" data-l="2" x="406.8" y="237.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 8</text>
+<text class="el" data-l="2" x="385.4" y="258.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado, 10 m &gt; IN 9</text>
+<text class="el" data-l="3" x="845.6" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 50 m</text>
+<text class="el" data-l="4" x="1096.0" y="90.7" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">aes-ebu-xlr, 5 m</text>
+<text class="el" data-l="5" x="1364.9" y="63.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x4, 5 m</text>
+<text class="el" data-l="5" x="1364.9" y="88.3" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x2, 5 m</text>
+<text class="el" data-l="5" x="1364.9" y="119.8" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">mic-xlr-balanceado x4, 5 m</text>
+<text class="el" data-l="6" x="1604.8" y="37.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-8x4-nl8, 30 m</text>
+<text class="el" data-l="6" x="1604.8" y="86.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-4x6-nl4, 25 m</text>
+<text class="el" data-l="6" x="1604.8" y="138.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-2x2.5-nl2, 15 m</text>
+<text class="el" data-l="6" x="1604.8" y="159.5" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">altavoz-8x2.5-nl8, 15 m</text>
+</svg></div><h2 id="doc-red">Red de audio</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="638" height="66" viewBox="0 0 638 66" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrrprd" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#0369a1"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M125.4,33.0 C193.1,33.0 193.1,33.0 260.8,33.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrprd)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M360.1,33.0 C430.4,33.0 430.4,33.0 500.8,33.0" fill="none" stroke="#0369a1" stroke-width="1.1" marker-end="url(#arrrprd)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="20.0" width="105.4" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="72.7" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<g class="n" data-l="1"><rect x="260.8" y="20.0" width="99.3" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="310.4" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Switch de red</text>
+</g>
+<g class="n" data-l="2"><rect x="500.8" y="20.0" width="117.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="559.6" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<text class="el" data-l="1" x="193.1" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 5 m</text>
+<text class="el" data-l="2" x="430.4" y="30.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">cat6-ethercon, 50 m</text>
+</svg></div><h2 id="doc-potencia">Distribucion electrica</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="692" height="234" viewBox="0 0 692 234" style="font-family:Segoe UI,Arial,sans-serif">
+<defs><marker id="arrrppw" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#b45309"/></marker></defs>
+<path class="e" data-l="1" pathLength="1" d="M94.9,117.0 C178.5,117.0 178.5,117.0 262.1,117.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrrppw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,33.0 554.3,33.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrrppw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,75.0 554.3,75.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrrppw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,117.0 554.3,117.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrrppw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,159.0 554.3,159.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrrppw)" opacity="0.8"/>
+<path class="e" data-l="2" pathLength="1" d="M355.3,117.0 C454.8,117.0 454.8,201.0 554.3,201.0" fill="none" stroke="#b45309" stroke-width="1.1" marker-end="url(#arrrppw)" opacity="0.8"/>
+<g class="n" data-l="0"><rect x="20.0" y="104.0" width="74.9" height="26.0" rx="6" fill="#dbeafe" stroke="#3b82f6" stroke-width="1.2"/>
+<text x="57.5" y="121.0" font-size="11" text-anchor="middle" fill="#0f172a">Acometida</text>
+</g>
+<g class="n" data-l="1"><rect x="262.1" y="104.0" width="93.2" height="26.0" rx="6" fill="#f1f5f9" stroke="#64748b" stroke-width="1.2"/>
+<text x="308.7" y="121.0" font-size="11" text-anchor="middle" fill="#0f172a">Distribucion</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="20.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="589.3" y="37.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MAIN</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="62.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="589.3" y="79.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-SUB</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="104.0" width="70.0" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="589.3" y="121.0" font-size="11" text-anchor="middle" fill="#0f172a">AMP-MON</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="146.0" width="117.6" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="613.1" y="163.0" font-size="11" text-anchor="middle" fill="#0f172a">Digico SD9 (FOH)</text>
+</g>
+<g class="n" data-l="2"><rect x="554.3" y="188.0" width="105.4" height="26.0" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.2"/>
+<text x="607.0" y="205.0" font-size="11" text-anchor="middle" fill="#0f172a">Stagebox 32/16</text>
+</g>
+<text class="el" data-l="1" x="178.5" y="114.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-5x6-cee32, 20 m</text>
+<text class="el" data-l="2" x="454.8" y="72.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko x2, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="93.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko x2, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="114.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x2.5-schuko, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="135.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
+<text class="el" data-l="2" x="454.8" y="156.0" font-size="9.5" fill="#334155" text-anchor="middle" style="paint-order:stroke;stroke:#fff;stroke-width:3px">potencia-3x1.5-schuko, 10 m</text>
+</svg></div><h2 id="doc-escenario">Stage plot</h2><div class="fig"><svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
 <rect x="10" y="10" width="780" height="440" fill="#fafafa" stroke="#333"/>
 <text x="400.0" y="480" text-anchor="middle" font-family="sans-serif" font-size="14">PUBLICO</text>
 <circle cx="400" cy="83" r="12" fill="#1f77b4"/>
@@ -301,7 +704,7 @@ a{color:var(--acc)}
 <text x="210" y="422" text-anchor="middle" font-size="10" font-family="sans-serif">SUB-L</text>
 <polygon points="386,408 414,408 400,388" fill="#d62728"/>
 <text x="400" y="422" text-anchor="middle" font-size="10" font-family="sans-serif">WEDGE-1</text>
-</svg></div><div class="hint">rueda: zoom &middot; arrastrar: mover</div></div></section><section class="view" id="s-tablas"><div class="panel"><h3>Input list <small id="t-inputs-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-inputs" placeholder="Buscar en input list..." style="margin-bottom:8px;width:280px"><div id="t-inputs" style="overflow:auto"></div></div><div class="panel"><h3>Patch list <small id="t-patch-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-patch" placeholder="Buscar en patch list..." style="margin-bottom:8px;width:280px"><div id="t-patch" style="overflow:auto"></div></div><div class="panel"><h3>Altavoces <small id="t-spk-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-spk" placeholder="Buscar en altavoces..." style="margin-bottom:8px;width:280px"><div id="t-spk" style="overflow:auto"></div></div><div class="panel"><h3>Retardos <small id="t-delays-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-delays" placeholder="Buscar en retardos..." style="margin-bottom:8px;width:280px"><div id="t-delays" style="overflow:auto"></div></div><div class="panel"><h3>Lista de cables <small id="t-cables-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-cables" placeholder="Buscar en lista de cables..." style="margin-bottom:8px;width:280px"><div id="t-cables" style="overflow:auto"></div></div><div class="panel"><h3>BOM <small id="t-bom-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-bom" placeholder="Buscar en bom..." style="margin-bottom:8px;width:280px"><div id="t-bom" style="overflow:auto"></div></div></section><section class="view" id="s-equipos"><p class="note">Solo <b>verificado</b> indica cifras contrastadas con la pagina oficial del fabricante (fuente y fecha). <b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos.</p><div class="panel"><h3>Equipos del proyecto <small id="t-cat-n" style="color:var(--mut);font-weight:400"></small></h3><input class="q" data-t="t-cat" placeholder="Buscar en equipos del proyecto..." style="margin-bottom:8px;width:280px"><div id="t-cat" style="overflow:auto"></div></div></section></main><script type="application/json" id="data">{"titles": {"resumen": "Resumen", "hallazgos": "Hallazgos", "planta": "Planta del local", "bloques": "Diagrama de bloques", "senal": "Conexionado de senal", "red": "Red de audio", "potencia": "Distribucion electrica", "escenario": "Stage plot", "tablas": "Tablas", "equipos": "Equipos y estado de datos"}, "findings": [{"level": "AVISO", "area": "cable MAIN-L", "message": "perdida 0.54 dB (30 m, 4 mm2, 4.0 ohm); objetivo <= 0.5 dB"}, {"level": "AVISO", "area": "RF", "message": "4 canales RF: realizar coordinacion de frecuencias in situ"}, {"level": "OK", "area": "altavoz MAIN-L", "message": "1000 W por altavoz vs RMS 600 W"}, {"level": "OK", "area": "altavoz SUB-L", "message": "4000 W por altavoz vs RMS 1600 W"}, {"level": "OK", "area": "cable SUB-L", "message": "perdida 0.31 dB (25 m, 6 mm2, 4.0 ohm); objetivo <= 0.5 dB"}, {"level": "OK", "area": "altavoz FF-1", "message": "600 W por altavoz vs RMS 300 W"}, {"level": "OK", "area": "cable FF-1", "message": "perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo <= 0.5 dB"}, {"level": "OK", "area": "altavoz WEDGE-1", "message": "600 W por altavoz vs RMS 400 W"}, {"level": "OK", "area": "cable WEDGE-1", "message": "perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo <= 0.5 dB"}, {"level": "OK", "area": "energia", "message": "demanda estimada 21277 W vs capacidad (80 %) 23552 W en 4 circuito(s)"}, {"level": "OK", "area": "tierra", "message": "resistencia de tierra 3.5 ohm (objetivo <= 5)"}, {"level": "OK", "area": "consola", "message": "9/48 entradas usadas"}, {"level": "OK", "area": "cobertura main", "message": "a 35 m: SPL pico alcanzable 108.9 dB vs objetivo 100+8 dB headroom (potencia necesaria 966 W por caja, 8 cajas)"}], "tables": {"inputs": {"head": ["CH", "Fuente", "Mic / DI", "Tipo", "48 V", "Stagebox", "Entrada", "Notas"], "rows": [[1, "Bombo in", "Beta 91A", "mic", "+48", "Stagebox 32/16", 1, ""], [2, "Bombo out", "Beta 52A", "mic", "", "Stagebox 32/16", 2, ""], [3, "Caja", "SM57", "mic", "", "Stagebox 32/16", 3, ""], [4, "OH L", "KSM137", "mic_condensador", "+48", "Stagebox 32/16", 4, ""], [5, "OH R", "KSM137", "mic_condensador", "+48", "Stagebox 32/16", 5, ""], [6, "Bajo DI", "Radial JDI", "di", "", "Stagebox 32/16", 6, ""], [7, "Guitarra", "SM57", "mic", "", "Stagebox 32/16", 7, ""], [8, "Voz principal", "SM58 / Beta 58", "mic", "", "Stagebox 32/16", 8, ""], [9, "Coro 1", "SM58", "mic", "", "Stagebox 32/16", 9, ""]]}, "patch": {"head": ["CH", "Stagebox", "Entrada", "Fuente", "Consola"], "rows": [[1, "Stagebox 32/16", 1, "Bombo in", "Digico SD9 (FOH) CH1"], [2, "Stagebox 32/16", 2, "Bombo out", "Digico SD9 (FOH) CH2"], [3, "Stagebox 32/16", 3, "Caja", "Digico SD9 (FOH) CH3"], [4, "Stagebox 32/16", 4, "OH L", "Digico SD9 (FOH) CH4"], [5, "Stagebox 32/16", 5, "OH R", "Digico SD9 (FOH) CH5"], [6, "Stagebox 32/16", 6, "Bajo DI", "Digico SD9 (FOH) CH6"], [7, "Stagebox 32/16", 7, "Guitarra", "Digico SD9 (FOH) CH7"], [8, "Stagebox 32/16", 8, "Voz principal", "Digico SD9 (FOH) CH8"], [9, "Stagebox 32/16", 9, "Coro 1", "Digico SD9 (FOH) CH9"]]}, "speakers": {"head": ["ID", "Rol", "Modelo", "Cant.", "SPL max dB", "RMS W", "Alimentado desde", "Estado datos"], "rows": [["MAIN-L", "main", "Line array 8 cajas", 8, "", 600, "AMP-MAIN", "orientativo"], ["SUB-L", "sub", "Sub 18'' doble", 4, "", 1600, "AMP-SUB", "orientativo"], ["FF-1", "front_fill", "Front fill compacto", 4, "", 300, "AMP-MON", "orientativo"], ["WEDGE-1", "monitor", "Wedge 12''", 4, "", 400, "AMP-MON", "orientativo"]]}, "delays": {"head": ["ID", "Rol", "Dist. m", "Delay ms", "Nota"], "rows": [["FF-1", "front_fill", 3, 8.7, "sin offset Haas; ajustar a oido/medicion"], ["subs", "sub", 6.02, 17.5, "alineacion sub-main (verificar con medicion de fase)"]]}, "cables": {"head": ["Vista", "Origen", "Destino", "Cable", "Conector A", "Conector B", "Long. m", "Uds", "Notas"], "rows": [["senal", "CH1 Bombo in", "Stagebox 32/16 IN 1", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH2 Bombo out", "Stagebox 32/16 IN 2", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH3 Caja", "Stagebox 32/16 IN 3", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH4 OH L", "Stagebox 32/16 IN 4", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH5 OH R", "Stagebox 32/16 IN 5", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH6 Bajo DI", "Radial JDI (CH6)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Radial JDI (CH6)", "Stagebox 32/16 IN 6", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH7 Guitarra", "Stagebox 32/16 IN 7", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH8 Voz principal", "Stagebox 32/16 IN 8", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH9 Coro 1", "Stagebox 32/16 IN 9", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["red", "Stagebox 32/16", "Switch de red", "CAT6 etherCON apantallado", "etherCON (RJ45 robusto)", "etherCON (RJ45 robusto)", 5.0, 1, ""], ["red", "Switch de red", "Digico SD9 (FOH)", "CAT6 etherCON apantallado", "etherCON (RJ45 robusto)", "etherCON (RJ45 robusto)", 50.0, 1, ""], ["senal", "Digico SD9 (FOH)", "Procesador / DSP", "Cable AES/EBU 110 ohm", "XLR 3 polos", "XLR 3 polos", 5.0, 1, "AES/EBU"], ["senal", "Procesador / DSP", "AMP-MAIN", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 4, "4 canal(es)"], ["senal", "Procesador / DSP", "AMP-SUB", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 2, "2 canal(es)"], ["senal", "Procesador / DSP", "AMP-MON", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 4, "4 canal(es)"], ["senal", "AMP-MAIN", "MAIN-L (Line array 8 cajas)", "Altavoz 8x4 mm2 con Speakon NL8", "Speakon NL8", "Speakon NL8", 30.0, 1, "4 canal(es)"], ["senal", "AMP-SUB", "SUB-L (Sub 18'' doble)", "Altavoz 4x6 mm2 con Speakon NL4", "Speakon NL4", "Speakon NL4", 25.0, 1, "2 canal(es)"], ["senal", "AMP-MON", "FF-1 (Front fill compacto)", "Altavoz 2x2,5 mm2 con Speakon NL2", "Speakon NL2", "Speakon NL2", 15.0, 1, "1 canal(es)"], ["senal", "AMP-MON", "WEDGE-1 (Wedge 12'')", "Altavoz 8x2,5 mm2 con Speakon NL8", "Speakon NL8", "Speakon NL8", 15.0, 1, "3 canal(es)"], ["potencia", "Acometida", "Distribucion", "Alimentacion 5x6 mm2 CEE 32 A trifasica", "CEE 32 A trifasico", "CEE 32 A trifasico", 20.0, 1, "230 V / 32 A x 4 circuito(s)"], ["potencia", "Distribucion", "AMP-MAIN", "Alimentacion 3x2,5 mm2 Schuko-powerCON", "Schuko CEE 7/4", "powerCON (azul, entrada)", 10.0, 2, "~17.7 A por unidad"], ["potencia", "Distribucion", "AMP-SUB", "Alimentacion 3x2,5 mm2 Schuko-powerCON", "Schuko CEE 7/4", "powerCON (azul, entrada)", 10.0, 2, "~17.7 A por unidad"], ["potencia", "Distribucion", "AMP-MON", "Alimentacion 3x2,5 mm2 Schuko-powerCON", "Schuko CEE 7/4", "powerCON (azul, entrada)", 10.0, 1, "~8.8 A por unidad"], ["potencia", "Distribucion", "Digico SD9 (FOH)", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 10.0, 1, ""], ["potencia", "Distribucion", "Stagebox 32/16", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 10.0, 1, ""]]}, "bom": {"head": ["Categoria", "Descripcion", "Cantidad", "Unidad", "Notas"], "rows": [["Microfono", "Beta 52A", 1, "ud", ""], ["Microfono", "Beta 91A", 1, "ud", ""], ["Microfono", "KSM137", 2, "ud", ""], ["Microfono", "SM57", 2, "ud", ""], ["Microfono", "SM58", 1, "ud", ""], ["Microfono", "SM58 / Beta 58", 1, "ud", ""], ["DI", "Radial JDI", 1, "ud", ""], ["Soporte", "Clip de aro de tambor", 1, "ud", ""], ["Soporte", "Pie de microfono corto/pequeno", 2, "ud", ""], ["Soporte", "Pie de microfono jirafa", 4, "ud", ""], ["Consola", "Digico SD9 (FOH)", 1, "ud", ""], ["Stagebox", "Stagebox 32/16", 1, "ud", ""], ["Amplificador", "Ampli 4 canales 4x2000W@4ohm", 2, "ud", "AMP-MAIN"], ["Amplificador", "Ampli 2 canales 2x4000W@4ohm", 2, "ud", "AMP-SUB"], ["Amplificador", "Ampli 4 canales 4x1000W@8ohm", 1, "ud", "AMP-MON"], ["Altavoz", "Line array 8 cajas", 8, "ud", "MAIN-L (main)"], ["Altavoz", "Sub 18'' doble", 4, "ud", "SUB-L (sub)"], ["Altavoz", "Front fill compacto", 4, "ud", "FF-1 (front_fill)"], ["Altavoz", "Wedge 12''", 4, "ud", "WEDGE-1 (monitor)"], ["Cable", "Alimentacion 3x1,5 mm2 Schuko-IEC", 2, "ud", "20 m en total"], ["Cable", "Alimentacion 3x2,5 mm2 Schuko-powerCON", 5, "ud", "50 m en total"], ["Cable", "Alimentacion 5x6 mm2 CEE 32 A trifasica", 1, "ud", "20 m en total"], ["Cable", "Altavoz 2x2,5 mm2 con Speakon NL2", 1, "ud", "15 m en total"], ["Cable", "Altavoz 4x6 mm2 con Speakon NL4", 1, "ud", "25 m en total"], ["Cable", "Altavoz 8x2,5 mm2 con Speakon NL8", 1, "ud", "15 m en total"], ["Cable", "Altavoz 8x4 mm2 con Speakon NL8", 1, "ud", "30 m en total"], ["Cable", "CAT6 etherCON apantallado", 2, "ud", "55 m en total"], ["Cable", "Cable AES/EBU 110 ohm", 1, "ud", "5 m en total"], ["Cable", "Cable instrumento TS-TS", 1, "ud", "2 m en total"], ["Cable", "Cable microfono XLR3-XLR3 balanceado", 19, "ud", "140 m en total"]]}, "catalog": {"head": ["Categoria", "Id", "Equipo", "Estado", "Fuente", "Fecha", "Campos verificados"], "rows": [["consolas", "digico-sd9", "DiGiCo SD9", "a_verificar", "", "", ""], ["altavoces", "generico-linearray-8", "Generico Line array pasivo (caja tipica)", "orientativo", "", "", ""], ["altavoces", "generico-sub-18-doble", "Generico Sub 2x18\" pasivo", "orientativo", "", "", ""], ["altavoces", "generico-frontfill", "Generico Front fill compacto 2x5\"", "orientativo", "", "", ""], ["altavoces", "generico-wedge-12", "Generico Wedge 12\" coaxial pasivo", "orientativo", "", "", ""], ["amplificadores", "generico-4x2000", "Generico Ampli 4 canales 4x2000W@4ohm", "orientativo", "", "", ""], ["amplificadores", "generico-2x4000", "Generico Ampli 2 canales 2x4000W@4ohm", "orientativo", "", "", ""], ["amplificadores", "generico-4x1000", "Generico Ampli 4 canales 4x1000W@8ohm", "orientativo", "", "", ""], ["di", "radial-jdi", "Radial JDI", "orientativo", "", "", ""], ["microfonos", "shure-beta91a", "Shure Beta 91A", "orientativo", "", "", ""], ["microfonos", "shure-beta52a", "Shure Beta 52A", "orientativo", "", "", ""], ["microfonos", "shure-ksm137", "Shure KSM137", "orientativo", "", "", ""], ["stageboxes", "generico-stagebox-dante-32-16", "Generico Stagebox Dante 32/16", "orientativo", "", "", ""], ["microfonos", "shure-sm57", "Shure SM57", "verificado", "https://www.shure.com/en-US/products/microphones/sm57", "2026-12-02", "tipo, patron"]]}}, "speakers": {"MAIN-L": {"modelo": "Line array 8 cajas", "rol": "main", "estado": "orientativo", "detalle": "RMS 600 W"}, "SUB-L": {"modelo": "Sub 18'' doble", "rol": "sub", "estado": "orientativo", "detalle": "RMS 1600 W"}, "FF-1": {"modelo": "Front fill compacto", "rol": "front_fill", "estado": "orientativo", "detalle": "RMS 300 W"}, "WEDGE-1": {"modelo": "Wedge 12''", "rol": "monitor", "estado": "orientativo", "detalle": "RMS 400 W"}}}</script><script>"use strict";
+</svg></div><h2 id="doc-retardos">Retardos (alineacion de tiempo)</h2><table><thead><tr><th>ID</th><th>Rol</th><th>Dist. m</th><th>Delay ms</th><th>Nota</th></tr></thead><tbody><tr><td>FF-1</td><td>front_fill</td><td>3</td><td>8.7</td><td>sin offset Haas; ajustar a oido/medicion</td></tr><tr><td>subs</td><td>sub</td><td>6.02</td><td>17.5</td><td>alineacion sub-main (verificar con medicion de fase)</td></tr></tbody></table><h2 id="doc-altavoces">Altavoces y amplificacion</h2><table><thead><tr><th>ID</th><th>Rol</th><th>Modelo</th><th>Cant.</th><th>Sens. dB</th><th>RMS W</th><th>Ohm</th><th>Ampli</th></tr></thead><tbody><tr><td>MAIN-L</td><td>main</td><td>Line array 8 cajas</td><td>8</td><td>100</td><td>600</td><td>8</td><td>AMP-MAIN</td></tr><tr><td>SUB-L</td><td>sub</td><td>Sub 18&#x27;&#x27; doble</td><td>4</td><td>98</td><td>1600</td><td>4</td><td>AMP-SUB</td></tr><tr><td>FF-1</td><td>front_fill</td><td>Front fill compacto</td><td>4</td><td>95</td><td>300</td><td>8</td><td>AMP-MON</td></tr><tr><td>WEDGE-1</td><td>monitor</td><td>Wedge 12&#x27;&#x27;</td><td>4</td><td>97</td><td>400</td><td>8</td><td>AMP-MON</td></tr></tbody></table><h2 id="doc-inputs">Input list</h2><table><thead><tr><th>CH</th><th>Fuente</th><th>Mic/DI</th><th>Tipo</th><th>48V</th><th>Soporte</th><th>Posicion</th><th>Notas</th></tr></thead><tbody><tr><td>1</td><td>Bombo in</td><td>Beta 91A</td><td>mic</td><td>+48</td><td>interno</td><td></td><td></td></tr><tr><td>2</td><td>Bombo out</td><td>Beta 52A</td><td>mic</td><td></td><td>corto</td><td></td><td></td></tr><tr><td>3</td><td>Caja</td><td>SM57</td><td>mic</td><td></td><td>clip</td><td></td><td></td></tr><tr><td>4</td><td>OH L</td><td>KSM137</td><td>mic_condensador</td><td>+48</td><td>jirafa</td><td></td><td></td></tr><tr><td>5</td><td>OH R</td><td>KSM137</td><td>mic_condensador</td><td>+48</td><td>jirafa</td><td></td><td></td></tr><tr><td>6</td><td>Bajo DI</td><td>Radial JDI</td><td>di</td><td></td><td></td><td></td><td></td></tr><tr><td>7</td><td>Guitarra</td><td>SM57</td><td>mic</td><td></td><td>corto</td><td></td><td></td></tr><tr><td>8</td><td>Voz principal</td><td>SM58 / Beta 58</td><td>mic</td><td></td><td>jirafa</td><td></td><td></td></tr><tr><td>9</td><td>Coro 1</td><td>SM58</td><td>mic</td><td></td><td>jirafa</td><td></td><td></td></tr></tbody></table><h2 id="doc-patch">Patch list</h2><table><thead><tr><th>CH</th><th>Stagebox</th><th>Fuente</th><th>Consola</th></tr></thead><tbody><tr><td>1</td><td>Stagebox 32/16 IN 1</td><td>Bombo in</td><td>Digico SD9 (FOH) CH1</td></tr><tr><td>2</td><td>Stagebox 32/16 IN 2</td><td>Bombo out</td><td>Digico SD9 (FOH) CH2</td></tr><tr><td>3</td><td>Stagebox 32/16 IN 3</td><td>Caja</td><td>Digico SD9 (FOH) CH3</td></tr><tr><td>4</td><td>Stagebox 32/16 IN 4</td><td>OH L</td><td>Digico SD9 (FOH) CH4</td></tr><tr><td>5</td><td>Stagebox 32/16 IN 5</td><td>OH R</td><td>Digico SD9 (FOH) CH5</td></tr><tr><td>6</td><td>Stagebox 32/16 IN 6</td><td>Bajo DI</td><td>Digico SD9 (FOH) CH6</td></tr><tr><td>7</td><td>Stagebox 32/16 IN 7</td><td>Guitarra</td><td>Digico SD9 (FOH) CH7</td></tr><tr><td>8</td><td>Stagebox 32/16 IN 8</td><td>Voz principal</td><td>Digico SD9 (FOH) CH8</td></tr><tr><td>9</td><td>Stagebox 32/16 IN 9</td><td>Coro 1</td><td>Digico SD9 (FOH) CH9</td></tr></tbody></table><h2 id="doc-cables">Lista de cables</h2><p class="note">Las longitudes no indicadas en el proyecto usan valores por defecto: confirmar en sitio.</p><table><thead><tr><th>Vista</th><th>Origen</th><th>Destino</th><th>Cable</th><th>Conector A</th><th>Conector B</th><th>Long. m</th><th>Uds</th><th>Notas</th></tr></thead><tbody><tr><td>senal</td><td>CH1 Bombo in</td><td>Stagebox 32/16 IN 1</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td>+48 V</td></tr><tr><td>senal</td><td>CH2 Bombo out</td><td>Stagebox 32/16 IN 2</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH3 Caja</td><td>Stagebox 32/16 IN 3</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH4 OH L</td><td>Stagebox 32/16 IN 4</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td>+48 V</td></tr><tr><td>senal</td><td>CH5 OH R</td><td>Stagebox 32/16 IN 5</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td>+48 V</td></tr><tr><td>senal</td><td>CH6 Bajo DI</td><td>Radial JDI (CH6)</td><td>Cable instrumento TS-TS</td><td>Jack 6,3 mm TS</td><td>Jack 6,3 mm TS</td><td>2</td><td>1</td><td></td></tr><tr><td>senal</td><td>Radial JDI (CH6)</td><td>Stagebox 32/16 IN 6</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH7 Guitarra</td><td>Stagebox 32/16 IN 7</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH8 Voz principal</td><td>Stagebox 32/16 IN 8</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>senal</td><td>CH9 Coro 1</td><td>Stagebox 32/16 IN 9</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>10</td><td>1</td><td></td></tr><tr><td>red</td><td>Stagebox 32/16</td><td>Switch de red</td><td>CAT6 etherCON apantallado</td><td>etherCON (RJ45 robusto)</td><td>etherCON (RJ45 robusto)</td><td>5</td><td>1</td><td></td></tr><tr><td>red</td><td>Switch de red</td><td>Digico SD9 (FOH)</td><td>CAT6 etherCON apantallado</td><td>etherCON (RJ45 robusto)</td><td>etherCON (RJ45 robusto)</td><td>50</td><td>1</td><td></td></tr><tr><td>senal</td><td>Digico SD9 (FOH)</td><td>Procesador / DSP</td><td>Cable AES/EBU 110 ohm</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>1</td><td>AES/EBU</td></tr><tr><td>senal</td><td>Procesador / DSP</td><td>AMP-MAIN</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>4</td><td>4 canal(es)</td></tr><tr><td>senal</td><td>Procesador / DSP</td><td>AMP-SUB</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>2</td><td>2 canal(es)</td></tr><tr><td>senal</td><td>Procesador / DSP</td><td>AMP-MON</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>XLR 3 polos</td><td>XLR 3 polos</td><td>5</td><td>4</td><td>4 canal(es)</td></tr><tr><td>senal</td><td>AMP-MAIN</td><td>MAIN-L (Line array 8 cajas)</td><td>Altavoz 8x4 mm2 con Speakon NL8</td><td>Speakon NL8</td><td>Speakon NL8</td><td>30</td><td>1</td><td>4 canal(es)</td></tr><tr><td>senal</td><td>AMP-SUB</td><td>SUB-L (Sub 18&#x27;&#x27; doble)</td><td>Altavoz 4x6 mm2 con Speakon NL4</td><td>Speakon NL4</td><td>Speakon NL4</td><td>25</td><td>1</td><td>2 canal(es)</td></tr><tr><td>senal</td><td>AMP-MON</td><td>FF-1 (Front fill compacto)</td><td>Altavoz 2x2,5 mm2 con Speakon NL2</td><td>Speakon NL2</td><td>Speakon NL2</td><td>15</td><td>1</td><td>1 canal(es)</td></tr><tr><td>senal</td><td>AMP-MON</td><td>WEDGE-1 (Wedge 12&#x27;&#x27;)</td><td>Altavoz 8x2,5 mm2 con Speakon NL8</td><td>Speakon NL8</td><td>Speakon NL8</td><td>15</td><td>1</td><td>3 canal(es)</td></tr><tr><td>potencia</td><td>Acometida</td><td>Distribucion</td><td>Alimentacion 5x6 mm2 CEE 32 A trifasica</td><td>CEE 32 A trifasico</td><td>CEE 32 A trifasico</td><td>20</td><td>1</td><td>230 V / 32 A x 4 circuito(s)</td></tr><tr><td>potencia</td><td>Distribucion</td><td>AMP-MAIN</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>Schuko CEE 7/4</td><td>powerCON (azul, entrada)</td><td>10</td><td>2</td><td>~17.7 A por unidad</td></tr><tr><td>potencia</td><td>Distribucion</td><td>AMP-SUB</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>Schuko CEE 7/4</td><td>powerCON (azul, entrada)</td><td>10</td><td>2</td><td>~17.7 A por unidad</td></tr><tr><td>potencia</td><td>Distribucion</td><td>AMP-MON</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>Schuko CEE 7/4</td><td>powerCON (azul, entrada)</td><td>10</td><td>1</td><td>~8.8 A por unidad</td></tr><tr><td>potencia</td><td>Distribucion</td><td>Digico SD9 (FOH)</td><td>Alimentacion 3x1,5 mm2 Schuko-IEC</td><td>Schuko CEE 7/4</td><td>IEC C13/C14</td><td>10</td><td>1</td><td></td></tr><tr><td>potencia</td><td>Distribucion</td><td>Stagebox 32/16</td><td>Alimentacion 3x1,5 mm2 Schuko-IEC</td><td>Schuko CEE 7/4</td><td>IEC C13/C14</td><td>10</td><td>1</td><td></td></tr></tbody></table><h2 id="doc-bom">BOM (lista de material)</h2><table><thead><tr><th>Categoria</th><th>Descripcion</th><th>Cantidad</th><th>Unidad</th><th>Notas</th></tr></thead><tbody><tr><td>Microfono</td><td>Beta 52A</td><td>1</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>Beta 91A</td><td>1</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>KSM137</td><td>2</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>SM57</td><td>2</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>SM58</td><td>1</td><td>ud</td><td></td></tr><tr><td>Microfono</td><td>SM58 / Beta 58</td><td>1</td><td>ud</td><td></td></tr><tr><td>DI</td><td>Radial JDI</td><td>1</td><td>ud</td><td></td></tr><tr><td>Soporte</td><td>Clip de aro de tambor</td><td>1</td><td>ud</td><td></td></tr><tr><td>Soporte</td><td>Pie de microfono corto/pequeno</td><td>2</td><td>ud</td><td></td></tr><tr><td>Soporte</td><td>Pie de microfono jirafa</td><td>4</td><td>ud</td><td></td></tr><tr><td>Consola</td><td>Digico SD9 (FOH)</td><td>1</td><td>ud</td><td></td></tr><tr><td>Stagebox</td><td>Stagebox 32/16</td><td>1</td><td>ud</td><td></td></tr><tr><td>Amplificador</td><td>Ampli 4 canales 4x2000W@4ohm</td><td>2</td><td>ud</td><td>AMP-MAIN</td></tr><tr><td>Amplificador</td><td>Ampli 2 canales 2x4000W@4ohm</td><td>2</td><td>ud</td><td>AMP-SUB</td></tr><tr><td>Amplificador</td><td>Ampli 4 canales 4x1000W@8ohm</td><td>1</td><td>ud</td><td>AMP-MON</td></tr><tr><td>Altavoz</td><td>Line array 8 cajas</td><td>8</td><td>ud</td><td>MAIN-L (main)</td></tr><tr><td>Altavoz</td><td>Sub 18&#x27;&#x27; doble</td><td>4</td><td>ud</td><td>SUB-L (sub)</td></tr><tr><td>Altavoz</td><td>Front fill compacto</td><td>4</td><td>ud</td><td>FF-1 (front_fill)</td></tr><tr><td>Altavoz</td><td>Wedge 12&#x27;&#x27;</td><td>4</td><td>ud</td><td>WEDGE-1 (monitor)</td></tr><tr><td>Cable</td><td>Alimentacion 3x1,5 mm2 Schuko-IEC</td><td>2</td><td>ud</td><td>20 m en total</td></tr><tr><td>Cable</td><td>Alimentacion 3x2,5 mm2 Schuko-powerCON</td><td>5</td><td>ud</td><td>50 m en total</td></tr><tr><td>Cable</td><td>Alimentacion 5x6 mm2 CEE 32 A trifasica</td><td>1</td><td>ud</td><td>20 m en total</td></tr><tr><td>Cable</td><td>Altavoz 2x2,5 mm2 con Speakon NL2</td><td>1</td><td>ud</td><td>15 m en total</td></tr><tr><td>Cable</td><td>Altavoz 4x6 mm2 con Speakon NL4</td><td>1</td><td>ud</td><td>25 m en total</td></tr><tr><td>Cable</td><td>Altavoz 8x2,5 mm2 con Speakon NL8</td><td>1</td><td>ud</td><td>15 m en total</td></tr><tr><td>Cable</td><td>Altavoz 8x4 mm2 con Speakon NL8</td><td>1</td><td>ud</td><td>30 m en total</td></tr><tr><td>Cable</td><td>CAT6 etherCON apantallado</td><td>2</td><td>ud</td><td>55 m en total</td></tr><tr><td>Cable</td><td>Cable AES/EBU 110 ohm</td><td>1</td><td>ud</td><td>5 m en total</td></tr><tr><td>Cable</td><td>Cable instrumento TS-TS</td><td>1</td><td>ud</td><td>2 m en total</td></tr><tr><td>Cable</td><td>Cable microfono XLR3-XLR3 balanceado</td><td>19</td><td>ud</td><td>140 m en total</td></tr></tbody></table><h2 id="doc-catalogo">Estado de los datos de los equipos</h2><p class="note">Solo <b>verificado</b> indica que las cifras se contrastaron con la pagina oficial del fabricante (fuente y fecha). <b>a_verificar</b> y <b>orientativo</b> son cifras de referencia: confirmar con la hoja de datos antes de especificar.</p><table><thead><tr><th>Categoria</th><th>Id</th><th>Equipo</th><th>Estado</th><th>Fuente</th><th>Campos verificados</th></tr></thead><tbody><tr><td>consolas</td><td>digico-sd9</td><td>DiGiCo SD9</td><td><span class="badge b-a_verificar">a_verificar</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-linearray-8</td><td>Generico Line array pasivo (caja tipica)</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-sub-18-doble</td><td>Generico Sub 2x18&quot; pasivo</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-frontfill</td><td>Generico Front fill compacto 2x5&quot;</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>altavoces</td><td>generico-wedge-12</td><td>Generico Wedge 12&quot; coaxial pasivo</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>amplificadores</td><td>generico-4x2000</td><td>Generico Ampli 4 canales 4x2000W@4ohm</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>amplificadores</td><td>generico-2x4000</td><td>Generico Ampli 2 canales 2x4000W@4ohm</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>amplificadores</td><td>generico-4x1000</td><td>Generico Ampli 4 canales 4x1000W@8ohm</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>di</td><td>radial-jdi</td><td>Radial JDI</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-beta91a</td><td>Shure Beta 91A</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-beta52a</td><td>Shure Beta 52A</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-ksm137</td><td>Shure KSM137</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>stageboxes</td><td>generico-stagebox-dante-32-16</td><td>Generico Stagebox Dante 32/16</td><td><span class="badge b-orientativo">orientativo</span></td><td></td><td></td></tr><tr><td>microfonos</td><td>shure-sm57</td><td>Shure SM57</td><td><span class="badge b-verificado">verificado</span></td><td><a href="https://www.shure.com/en-US/products/microphones/sm57">https://www.shure.com/en-US/products/microphones/sm57</a> (2026-12-02)</td><td>tipo, patron</td></tr></tbody></table></article></div></section><section class="view" id="s-archivos"><section class="panel"><h3>Descargas</h3><ul class="dl"><li><a href="informe.html" download>Informe como documento independiente (HTML)</a></li><li><a href="stage_plot.svg" download>Stage plot (SVG)</a></li><li><a href="bom.csv" download>Lista de material (CSV)</a></li></ul></section></section></div></main><script type="application/json" id="data">{"titles": {"resumen": "Resumen", "hallazgos": "Hallazgos", "planta": "Planta del local", "escenario": "Stage plot", "bloques": "Diagrama de bloques", "senal": "Conexionado de señal", "red": "Red de audio", "potencia": "Distribución eléctrica", "tablas": "Tablas", "equipos": "Equipos y estado de datos", "informe": "Informe completo", "archivos": "Videos y descargas"}, "findings": [{"level": "AVISO", "area": "cable MAIN-L", "message": "perdida 0.54 dB (30 m, 4 mm2, 4.0 ohm); objetivo <= 0.5 dB"}, {"level": "AVISO", "area": "RF", "message": "4 canales RF: realizar coordinacion de frecuencias in situ"}, {"level": "OK", "area": "altavoz MAIN-L", "message": "1000 W por altavoz vs RMS 600 W"}, {"level": "OK", "area": "altavoz SUB-L", "message": "4000 W por altavoz vs RMS 1600 W"}, {"level": "OK", "area": "cable SUB-L", "message": "perdida 0.31 dB (25 m, 6 mm2, 4.0 ohm); objetivo <= 0.5 dB"}, {"level": "OK", "area": "altavoz FF-1", "message": "600 W por altavoz vs RMS 300 W"}, {"level": "OK", "area": "cable FF-1", "message": "perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo <= 0.5 dB"}, {"level": "OK", "area": "altavoz WEDGE-1", "message": "600 W por altavoz vs RMS 400 W"}, {"level": "OK", "area": "cable WEDGE-1", "message": "perdida 0.22 dB (15 m, 2.5 mm2, 8.0 ohm); objetivo <= 0.5 dB"}, {"level": "OK", "area": "energia", "message": "demanda estimada 21277 W vs capacidad (80 %) 23552 W en 4 circuito(s)"}, {"level": "OK", "area": "tierra", "message": "resistencia de tierra 3.5 ohm (objetivo <= 5)"}, {"level": "OK", "area": "consola", "message": "9/48 entradas usadas"}, {"level": "OK", "area": "cobertura main", "message": "a 35 m: SPL pico alcanzable 108.9 dB vs objetivo 100+8 dB headroom (potencia necesaria 966 W por caja, 8 cajas)"}], "tables": {"inputs": {"head": ["CH", "Fuente", "Mic / DI", "Tipo", "48 V", "Stagebox", "Entrada", "Notas"], "rows": [[1, "Bombo in", "Beta 91A", "mic", "+48", "Stagebox 32/16", 1, ""], [2, "Bombo out", "Beta 52A", "mic", "", "Stagebox 32/16", 2, ""], [3, "Caja", "SM57", "mic", "", "Stagebox 32/16", 3, ""], [4, "OH L", "KSM137", "mic_condensador", "+48", "Stagebox 32/16", 4, ""], [5, "OH R", "KSM137", "mic_condensador", "+48", "Stagebox 32/16", 5, ""], [6, "Bajo DI", "Radial JDI", "di", "", "Stagebox 32/16", 6, ""], [7, "Guitarra", "SM57", "mic", "", "Stagebox 32/16", 7, ""], [8, "Voz principal", "SM58 / Beta 58", "mic", "", "Stagebox 32/16", 8, ""], [9, "Coro 1", "SM58", "mic", "", "Stagebox 32/16", 9, ""]]}, "patch": {"head": ["CH", "Stagebox", "Entrada", "Fuente", "Consola"], "rows": [[1, "Stagebox 32/16", 1, "Bombo in", "Digico SD9 (FOH) CH1"], [2, "Stagebox 32/16", 2, "Bombo out", "Digico SD9 (FOH) CH2"], [3, "Stagebox 32/16", 3, "Caja", "Digico SD9 (FOH) CH3"], [4, "Stagebox 32/16", 4, "OH L", "Digico SD9 (FOH) CH4"], [5, "Stagebox 32/16", 5, "OH R", "Digico SD9 (FOH) CH5"], [6, "Stagebox 32/16", 6, "Bajo DI", "Digico SD9 (FOH) CH6"], [7, "Stagebox 32/16", 7, "Guitarra", "Digico SD9 (FOH) CH7"], [8, "Stagebox 32/16", 8, "Voz principal", "Digico SD9 (FOH) CH8"], [9, "Stagebox 32/16", 9, "Coro 1", "Digico SD9 (FOH) CH9"]]}, "speakers": {"head": ["ID", "Rol", "Modelo", "Cant.", "SPL max dB", "RMS W", "Alimentado desde", "Estado datos"], "rows": [["MAIN-L", "main", "Line array 8 cajas", 8, "", 600, "AMP-MAIN", "orientativo"], ["SUB-L", "sub", "Sub 18'' doble", 4, "", 1600, "AMP-SUB", "orientativo"], ["FF-1", "front_fill", "Front fill compacto", 4, "", 300, "AMP-MON", "orientativo"], ["WEDGE-1", "monitor", "Wedge 12''", 4, "", 400, "AMP-MON", "orientativo"]]}, "delays": {"head": ["ID", "Rol", "Dist. m", "Delay ms", "Nota"], "rows": [["FF-1", "front_fill", 3, 8.7, "sin offset Haas; ajustar a oido/medicion"], ["subs", "sub", 6.02, 17.5, "alineacion sub-main (verificar con medicion de fase)"]]}, "cables": {"head": ["Vista", "Origen", "Destino", "Cable", "Conector A", "Conector B", "Long. m", "Uds", "Notas"], "rows": [["senal", "CH1 Bombo in", "Stagebox 32/16 IN 1", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH2 Bombo out", "Stagebox 32/16 IN 2", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH3 Caja", "Stagebox 32/16 IN 3", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH4 OH L", "Stagebox 32/16 IN 4", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH5 OH R", "Stagebox 32/16 IN 5", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, "+48 V"], ["senal", "CH6 Bajo DI", "Radial JDI (CH6)", "Cable instrumento TS-TS", "Jack 6,3 mm TS", "Jack 6,3 mm TS", 2.0, 1, ""], ["senal", "Radial JDI (CH6)", "Stagebox 32/16 IN 6", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH7 Guitarra", "Stagebox 32/16 IN 7", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH8 Voz principal", "Stagebox 32/16 IN 8", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["senal", "CH9 Coro 1", "Stagebox 32/16 IN 9", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 10.0, 1, ""], ["red", "Stagebox 32/16", "Switch de red", "CAT6 etherCON apantallado", "etherCON (RJ45 robusto)", "etherCON (RJ45 robusto)", 5.0, 1, ""], ["red", "Switch de red", "Digico SD9 (FOH)", "CAT6 etherCON apantallado", "etherCON (RJ45 robusto)", "etherCON (RJ45 robusto)", 50.0, 1, ""], ["senal", "Digico SD9 (FOH)", "Procesador / DSP", "Cable AES/EBU 110 ohm", "XLR 3 polos", "XLR 3 polos", 5.0, 1, "AES/EBU"], ["senal", "Procesador / DSP", "AMP-MAIN", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 4, "4 canal(es)"], ["senal", "Procesador / DSP", "AMP-SUB", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 2, "2 canal(es)"], ["senal", "Procesador / DSP", "AMP-MON", "Cable microfono XLR3-XLR3 balanceado", "XLR 3 polos", "XLR 3 polos", 5.0, 4, "4 canal(es)"], ["senal", "AMP-MAIN", "MAIN-L (Line array 8 cajas)", "Altavoz 8x4 mm2 con Speakon NL8", "Speakon NL8", "Speakon NL8", 30.0, 1, "4 canal(es)"], ["senal", "AMP-SUB", "SUB-L (Sub 18'' doble)", "Altavoz 4x6 mm2 con Speakon NL4", "Speakon NL4", "Speakon NL4", 25.0, 1, "2 canal(es)"], ["senal", "AMP-MON", "FF-1 (Front fill compacto)", "Altavoz 2x2,5 mm2 con Speakon NL2", "Speakon NL2", "Speakon NL2", 15.0, 1, "1 canal(es)"], ["senal", "AMP-MON", "WEDGE-1 (Wedge 12'')", "Altavoz 8x2,5 mm2 con Speakon NL8", "Speakon NL8", "Speakon NL8", 15.0, 1, "3 canal(es)"], ["potencia", "Acometida", "Distribucion", "Alimentacion 5x6 mm2 CEE 32 A trifasica", "CEE 32 A trifasico", "CEE 32 A trifasico", 20.0, 1, "230 V / 32 A x 4 circuito(s)"], ["potencia", "Distribucion", "AMP-MAIN", "Alimentacion 3x2,5 mm2 Schuko-powerCON", "Schuko CEE 7/4", "powerCON (azul, entrada)", 10.0, 2, "~17.7 A por unidad"], ["potencia", "Distribucion", "AMP-SUB", "Alimentacion 3x2,5 mm2 Schuko-powerCON", "Schuko CEE 7/4", "powerCON (azul, entrada)", 10.0, 2, "~17.7 A por unidad"], ["potencia", "Distribucion", "AMP-MON", "Alimentacion 3x2,5 mm2 Schuko-powerCON", "Schuko CEE 7/4", "powerCON (azul, entrada)", 10.0, 1, "~8.8 A por unidad"], ["potencia", "Distribucion", "Digico SD9 (FOH)", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 10.0, 1, ""], ["potencia", "Distribucion", "Stagebox 32/16", "Alimentacion 3x1,5 mm2 Schuko-IEC", "Schuko CEE 7/4", "IEC C13/C14", 10.0, 1, ""]]}, "bom": {"head": ["Categoria", "Descripcion", "Cantidad", "Unidad", "Notas"], "rows": [["Microfono", "Beta 52A", 1, "ud", ""], ["Microfono", "Beta 91A", 1, "ud", ""], ["Microfono", "KSM137", 2, "ud", ""], ["Microfono", "SM57", 2, "ud", ""], ["Microfono", "SM58", 1, "ud", ""], ["Microfono", "SM58 / Beta 58", 1, "ud", ""], ["DI", "Radial JDI", 1, "ud", ""], ["Soporte", "Clip de aro de tambor", 1, "ud", ""], ["Soporte", "Pie de microfono corto/pequeno", 2, "ud", ""], ["Soporte", "Pie de microfono jirafa", 4, "ud", ""], ["Consola", "Digico SD9 (FOH)", 1, "ud", ""], ["Stagebox", "Stagebox 32/16", 1, "ud", ""], ["Amplificador", "Ampli 4 canales 4x2000W@4ohm", 2, "ud", "AMP-MAIN"], ["Amplificador", "Ampli 2 canales 2x4000W@4ohm", 2, "ud", "AMP-SUB"], ["Amplificador", "Ampli 4 canales 4x1000W@8ohm", 1, "ud", "AMP-MON"], ["Altavoz", "Line array 8 cajas", 8, "ud", "MAIN-L (main)"], ["Altavoz", "Sub 18'' doble", 4, "ud", "SUB-L (sub)"], ["Altavoz", "Front fill compacto", 4, "ud", "FF-1 (front_fill)"], ["Altavoz", "Wedge 12''", 4, "ud", "WEDGE-1 (monitor)"], ["Cable", "Alimentacion 3x1,5 mm2 Schuko-IEC", 2, "ud", "20 m en total"], ["Cable", "Alimentacion 3x2,5 mm2 Schuko-powerCON", 5, "ud", "50 m en total"], ["Cable", "Alimentacion 5x6 mm2 CEE 32 A trifasica", 1, "ud", "20 m en total"], ["Cable", "Altavoz 2x2,5 mm2 con Speakon NL2", 1, "ud", "15 m en total"], ["Cable", "Altavoz 4x6 mm2 con Speakon NL4", 1, "ud", "25 m en total"], ["Cable", "Altavoz 8x2,5 mm2 con Speakon NL8", 1, "ud", "15 m en total"], ["Cable", "Altavoz 8x4 mm2 con Speakon NL8", 1, "ud", "30 m en total"], ["Cable", "CAT6 etherCON apantallado", 2, "ud", "55 m en total"], ["Cable", "Cable AES/EBU 110 ohm", 1, "ud", "5 m en total"], ["Cable", "Cable instrumento TS-TS", 1, "ud", "2 m en total"], ["Cable", "Cable microfono XLR3-XLR3 balanceado", 19, "ud", "140 m en total"]]}, "catalog": {"head": ["Categoria", "Id", "Equipo", "Estado", "Fuente", "Fecha", "Campos verificados"], "rows": [["consolas", "digico-sd9", "DiGiCo SD9", "a_verificar", "", "", ""], ["altavoces", "generico-linearray-8", "Generico Line array pasivo (caja tipica)", "orientativo", "", "", ""], ["altavoces", "generico-sub-18-doble", "Generico Sub 2x18\" pasivo", "orientativo", "", "", ""], ["altavoces", "generico-frontfill", "Generico Front fill compacto 2x5\"", "orientativo", "", "", ""], ["altavoces", "generico-wedge-12", "Generico Wedge 12\" coaxial pasivo", "orientativo", "", "", ""], ["amplificadores", "generico-4x2000", "Generico Ampli 4 canales 4x2000W@4ohm", "orientativo", "", "", ""], ["amplificadores", "generico-2x4000", "Generico Ampli 2 canales 2x4000W@4ohm", "orientativo", "", "", ""], ["amplificadores", "generico-4x1000", "Generico Ampli 4 canales 4x1000W@8ohm", "orientativo", "", "", ""], ["di", "radial-jdi", "Radial JDI", "orientativo", "", "", ""], ["microfonos", "shure-beta91a", "Shure Beta 91A", "orientativo", "", "", ""], ["microfonos", "shure-beta52a", "Shure Beta 52A", "orientativo", "", "", ""], ["microfonos", "shure-ksm137", "Shure KSM137", "orientativo", "", "", ""], ["stageboxes", "generico-stagebox-dante-32-16", "Generico Stagebox Dante 32/16", "orientativo", "", "", ""], ["microfonos", "shure-sm57", "Shure SM57", "verificado", "https://www.shure.com/en-US/products/microphones/sm57", "2026-12-02", "tipo, patron"]]}}, "speakers": {"MAIN-L": {"modelo": "Line array 8 cajas", "rol": "main", "estado": "orientativo", "detalle": "RMS 600 W"}, "SUB-L": {"modelo": "Sub 18'' doble", "rol": "sub", "estado": "orientativo", "detalle": "RMS 1600 W"}, "FF-1": {"modelo": "Front fill compacto", "rol": "front_fill", "estado": "orientativo", "detalle": "RMS 300 W"}, "WEDGE-1": {"modelo": "Wedge 12''", "rol": "monitor", "estado": "orientativo", "detalle": "RMS 400 W"}}, "has3d": false}</script><script>"use strict";
 function esc(s){return String(s==null?"":s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
 function norm(s){return String(s==null?"":s).toLowerCase()}
 function filterRows(rows,q){
@@ -329,70 +732,212 @@ function fitState(vw,vh,cw,ch){
   var s=clampScale(Math.min((vw-24)/cw,(vh-24)/ch,1.6));
   return {s:s,x:(vw-cw*s)/2,y:Math.max(12,(vh-ch*s)/2)};
 }
+function toCsv(head,rows){
+  var q=function(c){var s=String(c==null?"":c);return /[",\n\r;]/.test(s)?'"'+s.replace(/"/g,'""')+'"':s};
+  return [head].concat(rows).map(function(r){return r.map(q).join(",")}).join("\r\n");
+}
+var TABLE_LABELS={inputs:["Input list","tablas","t-inputs"],patch:["Patch list","tablas","t-patch"],speakers:["Altavoces","tablas","t-spk"],
+  delays:["Retardos","tablas","t-delays"],cables:["Cables","tablas","t-cables"],bom:["BOM","tablas","t-bom"],catalog:["Equipos","equipos","t-cat"]};
+function searchAll(D,q,limit){
+  var t=norm(q).split(/\s+/).filter(Boolean),out=[];
+  limit=limit||14;
+  if(!t.length)return out;
+  var has=function(s){var h=norm(s);return t.every(function(w){return h.indexOf(w)>=0})};
+  Object.keys(D.titles).forEach(function(k){if(has(D.titles[k]))out.push({kind:"Vista",view:k,label:D.titles[k],detail:""})});
+  D.findings.forEach(function(f){if(f.level!=="OK"&&has(f.level+" "+f.area+" "+f.message))out.push({kind:"Hallazgo",view:"hallazgos",find:true,label:f.area,detail:f.message})});
+  Object.keys(TABLE_LABELS).forEach(function(k){
+    var tb=D.tables[k],info=TABLE_LABELS[k],n=0;
+    if(!tb||!D.titles[info[1]])return;
+    tb.rows.forEach(function(r){if(n<4&&has(r.join(" "))){n++;out.push({kind:info[0],view:info[1],tab:info[2],label:String(r[0])+" "+String(r[1]==null?"":r[1]),detail:r.slice(2,6).join(" · ")})}});
+  });
+  return out.slice(0,limit);
+}
+if(typeof module!=="undefined")module.exports={esc:esc,filterRows:filterRows,sortRows:sortRows,filterFindings:filterFindings,zoomAt:zoomAt,fitState:fitState,clampScale:clampScale,toCsv:toCsv,searchAll:searchAll};
 function badge(l){return '<span class="badge b-'+esc(l)+'">'+esc(l)+'</span>'}
 function cell(c,i,badgeCols){return badgeCols.indexOf(i)>=0?badge(c):(String(c).indexOf("http")===0?'<a href="'+esc(c)+'" target="_blank" rel="noopener">'+esc(c)+'</a>':esc(c))}
-if(typeof module!=="undefined")module.exports={esc:esc,filterRows:filterRows,sortRows:sortRows,filterFindings:filterFindings,zoomAt:zoomAt,fitState:fitState,clampScale:clampScale};
 if(typeof document!=="undefined"){(function(){
   var D=JSON.parse(document.getElementById("data").textContent);
   var $=function(s,r){return (r||document).querySelector(s)},$$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
   var tables={};
+
+  // ---- tablas ----------------------------------------------------------------------------------------------------
   function renderTable(id){
     var t=tables[id],rows=filterRows(t.rows,t.q);
     if(t.col!=null)rows=sortRows(rows,t.col,t.dir);
-    var h="<table><thead><tr>"+t.head.map(function(x,i){return '<th data-c="'+i+'">'+esc(x)+(t.col===i?(t.dir==="asc"?" &#9650;":" &#9660;"):"")+"</th>"}).join("")+"</tr></thead><tbody>";
-    h+=rows.map(function(r){return "<tr>"+r.map(function(c,i){return "<td>"+cell(c,i,t.badge)+"</td>"}).join("")+"</tr>"}).join("");
+    t.shown=rows;
+    var h="<table><thead><tr>"+t.head.map(function(x,i){return '<th data-c="'+i+'" tabindex="0" aria-sort="'+(t.col===i?(t.dir==="asc"?"ascending":"descending"):"none")+'">'+esc(x)+(t.col===i?(t.dir==="asc"?" &#9650;":" &#9660;"):"")+"</th>"}).join("")+"</tr></thead><tbody>";
+    h+=rows.length?rows.map(function(r){return "<tr>"+r.map(function(c,i){return "<td>"+cell(c,i,t.badge)+"</td>"}).join("")+"</tr>"}).join(""):'<tr><td colspan="'+t.head.length+'" class="empty">Ningún resultado. Prueba con otra palabra o borra la búsqueda.</td></tr>';
     $("#"+id).innerHTML=h+"</tbody></table>";
     var n=$("#"+id+"-n");if(n)n.textContent=rows.length+" de "+t.rows.length;
-    $$("#"+id+" th").forEach(function(th){th.onclick=function(){var c=+th.getAttribute("data-c");t.dir=(t.col===c&&t.dir==="asc")?"desc":"asc";t.col=c;renderTable(id)}});
+    $$("#"+id+" th").forEach(function(th){
+      var go=function(){var c=+th.getAttribute("data-c");t.dir=(t.col===c&&t.dir==="asc")?"desc":"asc";t.col=c;renderTable(id)};
+      th.onclick=go;th.onkeydown=function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go()}};
+    });
   }
-  function initTable(id,head,rows,badgeCols){tables[id]={head:head,rows:rows,q:"",col:null,dir:"asc",badge:badgeCols||[]};renderTable(id)}
+  function initTable(id,head,rows,badgeCols){tables[id]={head:head,rows:rows,q:"",col:null,dir:"asc",badge:badgeCols||[],shown:rows};renderTable(id)}
   var T=D.tables;
   initTable("t-inputs",T.inputs.head,T.inputs.rows);initTable("t-patch",T.patch.head,T.patch.rows);
   initTable("t-spk",T.speakers.head,T.speakers.rows);initTable("t-cables",T.cables.head,T.cables.rows);
   initTable("t-bom",T.bom.head,T.bom.rows);initTable("t-cat",T.catalog.head,T.catalog.rows,[3]);
   initTable("t-delays",T.delays.head,T.delays.rows);
+  function setQuery(id,q){var i=$('input[data-t="'+id+'"]');if(i)i.value=q;if(id==="t-find"){fq=q;renderFindings()}else if(tables[id]){tables[id].q=q;renderTable(id)}}
+  $$("[data-csv]").forEach(function(b){b.onclick=function(){
+    var t=tables[b.getAttribute("data-csv")];if(!t)return;
+    try{var blob=new Blob(["\ufeff"+toCsv(t.head,t.shown)],{type:"text/csv;charset=utf-8"}),a=document.createElement("a");
+      a.href=URL.createObjectURL(blob);a.download=(b.getAttribute("data-name")||"tabla")+".csv";document.body.appendChild(a);a.click();a.remove();
+      setTimeout(function(){URL.revokeObjectURL(a.href)},2000)}catch(e){}
+  }});
+  function showTab(tab){
+    $$(".tabs button[data-tab]").forEach(function(b){var on=b.getAttribute("data-tab")===tab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on)});
+    $$(".tabpanel").forEach(function(p){p.hidden=p.getAttribute("data-panel")!==tab});
+  }
+  $$(".tabs button[data-tab]").forEach(function(b){b.onclick=function(){showTab(b.getAttribute("data-tab"))}});
+  if($(".tabs button[data-tab]"))showTab($(".tabs button[data-tab]").getAttribute("data-tab"));
+
+  // ---- hallazgos -----------------------------------------------------------------------------------------------------
   var level="TODOS",fq="";
   function renderFindings(){
     var rows=filterFindings(D.findings,level,fq);
-    $("#t-find").innerHTML="<table><thead><tr><th>Nivel</th><th>Area</th><th>Detalle</th></tr></thead><tbody>"+rows.map(function(r){return "<tr><td>"+badge(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>"}).join("")+"</tbody></table>";
+    $("#t-find").innerHTML="<table><thead><tr><th>Nivel</th><th>Área</th><th>Detalle</th></tr></thead><tbody>"+(rows.length?rows.map(function(r){return "<tr><td>"+badge(r[0])+"</td><td>"+esc(r[1])+"</td><td>"+esc(r[2])+"</td></tr>"}).join(""):'<tr><td colspan="3" class="empty">Ningún hallazgo con ese filtro.</td></tr>')+"</tbody></table>";
     $("#find-n").textContent=rows.length+" de "+D.findings.length;
   }
-  $$(".chip[data-l]").forEach(function(c){c.onclick=function(){level=c.getAttribute("data-l");$$(".chip[data-l]").forEach(function(x){x.classList.toggle("on",x===c)});renderFindings()}});
+  $$(".chip[data-l]").forEach(function(c){c.onclick=function(){level=c.getAttribute("data-l");$$(".chip[data-l]").forEach(function(x){var on=x===c;x.classList.toggle("on",on);x.setAttribute("aria-pressed",on)});renderFindings()}});
   renderFindings();
+
+  // ---- visores con zoom y desplazamiento (raton, tacto y pellizco) -----------------------------------------------------
   var views={};
   function initViewer(v){
-    var st={s:1,x:0,y:0},inner=$(".inner",v),drag=null;
+    var st={s:1,x:0,y:0},inner=$(".inner",v),drag=null,ptrs={},pinch=null;
     var apply=function(){inner.style.transform="translate("+st.x+"px,"+st.y+"px) scale("+st.s+")"};
-    var fit=function(){var svg=$("svg",inner);if(!svg)return;var w=+svg.getAttribute("width"),h=+svg.getAttribute("height");st=fitState(v.clientWidth,v.clientHeight,w,h);apply()};
+    var fit=function(){var svg=$("svg",inner);if(!svg)return;var w=+svg.getAttribute("width"),h=+svg.getAttribute("height");if(!v.clientWidth||!v.clientHeight)return;st=fitState(v.clientWidth,v.clientHeight,w,h);apply()};
     var zoom=function(f,px,py){st=zoomAt(st,f,px==null?v.clientWidth/2:px,py==null?v.clientHeight/2:py);apply()};
     v.addEventListener("wheel",function(e){e.preventDefault();var r=v.getBoundingClientRect();zoom(e.deltaY<0?1.15:1/1.15,e.clientX-r.left,e.clientY-r.top)},{passive:false});
-    v.addEventListener("mousedown",function(e){if(e.target.closest(".tools,.info"))return;drag={x:e.clientX-st.x,y:e.clientY-st.y};v.classList.add("drag")});
-    window.addEventListener("mousemove",function(e){if(!drag)return;st.x=e.clientX-drag.x;st.y=e.clientY-drag.y;apply()});
-    window.addEventListener("mouseup",function(){drag=null;v.classList.remove("drag")});
+    v.addEventListener("pointerdown",function(e){
+      if(e.target.closest(".tools,.info"))return;
+      ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+      var ids=Object.keys(ptrs);
+      if(ids.length===1){drag={x:e.clientX-st.x,y:e.clientY-st.y};v.classList.add("drag")}
+      else if(ids.length===2){var a=ptrs[ids[0]],b=ptrs[ids[1]];pinch=Math.hypot(a.x-b.x,a.y-b.y);drag=null}
+    });
+    window.addEventListener("pointermove",function(e){
+      if(!ptrs[e.pointerId])return;
+      ptrs[e.pointerId]={x:e.clientX,y:e.clientY};
+      var ids=Object.keys(ptrs);
+      if(ids.length>=2&&pinch){
+        var a=ptrs[ids[0]],b=ptrs[ids[1]],d=Math.hypot(a.x-b.x,a.y-b.y),r=v.getBoundingClientRect();
+        if(d>0){zoom(d/pinch,(a.x+b.x)/2-r.left,(a.y+b.y)/2-r.top);pinch=d}
+      }else if(drag){st.x=e.clientX-drag.x;st.y=e.clientY-drag.y;apply()}
+    });
+    var up=function(e){delete ptrs[e.pointerId];pinch=null;var ids=Object.keys(ptrs);
+      if(ids.length===1){var p=ptrs[ids[0]];drag={x:p.x-st.x,y:p.y-st.y}}else{drag=null;v.classList.remove("drag")}};
+    window.addEventListener("pointerup",up);window.addEventListener("pointercancel",up);
     $$("[data-z]",v).forEach(function(b){b.onclick=function(){var z=b.getAttribute("data-z");z==="fit"?fit():z==="1"?(st={s:1,x:12,y:12},apply()):zoom(z==="in"?1.3:1/1.3)}});
     return {fit:fit};
   }
   $$(".viewer").forEach(function(v){views[v.id]=initViewer(v)});
+
+  // ---- ficha de cada caja en la planta -----------------------------------------------------------------------------------
   var info=$("#plan-info"),plan=$("#v-planta");
   function clearPlan(){if(info)info.hidden=true;$$("#v-planta .sp.hl").forEach(function(x){x.classList.remove("hl")})}
-  if(plan&&info){
-    $$("#v-planta .sp").forEach(function(g){g.addEventListener("click",function(e){
-      e.stopPropagation();var s=D.speakers[g.getAttribute("data-id")];if(!s)return;
-      clearPlan();g.classList.add("hl");
-      info.innerHTML="<b>"+esc(g.getAttribute("data-id"))+"</b><br>"+esc(s.modelo)+"<br>Rol: "+esc(s.rol)+(s.estado?" &middot; "+badge(s.estado):"")+"<br>"+esc(s.detalle);info.hidden=false})});
-    plan.addEventListener("click",function(e){if(!e.target.closest(".sp,.info"))clearPlan()});
+  function selectSpeaker(id){
+    var g=$('#v-planta .sp[data-id="'+id+'"]');if(!g||!info)return;
+    var s=D.speakers[id];if(!s)return;
+    clearPlan();g.classList.add("hl");
+    info.innerHTML="<b>"+esc(id)+"</b><br>"+esc(s.modelo)+"<br>Rol: "+esc(s.rol)+(s.estado?" &middot; "+badge(s.estado):"")+"<br>"+esc(s.detalle)+
+      (D.has3d?'<div class="acts"><button class="b" type="button" data-3d="'+esc(id)+'">Ver en 3D</button></div>':"");
+    info.hidden=false;
+    var b=$("[data-3d]",info);if(b)b.onclick=function(e){e.stopPropagation();show("recorrido");setTimeout(function(){if(tour){tour.select(id);tour.focusOn(id)}},80)};
   }
+  if(plan&&info){
+    $$("#v-planta .sp").forEach(function(g){g.addEventListener("click",function(e){e.stopPropagation();selectSpeaker(g.getAttribute("data-id"))})});
+    plan.addEventListener("click",function(e){if(!e.target.closest(".sp,.info,.tools"))clearPlan()});
+  }
+
+  // ---- recorrido 3D (se monta la primera vez que se abre) ------------------------------------------------------------------
+  var tour=null,tourFailed=false;
+  function mountTour(){
+    if(tour||tourFailed||!$("#tour3d"))return;
+    try{
+      if(!window.AudioTour){var s=document.createElement("script");s.text=$("#code3d").textContent;document.head.appendChild(s)}
+      tour=window.AudioTour.mount($("#tour3d"),JSON.parse($("#data3d").textContent),{onNavigate:function(view,key){show(view);setTimeout(function(){selectSpeaker(key)},120)}});
+    }catch(e){tourFailed=true;var m=$("#tour3d");m.textContent="";var p=document.createElement("p");p.className="note";p.textContent="No se pudo iniciar el recorrido 3D en este navegador: "+(e&&e.message?e.message:e);m.appendChild(p)}
+  }
+
+  // ---- navegación -----------------------------------------------------------------------------------------------------------------
+  var current=null;
   function show(id){
+    if(!D.titles[id])id="resumen";
+    if(current==="recorrido"&&id!=="recorrido"&&tour)tour.deactivate();
+    current=id;
     $$("section.view").forEach(function(s){s.classList.toggle("on",s.id==="s-"+id)});
-    $$("button.nav").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-v")===id)});
-    $("#title").textContent=(D.titles[id]||id);location.hash=id;
+    $$("button.nav").forEach(function(b){var on=b.getAttribute("data-v")===id;b.classList.toggle("on",on);if(on)b.setAttribute("aria-current","page");else b.removeAttribute("aria-current")});
+    $("#title").textContent=(D.titles[id]||id);
+    document.body.setAttribute("data-view",id);document.body.classList.remove("nav-open");
+    try{location.hash=id}catch(e){}
+    if(id==="recorrido"){mountTour();if(tour)tour.activate()}
     var vw=views["v-"+id];if(vw)setTimeout(vw.fit,30);
+    if(window.scrollTo)try{window.scrollTo(0,0)}catch(e){}
   }
   $$("button.nav").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-v"))}});
-  $$("input.q").forEach(function(i){i.oninput=function(){var id=i.getAttribute("data-t");if(id==="t-find"){fq=i.value;renderFindings()}else{tables[id].q=i.value;renderTable(id)}}});
-  $("#dark").onclick=function(){document.body.classList.toggle("dark");try{localStorage.setItem("dk",document.body.classList.contains("dark")?"1":"")}catch(e){}};
-  try{if(localStorage.getItem("dk"))document.body.classList.add("dark")}catch(e){}
+  $$("[data-go]").forEach(function(b){b.onclick=function(){show(b.getAttribute("data-go"))}});
+  $$("input.q").forEach(function(i){i.oninput=function(){setQuery(i.getAttribute("data-t"),i.value)}});
+  var menu=$("#menu");if(menu)menu.onclick=function(){document.body.classList.toggle("nav-open")};
+  var scrim=$("#scrim");if(scrim)scrim.onclick=function(){document.body.classList.remove("nav-open")};
+
+  // ---- tema -------------------------------------------------------------------------------------------------------------------------
+  var dark=$("#dark");
+  function isDark(){return document.body.classList.contains("dark")||(!document.body.classList.contains("light")&&!!(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))}
+  function paintTheme(){var d=isDark();dark.setAttribute("aria-pressed",String(d));dark.setAttribute("aria-label",d?"Cambiar a modo claro":"Cambiar a modo oscuro");dark.title=dark.getAttribute("aria-label");var l=$(".lbl",dark);if(l)l.textContent=d?"Modo claro":"Modo oscuro"}
+  dark.onclick=function(){var d=!isDark();document.body.classList.toggle("dark",d);document.body.classList.toggle("light",!d);try{localStorage.setItem("dk",d?"1":"0")}catch(e){}paintTheme()};
+  try{var pref=localStorage.getItem("dk");if(pref==="1")document.body.classList.add("dark");else if(pref==="0")document.body.classList.add("light")}catch(e){}
+  paintTheme();
   $("#print").onclick=function(){window.print()};
+
+  // ---- informe: índice con seguimiento de lectura ---------------------------------------------------------------------------------
+  $$("[data-doc]").forEach(function(b){b.onclick=function(){var t=document.getElementById(b.getAttribute("data-doc"));if(t&&t.scrollIntoView)t.scrollIntoView({behavior:"smooth",block:"start"})}});
+  if(typeof IntersectionObserver!=="undefined"){
+    var seen={};
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){seen[e.target.id]=e.isIntersecting});
+      var first=$$(".doc h2").filter(function(h){return seen[h.id]})[0];
+      if(first)$$("[data-doc]").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-doc")===first.id)});
+    },{rootMargin:"-80px 0px -65% 0px"});
+    $$(".doc h2").forEach(function(h){io.observe(h)});
+  }
+
+  // ---- búsqueda global (Ctrl+K o /) ---------------------------------------------------------------------------------------------------
+  var gs=$("#gs"),res=$("#gs-res"),hits=[],sel=-1;
+  function drawRes(){
+    if(!hits.length){res.innerHTML=gs.value.trim()?'<div class="gs-empty">Sin resultados para «'+esc(gs.value)+'».</div>':"";res.hidden=!gs.value.trim();gs.setAttribute("aria-expanded",String(!res.hidden));return}
+    res.innerHTML=hits.map(function(h,i){return '<button type="button" role="option" class="gs-item'+(i===sel?" on":"")+'" data-i="'+i+'"><span class="gs-kind">'+esc(h.kind)+'</span><span class="gs-main"><b>'+esc(h.label)+'</b><small>'+esc(h.detail)+'</small></span></button>'}).join("");
+    res.hidden=false;gs.setAttribute("aria-expanded","true");
+    $$(".gs-item",res).forEach(function(b){b.onclick=function(){go(hits[+b.getAttribute("data-i")])}});
+  }
+  function go(h){
+    if(!h)return;
+    show(h.view);
+    if(h.find){level="TODOS";$$(".chip[data-l]").forEach(function(x){x.classList.toggle("on",x.getAttribute("data-l")==="TODOS")});setQuery("t-find",gs.value)}
+    else if(h.tab){var panel=$('.tabpanel [id="'+h.tab+'"]');var tp=panel&&panel.closest(".tabpanel");if(tp)showTab(tp.getAttribute("data-panel"));setQuery(h.tab,gs.value)}
+    gs.value="";hits=[];sel=-1;drawRes();gs.blur();
+  }
+  if(gs){
+    gs.oninput=function(){hits=searchAll(D,gs.value);sel=hits.length?0:-1;drawRes()};
+    gs.onkeydown=function(e){
+      if(e.key==="ArrowDown"&&hits.length){e.preventDefault();sel=(sel+1)%hits.length;drawRes()}
+      else if(e.key==="ArrowUp"&&hits.length){e.preventDefault();sel=(sel-1+hits.length)%hits.length;drawRes()}
+      else if(e.key==="Enter"){e.preventDefault();go(hits[sel])}
+      else if(e.key==="Escape"){gs.value="";hits=[];sel=-1;drawRes();gs.blur()}
+    };
+    gs.onfocus=function(){if(hits.length||gs.value)drawRes()};
+    document.addEventListener("click",function(e){if(!e.target.closest(".gsbox")){res.hidden=true;gs.setAttribute("aria-expanded","false")}});
+    document.addEventListener("keydown",function(e){
+      var typing=/^(INPUT|TEXTAREA|SELECT)$/.test((e.target.tagName||""));
+      if((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()==="k"){e.preventDefault();gs.focus();gs.select()}
+      else if(e.key==="/"&&!typing&&!e.target.closest(".t3")){e.preventDefault();gs.focus()}
+      else if(e.key==="Escape"&&document.body.classList.contains("nav-open"))document.body.classList.remove("nav-open");
+    });
+  }
+
   window.addEventListener("resize",function(){var on=$("section.view.on .viewer");if(on&&views[on.id])views[on.id].fit()});
   var h=(location.hash||"").slice(1);show(D.titles[h]?h:"resumen");
 })()}

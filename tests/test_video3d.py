@@ -1,4 +1,5 @@
 import json
+import os
 import re
 import shutil
 import subprocess
@@ -13,6 +14,7 @@ from audiodesign.model import load_project
 ROOT = Path(__file__).resolve().parents[1]
 PROJECT = ROOT / "proyectos" / "amplificacion_rukakura" / "amplificacion_rukakura.json"
 JS = ROOT / "src" / "audiodesign" / "assets" / "scene3d.js"
+ASSETS = ROOT / "src" / "audiodesign" / "assets"
 HAVE_3D = bool(shutil.which("node")) and (video3d.TOOLS / "node_modules" / "three").exists() and (video3d.TOOLS / "node_modules" / "esbuild").exists()
 needs_3d = pytest.mark.skipif(not HAVE_3D, reason="faltan node, three o esbuild en tools/video")
 
@@ -196,9 +198,38 @@ def test_scene_js_is_valid_javascript():
 
 def test_scene_js_uses_the_safe_patterns_found_in_review():
     s = JS.read_text(encoding="utf-8")
+    world = (ASSETS / "world3d.js").read_text(encoding="utf-8")
     assert "cam.updateMatrixWorld(true)" in s, "las etiquetas se calcularian con la camara del fotograma anterior"
-    assert "TubeGeometry" in s and "LineBasicMaterial({ color: 0xfb923c" not in s
+    assert "TubeGeometry" in world and "LineBasicMaterial({ color: 0xfb923c" not in world
     assert "afterCover" in s, "el fundido a negro solo debe aparecer tras la portada"
+
+
+def test_video_and_dashboard_viewers_share_the_same_scene_code():
+    world = (ASSETS / "world3d.js").read_text(encoding="utf-8")
+    video_entry = JS.read_text(encoding="utf-8")
+    tour_entry = (ASSETS / "tour3d.js").read_text(encoding="utf-8")
+    assert "export function createWorld" in world and "THREE.Scene" not in video_entry + tour_entry
+    for entry in (video_entry, tour_entry):
+        assert 'from "./world3d.js"' in entry and "createWorld(" in entry
+    assert "OrbitControls" in tour_entry and "OrbitControls" not in video_entry
+    assert "preserveDrawingBuffer" in video_entry, "el video necesita leer el lienzo para capturar los fotogramas"
+
+
+@pytest.mark.skipif(not shutil.which("node"), reason="node no disponible")
+def test_tour_js_is_valid_javascript():
+    assert subprocess.run(["node", "--check", str(ASSETS / "world3d.js")], capture_output=True, timeout=30).returncode == 0
+    assert subprocess.run(["node", "--check", str(ASSETS / "tour3d.js")], capture_output=True, timeout=30).returncode == 0
+
+
+@needs_3d
+def test_bundle_is_rebuilt_when_a_shared_module_changes(tmp_path, monkeypatch):
+    world = ASSETS / "world3d.js"
+    video3d.build_bundle(log=lambda m: None)
+    out = video3d.TOOLS / "dist" / "scene3d.bundle.js"
+    before = out.stat().st_mtime
+    os.utime(world, None)
+    video3d.build_bundle(log=lambda m: None)
+    assert out.stat().st_mtime > before
 
 
 # ---- CLI y render ----------------------------------------------------------------------------------------------

@@ -111,27 +111,28 @@ def _cards(p: dict[str, Any], counts: dict[str, int]) -> str:
     return '<div class="cards">' + "".join(f'<div class="card {c}"><b>{n}</b><span>{_e(t)}</span></div>' for c, n, t in data) + "</div>"
 
 
-def html_report(p: dict[str, Any]) -> str:
-    meta = p["meta"]
+def report_sections(p: dict[str, Any], idp: str = "", uid: str = "") -> list[tuple[str, str, str]]:
+    """Secciones del informe como (id, titulo, html). `idp` prefija los ids y `uid` hace unicos los ids internos de los SVG."""
     findings = rules.analyze(p)
     counts = {lvl: sum(1 for f in findings if f.level == lvl) for lvl in (rules.OK, rules.WARN, rules.ERROR)}
     order = {rules.ERROR: 0, rules.WARN: 1, rules.OK: 2}
     shown = sorted(findings, key=lambda f: order[f.level])
-    parts: list[str] = []
+    out: list[tuple[str, str, str]] = []
+    u = (lambda name: uid + name) if uid else (lambda name: "")
 
     def sec(sid: str, title: str, body: str) -> None:
-        parts.append(f'<h2 id="{sid}">{_e(title)}</h2>{body}')
+        out.append((idp + sid, title, body))
 
     sec("resumen", "Resumen",
         _cards(p, counts) + (f'<p>{_e(p["recinto"].get("notas", ""))}</p>' if p.get("recinto", {}).get("notas") else ""))
     sec("hallazgos", "Hallazgos", _table(["Nivel", "Area", "Detalle"], [[_badge(f.level), f.area, f.message] for f in shown], raw_cols=(0,)))
-    plan = diagrams.floor_plan_svg(p)
+    plan = diagrams.floor_plan_svg(p, uid=u("pl"))
     sec("planta", "Planta del local", _fig(plan, "Define recinto.ancho_m y recinto.fondo_m para ver la planta."))
-    sec("bloques", "Diagrama de bloques", _fig(diagrams.flow_svg(reports.block_diagram_mermaid(p))))
-    sec("senal", "Conexionado de senal (cable y longitud por tramo)", _fig(diagrams.flow_svg(cabling.signal_mermaid(p))))
-    sec("red", "Red de audio", _fig(diagrams.flow_svg(cabling.network_mermaid(p), "#0369a1")))
+    sec("bloques", "Diagrama de bloques", _fig(diagrams.flow_svg(reports.block_diagram_mermaid(p), uid=u("bl"))))
+    sec("senal", "Conexionado de senal (cable y longitud por tramo)", _fig(diagrams.flow_svg(cabling.signal_mermaid(p), uid=u("sn"))))
+    sec("red", "Red de audio", _fig(diagrams.flow_svg(cabling.network_mermaid(p), "#0369a1", uid=u("rd"))))
     if p.get("energia") or any(c["vista"] == "potencia" for c in cabling.connections(p)):
-        sec("potencia", "Distribucion electrica", _fig(diagrams.flow_svg(cabling.power_mermaid(p), "#b45309")))
+        sec("potencia", "Distribucion electrica", _fig(diagrams.flow_svg(cabling.power_mermaid(p), "#b45309", uid=u("pw"))))
     sec("escenario", "Stage plot", f'<div class="fig">{reports.stage_plot_svg(p)}</div>')
     delays = rules.compute_delays(p)
     sec("retardos", "Retardos (alineacion de tiempo)",
@@ -150,12 +151,21 @@ def html_report(p: dict[str, Any]) -> str:
         + _table(["Categoria", "Id", "Equipo", "Estado", "Fuente", "Campos verificados"], _catalog_rows(p), raw_cols=(3, 4)))
     if p.get("pendientes"):
         sec("pendientes", "Pendientes por confirmar", '<ul class="pend">' + "".join(f"<li>{_e(x)}</li>" for x in p["pendientes"]) + "</ul>")
+    return out
 
-    present = {"resumen", "hallazgos", "planta", "bloques", "senal", "red", "escenario", "retardos", "altavoces", "inputs", "patch",
-               "cables", "bom", "catalogo"} | ({"potencia"} if 'id="potencia"' in "".join(parts) else set()) | ({"pendientes"} if p.get("pendientes") else set())
-    nav = "".join(f'<a href="#{i}">{_e(t)}</a>' for i, t in SECTIONS if i in present)
-    head = (f'<h1>{_e(meta["nombre"])}</h1><div class="sub">Tipo: <b>{_e(meta["tipo"])}</b> &middot; Fecha: {_e(meta.get("fecha") or "-")} '
+
+def report_head(p: dict[str, Any]) -> str:
+    meta = p["meta"]
+    return (f'<h1>{_e(meta["nombre"])}</h1><div class="sub">Tipo: <b>{_e(meta["tipo"])}</b> &middot; Fecha: {_e(meta.get("fecha") or "-")} '
             f'&middot; Version: {_e(meta.get("version", "1.0"))} &middot; Informe generado automaticamente</div>')
+
+
+def html_report(p: dict[str, Any]) -> str:
+    meta = p["meta"]
+    sections = report_sections(p)
+    short = dict(SECTIONS)
+    nav = "".join(f'<a href="#{i}">{_e(short.get(i, t))}</a>' for i, t, _ in sections)
+    body = "".join(f'<h2 id="{i}">{_e(t)}</h2>{b}' for i, t, b in sections)
     return (f'<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">'
             f'<title>{_e(meta["nombre"])}</title><style>{CSS}</style></head><body><nav><h2>Contenido</h2>{nav}</nav>'
-            f'<main>{head}{"".join(parts)}</main></body></html>')
+            f'<main>{report_head(p)}{body}</main></body></html>')

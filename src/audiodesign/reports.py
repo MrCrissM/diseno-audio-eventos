@@ -200,11 +200,13 @@ def write_all(p: dict[str, Any], outdir: str | Path) -> list[Path]:
         "lista_cables.md": cabling.cable_list_md(p) + "\n",
         "bom.csv": cabling.bom_csv(p),
         "informe.html": html_report.html_report(p),
-        "dashboard.html": dashboard.dashboard_html(p),
     }
     written = []
     for name, content in files.items():
         path = out / name
         path.write_text(content, encoding="utf-8")
         written.append(path)
+    path = out / "dashboard.html"
+    path.write_text(dashboard.dashboard_html(p, tour3d=True, media=dashboard.detect_media(out)), encoding="utf-8")
+    written.append(path)
     return written

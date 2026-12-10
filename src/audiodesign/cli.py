@@ -45,7 +45,7 @@ def _cmd_dashboard(args: argparse.Namespace) -> int:
     out = Path(args.salida)
     out.mkdir(parents=True, exist_ok=True)
     path = out / "dashboard.html"
-    path.write_text(dashboard.dashboard_html(load_project(args.proyecto)), encoding="utf-8")
+    path.write_text(dashboard.dashboard_html(load_project(args.proyecto), tour3d=not args.sin_3d, media=dashboard.detect_media(out)), encoding="utf-8")
     print(f"Generado: {path}")
     if args.abrir:
         import webbrowser
@@ -59,7 +59,7 @@ def _cmd_publicar(args: argparse.Namespace) -> int:
 
     proj = load_project(args.proyecto)
     source = Path(args.origen) if args.origen else Path(args.proyecto).resolve().parent
-    files = site.build_site(proj, args.salida, source, with_mp4=not args.sin_mp4)
+    files = site.build_site(proj, args.salida, source, with_mp4=not args.sin_mp4, tour3d=not args.sin_3d)
     total = sum(p.stat().st_size for p in files)
     for path in files:
         print(f"Generado: {path}")
@@ -210,13 +210,15 @@ def build_parser() -> argparse.ArgumentParser:
     s.add_argument("proyecto")
     s.add_argument("-o", "--salida", default="salida")
     s.add_argument("--abrir", action="store_true", help="abrir en el navegador")
+    s.add_argument("--sin-3d", action="store_true", help="no incluir el recorrido 3D (no requiere Node.js; el archivo pesa mucho menos)")
     s.set_defaults(fn=_cmd_dashboard)
 
     s = sub.add_parser("publicar", help="generar un sitio estatico (index.html) para publicar online gratis")
     s.add_argument("proyecto")
     s.add_argument("-o", "--salida", default="docs_site", help="carpeta del sitio (por defecto docs_site)")
-    s.add_argument("--origen", help="carpeta con video*.html y video*.mp4 ya generados (por defecto, la del proyecto)")
+    s.add_argument("--origen", help="carpeta con video.mp4 y video_3d.mp4 ya generados (por defecto, la del proyecto)")
     s.add_argument("--sin-mp4", action="store_true", help="no incluir los MP4 (el sitio pesa mucho menos)")
+    s.add_argument("--sin-3d", action="store_true", help="no incluir el recorrido 3D interactivo (no requiere Node.js)")
     s.set_defaults(fn=_cmd_publicar)
 
     s = sub.add_parser("video", help="video explicativo del proyecto (MP4); requiere Node, ffmpeg y tools/video")

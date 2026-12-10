@@ -1,20 +1,14 @@
-# Prueba de extremo a extremo del dashboard
+# Pruebas del dashboard en un navegador real
 
-Ejecuta el JavaScript real de `dashboard.html` sobre un DOM simulado (jsdom): navegacion, filtros, orden, zoom, ficha de cajas y modo oscuro.
+`dashboard_e2e.mjs` abre `dashboard.html` en Chromium (Playwright, el de `tools/video`) con WebGL y comprueba: navegacion por todas las vistas, filtros y busqueda, pestanas de tablas y descarga CSV, planta y ficha de las cajas, el visor 3D (dibujo, vistas, clic sobre un equipo, recorrido guiado, barra de tiempo, capas), el informe completo y su indice, la busqueda global, el modo oscuro, la impresion y la version movil (menu desplegable y sin desplazamiento horizontal).
 
 ```bash
+cd tools/video && npm install          # una sola vez: playwright-core, three y esbuild
+cd ../..
 python -m audiodesign dashboard proyectos/amplificacion_rukakura/amplificacion_rukakura.json -o salida
-npm install jsdom          # en cualquier carpeta; no es dependencia del proyecto
-node tests/js/dashboard_e2e.js salida/dashboard.html
+node tests/js/dashboard_e2e.mjs salida/dashboard.html
 ```
 
-Los textos esperados (26 canales, 10 cajas, EON510) corresponden a `proyectos/amplificacion_rukakura/amplificacion_rukakura.json`.
+`pytest` lo ejecuta solo (`tests/test_dashboard_browser.py`) cuando `tools/video/node_modules` existe; si no, esas pruebas se omiten.
 
-## Humo sobre cualquier proyecto
-
-`dashboard_smoke.js` abre uno o varios dashboards, recorre todas las vistas y falla si hay errores de JavaScript. Sirve para proyectos sin geometria del local (sin planta), como las plantillas:
-
-```bash
-python -m audiodesign dashboard templates/conferencia.json -o salida_conf
-node tests/js/dashboard_smoke.js salida/dashboard.html salida_conf/dashboard.html
-```
+Los textos esperados (26 canales, 10 cajas, EON510) corresponden a `proyectos/amplificacion_rukakura/amplificacion_rukakura.json`. Para otro proyecto, `tests/test_dashboard_browser.py::test_templates_without_room_geometry_load_without_errors` comprueba que una plantilla sin medidas del local (sin planta ni recorrido 3D) abre sin errores de JavaScript.

@@ -91,9 +91,30 @@ Ejemplo completo: `proyectos/amplificacion_rukakura/amplificacion_rukakura.json`
 python -m audiodesign dashboard proyectos/amplificacion_rukakura/amplificacion_rukakura.json -o proyectos/amplificacion_rukakura --abrir
 ```
 
-Genera `dashboard.html` (tambien lo incluye `report`): un solo archivo, sin internet ni instalacion. Menu lateral con resumen (capacidad de salidas, IEM, AES50 y consola), hallazgos con filtro por nivel y busqueda, planta del local, diagrama de bloques, conexionado, red, electrica, stage plot, tablas ordenables y con buscador (inputs, patch, altavoces, retardos, cables, BOM), estado de los datos de cada equipo y pendientes. Los diagramas se pueden acercar con la rueda, mover arrastrando y ajustar a la pantalla; en la planta, un clic sobre una caja muestra su ficha. Incluye modo oscuro e impresion.
+Genera `dashboard.html` (tambien lo incluye `report`): **un solo archivo, sin internet ni instalacion, con todo el proyecto dentro**. Menu lateral agrupado, buscador global (`Ctrl K` o `/`: canales, altavoces, hallazgos y vistas), modo claro y oscuro (sigue al sistema), y se adapta al movil (menu desplegable, gestos de zoom en los planos).
 
-El JavaScript vive en `src/audiodesign/assets/dashboard.js`. `tests/js/dashboard_e2e.js` lo ejecuta sobre un DOM simulado (ver `tests/js/README.md`).
+| Vista | Que contiene |
+|---|---|
+| Resumen | estado del diseno (errores y avisos), capacidad de salidas, IEM, AES50 y consola como medidores, lo mas importante y las cifras del sistema |
+| **Recorrido 3D** | la sala en 3D dentro del propio dashboard (ver abajo) |
+| Hallazgos, Pendientes | filtro por nivel y busqueda |
+| Planta, Escenario (detalle), Stage plot, Diagrama de bloques, Conexionado, Red, Electrica | diagramas con zoom, desplazamiento y gestos tactiles; en la planta, un clic en una caja muestra su ficha y el boton **Ver en 3D** la enseña en el visor |
+| Tablas | input list, patch, altavoces, retardos, cables y BOM en pestanas, con buscador, orden por columna y **descarga en CSV** de lo filtrado |
+| Equipos | estado de los datos de cada equipo (verificado / a verificar / orientativo) con su fuente |
+| **Informe completo** | el informe entero (resumen, hallazgos, planos, tablas, BOM, estado de los datos y pendientes) como documento, con indice lateral; **Imprimir** lo guarda como PDF |
+| Videos y descargas | los MP4 narrados y los archivos (informe, stage plot, BOM) si estan junto al dashboard |
+
+### Recorrido 3D interactivo
+
+Se abre con la primera visita a la vista (no consume nada antes). Funciona con raton, tacto y teclado:
+
+- **Explorar**: arrastrar para girar, rueda o pellizco para acercar, clic derecho para desplazar. Clic (o toque) sobre un altavoz, la consola, el escenario, las UPS, etc. abre su ficha con los datos del proyecto y su estado de verificacion; **Centrar la camara** y **Ver en la planta** llevan al equipo.
+- **Vistas** predefinidas (aerea, escenario, musicos, pulpito, consola FOH, red...), lista de **equipos** y **capas** (etiquetas, publico, paredes, cables THRU, enlace de red).
+- **Recorrido guiado**: reproduce la camara con subtitulos por capitulos; se puede saltar de capitulo, mover la barra de tiempo, soltar la camara en cualquier momento (**Volver a la camara guiada**) y activar **Leer en voz alta** (voz del navegador).
+
+Necesita Node.js y `tools/video` instalado (`npm install`) para empaquetar three.js al generar el dashboard; sin ellos el dashboard se genera igual, sin esa vista. `--sin-3d` lo omite a proposito (el archivo pasa de ~0,9 MB a ~0,3 MB). Si el navegador no tiene WebGL, la vista lo explica y el resto sigue funcionando.
+
+El JavaScript vive en `src/audiodesign/assets/` (`dashboard.js`, `tour3d.js` y `world3d.js`, la escena que comparten el visor y el video). La prueba en navegador real (Chromium con WebGL) es `tests/js/dashboard_e2e.mjs`; ver `tests/js/README.md`.
 
 ## Video explicativo (con narración)
 
@@ -150,11 +171,11 @@ Todo sale de los datos del proyecto: la sala (`recinto.ancho_m`, `fondo_m`), el 
 
 ```bash
 cd src
-python -m audiodesign publicar ../proyectos/amplificacion_rukakura/amplificacion_rukakura.json -o ../docs_site            # con los MP4 (~55 MB)
-python -m audiodesign publicar ../proyectos/amplificacion_rukakura/amplificacion_rukakura.json -o ../docs_site --sin-mp4  # solo HTML (~1 MB)
+python -m audiodesign publicar ../proyectos/amplificacion_rukakura/amplificacion_rukakura.json -o ../docs_site            # dashboard + MP4 (~55 MB)
+python -m audiodesign publicar ../proyectos/amplificacion_rukakura/amplificacion_rukakura.json -o ../docs_site --sin-mp4  # solo el dashboard (~1,5 MB)
 ```
 
-Genera `docs_site/` con `index.html` (portada con enlaces y reproductores), `dashboard.html`, `informe.html`, `video.html`, `video_3d.html`, el stage plot, el BOM y los MP4 si ya existen (el comando no los renderiza: usa `video` antes). Todo es estatico, sin servidor ni cuenta de pago. Al cambiar el JSON, vuelve a ejecutar el comando.
+Genera `docs_site/` con `index.html` (**el dashboard completo es la portada**: informe, recorrido 3D interactivo, planos y tablas), `informe.html` (documento independiente), el stage plot, el BOM y los MP4 si ya existen (el comando no los renderiza: usa `video` antes). `dashboard.html` queda como redireccion para los enlaces antiguos. Con `--sin-3d` no se incluye el recorrido 3D (no necesita Node.js). Todo es estatico, sin servidor ni cuenta de pago. Al cambiar el JSON, vuelve a ejecutar el comando.
 
 Pasos, una sola vez:
 1. Crear un repositorio **publico** en GitHub (los privados no tienen Pages en el plan gratuito) y subir el proyecto: `git init`, `git add .`, `git commit`, `git remote add origin ...`, `git push -u origin main`.
@@ -164,7 +185,7 @@ Pasos, una sola vez:
 Limites gratuitos: sitio de hasta 1 GB, unos 100 GB de trafico al mes, archivos de hasta 100 MB en git. Es publico para cualquiera con el enlace: no subas datos confidenciales (nombres de clientes, precios, ubicaciones). Si necesitas privacidad, una alternativa gratuita es Cloudflare Pages con Cloudflare Access.
 
 ## Salidas de `report`
-- **`dashboard.html`**: vista interactiva (ver arriba).
+- **`dashboard.html`**: todo el proyecto en una vista interactiva, con informe completo y recorrido 3D (ver arriba).
 - `video.html` / `video.mp4` (+ `narracion.wav`, `guion_narracion.txt`): solo con el comando `video` (ver arriba).
 - `video_3d.html` / `video_3d.mp4` (+ `narracion_3d.wav`, `guion_narracion_3d.txt`): con `video --3d`.
 - **`informe.html`**: informe completo en un solo archivo, sin internet ni JavaScript (se abre con doble clic): resumen, hallazgos, planta del local, diagrama de bloques, conexionado de senal, red, electrica, stage plot, retardos, tablas, BOM, estado de los datos de cada equipo y pendientes. Los diagramas se dibujan como SVG propio.
@@ -181,7 +202,8 @@ Limites gratuitos: sitio de hasta 1 GB, unos 100 GB de trafico al mes, archivos 
 - `src/audiodesign/catalog.py`: catalogo (carga, busqueda, validacion, referencias, importacion).
 - `src/audiodesign/cabling.py`: conexiones, diagramas de cableado y BOM.
 - `src/audiodesign/reports.py`: generacion de documentos.
-- `src/audiodesign/video3d.py`, `video3d_script.py`, `assets/scene3d.js`: recorrido 3D.
+- `src/audiodesign/video3d.py`, `video3d_script.py`: guion y camara del recorrido 3D; `assets/world3d.js` (escena compartida), `scene3d.js` (video) y `tour3d.js` (visor interactivo del dashboard).
+- `src/audiodesign/dashboard.py`, `html_report.py`, `site.py`: dashboard, informe (por secciones reutilizables) y sitio publicable.
 - `src/audiodesign/narration.py` y `tools/tts/`: narracion local (voces de Windows y Kokoro).
 - `docs/buenas_practicas.md`: base de conocimiento.
 - `ejemplo_salida_concierto/`: ejemplo generado.
@@ -191,3 +213,4 @@ Limites gratuitos: sitio de hasta 1 GB, unos 100 GB de trafico al mes, archivos 
 pip install pytest
 python -m pytest
 ```
+Las pruebas en navegador (`tests/test_dashboard_browser.py`) usan el Chromium de `tools/video` y se omiten si no esta instalado.

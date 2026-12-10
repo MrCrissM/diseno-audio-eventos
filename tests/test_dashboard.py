@@ -10,8 +10,11 @@ import pytest
 from audiodesign import dashboard, diagrams, reports
 from audiodesign.model import load_project
 
+from audiodesign import video3d
+
 ROOT = Path(__file__).resolve().parents[1]
 JS = ROOT / "src" / "audiodesign" / "assets" / "dashboard.js"
+HAVE_3D = bool(shutil.which("node")) and (video3d.TOOLS / "node_modules" / "three").exists() and (video3d.TOOLS / "node_modules" / "esbuild").exists()
 
 
 @pytest.fixture
@@ -39,7 +42,7 @@ def test_dashboard_is_self_contained(event):
 def test_dashboard_has_all_views_and_data(event):
     page = dashboard.dashboard_html(event)
     data = _data(page)
-    assert list(data["titles"]) == ["resumen", "hallazgos", "planta", "detalle", "bloques", "senal", "red", "potencia", "escenario", "tablas", "equipos", "pendientes"]
+    assert list(data["titles"]) == ["resumen", "hallazgos", "pendientes", "planta", "detalle", "escenario", "bloques", "senal", "red", "potencia", "tablas", "equipos", "informe"]
     for key in ("v-planta", "v-detalle", "v-bloques", "v-senal", "v-red", "v-potencia", "v-escenario"):
         assert f'id="{key}"' in page
     assert len(data["tables"]["inputs"]["rows"]) == 26
@@ -79,7 +82,7 @@ def test_capacity_panel_reflects_overflow(event):
 def test_dashboard_for_template_without_geometry(concert):
     page = dashboard.dashboard_html(concert)
     assert "recinto.ancho_m" in page and 'id="v-planta"' not in page
-    assert "pendientes" not in _data(page)["titles"]
+    assert "pendientes" not in _data(page)["titles"] and "recorrido" not in _data(page)["titles"]
 
 
 def test_write_all_and_cli_generate_dashboard(tmp_path, event):
@@ -88,6 +91,8 @@ def test_write_all_and_cli_generate_dashboard(tmp_path, event):
     out = tmp_path / "solo"
     assert main(["dashboard", str(ROOT / "proyectos" / "amplificacion_rukakura" / "amplificacion_rukakura.json"), "-o", str(out)]) == 0
     assert (out / "dashboard.html").stat().st_size > 50_000
+    assert main(["dashboard", str(ROOT / "proyectos" / "amplificacion_rukakura" / "amplificacion_rukakura.json"), "-o", str(out), "--sin-3d"]) == 0
+    assert 'id="data3d"' not in (out / "dashboard.html").read_text(encoding="utf-8")
 
 
 @pytest.mark.skipif(shutil.which("node") is None, reason="node no disponible")
@@ -118,3 +123,76 @@ def test_every_id_in_the_dashboard_is_unique(event):
     ids = re.findall(r'\sid="([^"]+)"', page)
     dup = sorted({i for i in ids if ids.count(i) > 1})
     assert not dup, dup
+
+
+# ---- informe integrado, recorrido 3D, videos y funciones puras --------------------------------------------------------------------
+
+def test_the_full_report_is_inside_the_dashboard(event):
+    page = dashboard.dashboard_html(event)
+    for sid in ("resumen", "hallazgos", "planta", "senal", "red", "escenario", "retardos", "inputs", "patch", "cables", "bom", "catalogo", "pendientes"):
+        assert f'<h2 id="doc-{sid}">' in page, sid
+    assert page.count('class="docwrap"') == 1 and 'data-doc="doc-bom"' in page
+
+
+def test_report_sections_are_reusable_and_prefix_their_ids(event):
+    from audiodesign import html_report
+    plain = html_report.report_sections(event)
+    prefixed = html_report.report_sections(event, idp="x-", uid="u")
+    assert [i for i, _, _ in plain][0] == "resumen" and [i for i, _, _ in prefixed][0] == "x-resumen"
+    assert 'id="arr' in "".join(b for _, _, b in plain) and 'id="arr"' not in "".join(b for _, _, b in prefixed)
+
+
+def test_media_and_downloads_view(event, tmp_path):
+    (tmp_path / "video.mp4").write_bytes(b"x")
+    (tmp_path / "bom.csv").write_text("a", encoding="utf-8")
+    media = dashboard.detect_media(tmp_path)
+    assert [m["file"] for m in media] == ["video.mp4", "bom.csv"]
+    page = dashboard.dashboard_html(event, media=media)
+    assert 'src="video.mp4"' in page and 'href="bom.csv"' in page and "archivos" in _data(page)["titles"]
+    assert "archivos" not in _data(dashboard.dashboard_html(event))["titles"]
+
+
+def test_tour_payload_describes_every_object_in_the_scene(event):
+    payload = dashboard._tour_payload(event)
+    info = payload["info"]
+    assert {s["id"] for s in event["altavoces"]} <= set(info)
+    assert {"foh", "stagebox", "escenario", "pulpito", "musicos", "audiencia", "ups"} <= set(info)
+    assert info["EXT-L"]["estado"] == "verificado" and ["Potencia continua", "280 W"] in info["EXT-L"]["filas"]
+    assert all(v["key"] in payload["shots"] for v in payload["views"]) and payload["script"][0]["say"]
+    assert sum(len(s["captions"]) for s in payload["scenes"]) == len(payload["script"])
+
+
+def test_tour_assets_are_skipped_when_the_room_has_no_dimensions(concert):
+    assert dashboard.tour3d_assets(concert) is None
+
+
+@pytest.mark.skipif(not HAVE_3D, reason="faltan node, three o esbuild en tools/video")
+def test_dashboard_embeds_the_3d_viewer_without_external_resources(event):
+    page = dashboard.dashboard_html(event, tour3d=True)
+    assert "recorrido" in _data(page)["titles"] and _data(page)["has3d"] is True
+    assert not re.search(r"<script[^>]+src=|<link[^>]+href=|@import|https://cdn", page)
+    assert page.count("<script") == 4 and 'id="tour3d"' in page and "AudioTour" in page
+    ids = re.findall(r'\sid="([^"]+)"', page)
+    assert len(ids) == len(set(ids))
+    assert len(page) > 400_000
+
+
+@pytest.mark.skipif(shutil.which("node") is None, reason="node no disponible")
+def test_js_csv_and_global_search_in_node():
+    script = f"""
+const d=require({json.dumps(str(JS))});
+const D={{titles:{{resumen:'Resumen',tablas:'Tablas'}},findings:[{{level:'AVISO',area:'retardo',message:'EXT-L necesita 112 ms'}},{{level:'OK',area:'x',message:'EXT-L bien'}}],
+ tables:{{inputs:{{head:['CH','Fuente'],rows:[[1,'Voz SM58'],[2,'Bajo']]}},patch:{{head:[],rows:[]}}}}}};
+console.log(JSON.stringify({{csv:d.toCsv(['a','b'],[[1,'x,y'],[2,'di "z"']]),
+  r:d.searchAll(D,'sm58').map(x=>[x.kind,x.view,x.tab]),f:d.searchAll(D,'ext-l').map(x=>x.kind),v:d.searchAll(D,'tabl').map(x=>x.kind),none:d.searchAll(D,'')}}));"""
+    res = subprocess.run(["node", "-e", script], capture_output=True, text=True, timeout=30, encoding="utf-8")
+    assert res.returncode == 0, res.stderr
+    out = json.loads(res.stdout)
+    assert out["csv"] == 'a,b\r\n1,"x,y"\r\n2,"di ""z"""'
+    assert out["r"] == [["Input list", "tablas", "t-inputs"]] and out["f"] == ["Hallazgo"] and out["v"] == ["Vista"] and out["none"] == []
+
+
+def test_dashboard_tables_have_a_download_and_search_for_each_tab(event):
+    page = dashboard.dashboard_html(event)
+    for tid, _, name in dashboard.TABLE_TABS:
+        assert f'data-csv="{tid}" data-name="{name}"' in page and f'data-tab="{tid}"' in page

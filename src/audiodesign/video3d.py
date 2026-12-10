@@ -175,15 +175,15 @@ def page3d(p: dict[str, Any], story: dict[str, Any] | None = None, bundle: str |
             f'<script type="application/json" id="data">{data}</script><script>{code.replace("</script", "<\\/script")}</script></body></html>')
 
 
-def build_bundle(force: bool = False, log: Callable[[str], None] = print) -> Path:
-    """Empaqueta scene3d.js con three.js en tools/video/dist (solo si cambio el codigo)."""
+def build_bundle(force: bool = False, log: Callable[[str], None] = print, entry: str = "scene3d.js", name: str = "scene3d.bundle.js") -> Path:
+    """Empaqueta un punto de entrada de assets/ con three.js en tools/video/dist (solo si cambio algun .js)."""
     node = shutil.which("node")
     if not node:
         raise Video3DError("No se encontro Node.js (node).")
     if not (TOOLS / "node_modules" / "three").exists() or not (TOOLS / "node_modules" / "esbuild").exists():
         raise Video3DError(f"Faltan three o esbuild. Ejecuta:  cd {TOOLS}  &&  npm install")
-    out = TOOLS / "dist" / "scene3d.bundle.js"
-    cmd = [node, str(TOOLS / "bundle.mjs"), "--entry", str(ASSETS / "scene3d.js"), "--out", str(out)] + (["--force", "1"] if force else [])
+    out = TOOLS / "dist" / name
+    cmd = [node, str(TOOLS / "bundle.mjs"), "--entry", str(ASSETS / entry), "--out", str(out)] + (["--force", "1"] if force else [])
     res = subprocess.run(cmd, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=str(TOOLS))
     if res.returncode != 0:
         raise Video3DError(f"No se pudo empaquetar la escena 3D: {(res.stderr or res.stdout).strip()[-300:]}")

@@ -1,5 +1,5 @@
 import * as esbuild from "esbuild";
-import { writeFileSync, mkdirSync, statSync, existsSync } from "node:fs";
+import { writeFileSync, mkdirSync, statSync, existsSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 
@@ -11,7 +11,9 @@ const entry = path.resolve(args.entry);
 const out = path.resolve(args.out);
 mkdirSync(path.dirname(out), { recursive: true });
 
-if (existsSync(out) && statSync(out).mtimeMs > statSync(entry).mtimeMs && !args.force) {
+const srcDir = path.dirname(entry);
+const newest = Math.max(...readdirSync(srcDir).filter((f) => f.endsWith(".js")).map((f) => statSync(path.join(srcDir, f)).mtimeMs));
+if (existsSync(out) && statSync(out).mtimeMs > newest && !args.force) {
   console.log(`bundle al dia: ${out} (${(statSync(out).size / 1024).toFixed(0)} KB)`);
 } else {
   const r = await esbuild.build({
