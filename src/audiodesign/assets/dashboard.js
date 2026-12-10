@@ -358,7 +358,7 @@ if(typeof document!=="undefined"){(function(){
   function editObject(key){
     var row=T.speakers.rows.map(function(r){return r[0]}).indexOf(key);
     if(row>=0){openSpeaker(row);return}
-    var panel={foh:"pj-posiciones",pulpito:"pj-posiciones",escenario:"pj-posiciones",musicos:"pj-posiciones",audiencia:"pj-local",stagebox:"pj-equipos"}[key];
+    var panel={foh:"pj-posiciones",compact:"pj-posiciones",pulpito:"pj-posiciones",escenario:"pj-posiciones",musicos:"pj-posiciones",audiencia:"pj-local",stagebox:"pj-equipos"}[key];
     if(!panel){toast("Este elemento no se edita desde aquí: se define con el modelo del catálogo.");return}
     show("proyecto");setTimeout(function(){var p=document.getElementById(panel);if(p){p.scrollIntoView({behavior:"smooth",block:"start"});p.classList.add("flash");setTimeout(function(){p.classList.remove("flash")},1600)}},60);
   }

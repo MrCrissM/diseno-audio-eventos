@@ -35,6 +35,34 @@ def save_project(data: dict[str, Any], path: str | Path) -> None:
     Path(path).write_text(json.dumps(data, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
 
+def ceiling(r: dict[str, Any]) -> tuple[float, float] | None:
+    """Altura del techo (centro, extremos del frente y del fondo): el techo cae en pendiente desde el centro hacia el escenario y hacia el fondo.
+    Si solo hay una altura (`altura_m`) el techo es plano."""
+    c, e, flat = r.get("altura_centro_m"), r.get("altura_extremos_m"), r.get("altura_m")
+    if c is None and e is None:
+        return (float(flat), float(flat)) if flat else None
+    c = c if c is not None else (flat if flat else e)
+    e = e if e is not None else c
+    return float(c), float(e)
+
+
+def height_at(r: dict[str, Any], y: float) -> float | None:
+    """Altura del techo a `y` metros de la pared del escenario."""
+    ce, d = ceiling(r), r.get("fondo_m")
+    if not ce or not d:
+        return None
+    t = 1 - abs(float(y) - d / 2) / (d / 2)
+    return ce[1] + (ce[0] - ce[1]) * max(0.0, min(1.0, t))
+
+
+def room_volume(r: dict[str, Any]) -> float | None:
+    """Volumen aproximado del local: ancho x fondo x altura media del techo en pendiente."""
+    ce = ceiling(r)
+    if not ce or not r.get("ancho_m") or not r.get("fondo_m"):
+        return None
+    return float(r["ancho_m"]) * float(r["fondo_m"]) * (ce[0] + ce[1]) / 2
+
+
 def validate(data: dict[str, Any]) -> list[str]:
     errors: list[str] = []
     meta = data.get("meta", {})
@@ -46,6 +74,13 @@ def validate(data: dict[str, Any]) -> list[str]:
     if "recinto" not in data:
         errors.append("falta la seccion 'recinto'")
 
+    r = data.get("recinto") or {}
+    c, e = r.get("altura_centro_m"), r.get("altura_extremos_m")
+    for key in ("altura_centro_m", "altura_extremos_m", "pulpito_ancho_m", "pulpito_fondo_m"):
+        if key in r and (not isinstance(r[key], (int, float)) or isinstance(r[key], bool) or r[key] <= 0):
+            errors.append(f"recinto.{key} debe ser numerico > 0")
+    if isinstance(c, (int, float)) and isinstance(e, (int, float)) and e > c:
+        errors.append("recinto.altura_extremos_m no puede ser mayor que altura_centro_m (el techo cae desde el centro hacia el frente y el fondo)")
     ids: set[str] = set()
     for sp in data.get("altavoces", []):
         sid = sp.get("id")

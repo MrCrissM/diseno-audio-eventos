@@ -161,8 +161,8 @@ def test_new_channel_takes_the_next_number_and_a_catalog_microphone(session):
 
 
 def test_new_speaker_and_pending_items(session):
-    session.apply([{"op": "insert", "path": ["altavoces"], "value": {"id": "FILL-1", "ref": "jbl-eon612", "rol": "front_fill", "pos_m": [35, 8]}}])
-    assert raw(session)["altavoces"][-1] == {"id": "FILL-1", "ref": "jbl-eon612", "rol": "front_fill", "cantidad": 1, "pos_m": [35.0, 8.0]}
+    session.apply([{"op": "insert", "path": ["altavoces"], "value": {"id": "FILL-1", "ref": "jbl-eon612", "rol": "front_fill", "pos_m": [16, 8]}}])
+    assert raw(session)["altavoces"][-1] == {"id": "FILL-1", "ref": "jbl-eon612", "rol": "front_fill", "cantidad": 1, "pos_m": [16.0, 8.0]}
     with pytest.raises(EditError, match="potencia_rms_w"):
         session.apply([{"op": "insert", "path": ["altavoces"], "value": {"id": "X-1", "rol": "main"}}])
     n = len(raw(session)["pendientes"])
@@ -238,7 +238,7 @@ def test_edit_page_has_the_editor_and_the_public_page_does_not(session):
 def test_edit_tables_carry_the_source_of_every_row(session):
     t = dashboard._tables(session.load(), edit=True)
     assert [s["i"] for s in t["inputs"]["src"]] == list(range(26)) and t["speakers"]["src"][0]["s"]["ref"] == "jbl-eon615"
-    assert t["speakers"]["rows"][0][8] == "30.6" and len(t["speakers"]["head"]) == len(t["speakers"]["rows"][0]) == 10
+    assert t["speakers"]["rows"][0][8] == "11.6" and len(t["speakers"]["head"]) == len(t["speakers"]["rows"][0]) == 10
     assert all("src" not in v for v in dashboard._tables(session.load()).values())
 
 
@@ -570,3 +570,76 @@ def test_batches_sent_from_the_web_are_applied_in_order_and_bad_ones_set_aside(t
 def test_the_apply_workflow_only_runs_for_the_repository_owner():
     flow = (ROOT / ".github" / "workflows" / "ediciones.yml").read_text(encoding="utf-8")
     assert "github.actor == github.repository_owner" in flow and '".ediciones/*.json"' in flow and "python -m audiodesign aplicar" in flow
+
+
+# ---- medidas del local: techo en pendiente, pulpito, musicos y X32 Compact ---------------------------------------------------------
+
+def test_venue_geometry_in_the_project_file(session):
+    r = raw(session)["recinto"]
+    assert (r["ancho_m"], r["fondo_m"]) == (32, 18) and (r["altura_centro_m"], r["altura_extremos_m"]) == (15, 5)
+    assert (r["pulpito_ancho_m"], r["pulpito_fondo_m"]) == (3, 2) and r["foh_a_pulpito_m"] == 15
+    foh, pul, cmp_, z = r["foh_m"], r["pulpito_m"], r["compact_m"], r["zona_musicos"]
+    assert foh[0] == pul[0] == r["escenario"]["x_m"] + r["escenario"]["ancho_m"] / 2 and foh[1] - pul[1] == 15
+    assert cmp_[0] > foh[0] and cmp_[1] > foh[1] and ((cmp_[0] - foh[0]) ** 2 + (cmp_[1] - foh[1]) ** 2) ** 0.5 == pytest.approx(2, abs=0.1)
+    assert z["x_m"] + z["ancho_m"] < pul[0] - r["pulpito_ancho_m"] / 2
+
+
+def test_ceiling_profile_slopes_from_the_center_to_both_ends():
+    from audiodesign import model
+    r = {"ancho_m": 32, "fondo_m": 18, "altura_centro_m": 15, "altura_extremos_m": 5}
+    assert model.ceiling(r) == (15, 5) and model.height_at(r, 0) == 5 and model.height_at(r, 18) == 5 and model.height_at(r, 9) == 15
+    assert model.height_at(r, 4.5) == pytest.approx(10) and model.room_volume(r) == pytest.approx(32 * 18 * 10)
+    assert model.ceiling({"altura_m": 6}) == (6, 6) and model.ceiling({}) is None
+
+
+def test_ceiling_and_sizes_are_validated_and_editable(session):
+    session.apply([set_(["recinto", "altura_centro_m"], 14), set_(["recinto", "pulpito_ancho_m"], 3.5), set_(["recinto", "compact_m"], [18, 17.5])])
+    r = raw(session)["recinto"]
+    assert r["altura_centro_m"] == 14 and r["pulpito_ancho_m"] == 3.5 and r["compact_m"] == [18, 17.5]
+    with pytest.raises(EditError, match="altura_extremos_m"):
+        session.apply([set_(["recinto", "altura_extremos_m"], 20)])
+    with pytest.raises(EditError):
+        session.apply([set_(["recinto", "compact_m"], [1])])
+
+
+def test_room_rules_report_ceiling_distances_and_misplaced_items(session):
+    from audiodesign import rules
+    by = lambda area, p=None: [f for f in rules.analyze(p or session.load()) if f.area == area]
+    assert "15 m en el centro y 5 m en los extremos" in by("techo")[0].message and "5760 m3" in by("techo")[0].message
+    assert "2.0 m" in by("X32 Compact")[0].message and "1.0 m" in by("posiciones")[0].message and by("posiciones")[0].level == "OK"
+    assert by("audiencia")[0].level == "AVISO" and "2.8 personas por m2" in by("audiencia")[0].message
+    p = session.load()
+    p["recinto"]["compact_m"] = [40, 5]
+    p["recinto"]["zona_musicos"]["ancho_m"] = 9
+    msgs = {f.message for f in rules.analyze(p) if f.area == "posiciones"}
+    assert any("X32 Compact" in m and "fuera del local" in m for m in msgs) and any("se solapa con el pulpito" in m for m in msgs)
+
+
+def test_plan_draws_the_pulpit_to_scale_the_compact_and_the_ceiling_note(session):
+    svg = diagrams.floor_plan_svg(session.load(), uid="t")
+    assert 'data-k="compact"' in svg and "X32 Compact (transmision)" in svg and 'data-k="pulpito"' in svg
+    assert "Altura del techo: 15 m al centro y 5 m en los extremos" in svg
+    m = re.search(r'class="pulpit"[^>]*width="([\d.]+)" height="([\d.]+)"', svg)
+    scale = float(re.search(r'data-scale="([\d.]+)"', svg).group(1))
+    assert scale == 24 and (float(m.group(1)), float(m.group(2))) == (3 * scale, 2 * scale)
+    assert "(3 x 2 m)" in diagrams.stage_detail_svg(session.load(), uid="t")
+
+
+def test_every_module_reflects_the_new_geometry(session):
+    from audiodesign import cabling, html_report, reports, video3d
+    p = session.load()
+    page = dashboard.dashboard_html(p, tour3d=False)
+    assert "32 x 18 m" in page and "15 m al centro, 5 m en los extremos" in page
+    geo = video3d.build_geometry(p)
+    assert geo["sala"]["alto"] == 15 and geo["sala"]["alto_extremos"] == 5 and geo["compact"] == [17.4, 17.9]
+    info = dashboard._tour_info(p, geo)
+    assert "compact" in info and "2 m" in info["compact"]["filas"][1][1] and info["pulpito"]["filas"][0] == ["Medidas", "3 x 2 m (ancho x fondo)"]
+    assert any("15 m del p" in c["text"] for c in video3d.build_story3d(p)["script"])
+    assert any("junto a la entrada central" in c["text"] for c in video3d.build_story3d(p)["script"])
+    assert any("techo que sube de 5 m en los bordes a 15 m" in c["text"] for c in video3d.build_story3d(p)["script"])
+    md = reports.report_md(p)
+    assert "## Medidas y ubicaciones del local" in md and "| Local | 32 x 18 m (aproximado) |" in md and "15 m en el centro, bajando hasta 5 m" in md
+    assert "| Pulpito | x = 16 m, y = 1.5 m, 3 x 2 m |" in md and "X32 Compact (transmision) | x = 17.4 m, y = 17.9 m, a 2.0 m de la FOH" in md
+    assert "Medida y ubicacion" in html_report.html_report(p) and "bajando hasta 5 m" in html_report.html_report(p)
+    assert any(c["destino"].startswith("X32 Compact") and c["longitud_m"] >= 2 for c in cabling.connections(p))
+

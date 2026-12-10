@@ -12,7 +12,7 @@ import html
 import shutil
 import subprocess
 
-from . import catalog, narration, rules, video, video3d_script
+from . import catalog, diagrams, model, narration, rules, video, video3d_script
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 TOOLS = video.TOOLS
@@ -57,14 +57,17 @@ def build_geometry(p: dict[str, Any]) -> dict[str, Any]:
                          "cadena": s.get("alimentado_desde"), "estado": catalog.status(item) if item else "", "spl": s.get("spl_max_db"),
                          "rms": s.get("potencia_rms_w"), "autoamp": bool(s.get("autoamplificado"))})
     groups = []
+    ceil = model.ceiling(r)
     z = r.get("zona_musicos")
     for g in __import__("audiodesign.diagrams", fromlist=["stage_groups"]).stage_groups(p):
         groups.append(g)
     return {
-        "sala": {"ancho": r["ancho_m"], "fondo": r["fondo_m"], "alto": r.get("altura_m", ROOM_HEIGHT), "alto_estimado": "altura_m" not in r},
+        "sala": {"ancho": r["ancho_m"], "fondo": r["fondo_m"], "alto": ceil[0] if ceil else ROOM_HEIGHT, "alto_extremos": ceil[1] if ceil else ROOM_HEIGHT,
+                 "alto_estimado": not ceil},
         "escenario": {"x": st.get("x_m", 0), "ancho": st.get("ancho_m", 0), "fondo": st.get("fondo_m", 0), "alto": STAGE_HEIGHT} if st else None,
         "zona_musicos": ({"x": z["x_m"], "z": z["y_m"], "ancho": z["ancho_m"], "fondo": z["fondo_m"]} if z else None),
-        "pulpito": r.get("pulpito_m"), "foh": r.get("foh_m"), "audiencia": r.get("audiencia"),
+        "pulpito": r.get("pulpito_m"), "pulpito_tam": [r["pulpito_ancho_m"], r["pulpito_fondo_m"]] if r.get("pulpito_ancho_m") and r.get("pulpito_fondo_m") else None,
+        "foh": r.get("foh_m"), "compact": r.get("compact_m"), "audiencia": r.get("audiencia"),
         "distancia_min_audiencia": r.get("distancia_min_audiencia_m", 2),
         "altavoces": speakers, "grupos": groups,
         "stageboxes": [{"nombre": p.get("stagebox", {}).get("nombre", "Stagebox")}] + [{"nombre": b.get("modelo", "")} for b in p.get("stageboxes_extra", [])],
@@ -94,6 +97,7 @@ def shot_plan(g: dict[str, Any]) -> dict[str, dict[str, Any]]:
     sf, sh = st["fondo"], STAGE_HEIGHT
     ext = [s for s in g["altavoces"] if s["rol"] == "out_fill"]
     far = max(ext, key=lambda s: abs(s["x"] - cx)) if ext else None
+    cmp_ = g.get("compact")
     mz = g["zona_musicos"]
     zx, zz = (mz["x"] + mz["ancho"] / 2, mz["z"] + mz["fondo"] / 2) if mz else (cx - 4, sf / 2)
     return {
@@ -104,9 +108,10 @@ def shot_plan(g: dict[str, Any]) -> dict[str, dict[str, Any]]:
         "cadena_izq": {"pos": [cx - 14, 8.5, sf + 13], "look": [cx - 12, 1.8, 6.0], "fov": 55, "res": [s["id"] for s in g["altavoces"] if s["x"] < cx and s["rol"] != "sub"]},
         "cadena": {"pos": [cx, 16.0, D * 0.62], "look": [cx, 1.8, 6.0], "fov": 66, "res": [s["id"] for s in g["altavoces"]]},
         "cajas_escenario": {"pos": [cx, 9.5, sf + 12.5], "look": [cx, sh + 1.2, 5.5], "fov": 50,
-                            "res": [s["id"] for s in g["altavoces"] if abs(s["x"] - cx) <= 20]},
+                            "res": [s["id"] for s in g["altavoces"] if abs(s["x"] - cx) <= diagrams.near_stage_m({"ancho_m": W})]},
         "extremos": {"pos": [cx + (far["x"] - cx) * 0.45 if far else cx, 13.0, D * 0.68], "look": [far["x"] * 0.55 + cx * 0.45 if far else cx, 1.5, 6.0], "fov": 75, "res": [s["id"] for s in ext]},
-        "foh": {"pos": [foh[0] + 3.2, 5.0, foh[1] + 4.5], "look": [foh[0], 0.9, foh[1]], "fov": 44, "res": ["foh"]},
+        "foh": {"pos": [foh[0] - 3.2, 5.0, foh[1] + 4.5], "look": [(foh[0] + (cmp_[0] if cmp_ else foh[0])) / 2, 0.9, (foh[1] + (cmp_[1] if cmp_ else foh[1])) / 2], "fov": 44,
+                "res": ["foh", "compact"] if cmp_ else ["foh"]},
         "foh_vista": {"pos": [foh[0], 4.2, foh[1] + 3.2], "look": [pul[0], sh + 1.0, pul[1]], "fov": 60, "res": ["foh", "pulpito"]},
         "red": {"pos": [foh[0] + 8, 13.0, foh[1] + 3.0], "look": [cx, 1.0, (foh[1] + sf) / 2], "fov": 58, "res": ["foh", "stagebox"]},
         "energia": {"pos": [st["x"] + st["ancho"] + 6, 8.0, sf + 9.0], "look": [st["x"] + st["ancho"] - 2, sh + 0.6, 1.2], "fov": 44, "res": ["ups"]},

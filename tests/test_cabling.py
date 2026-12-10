@@ -225,7 +225,7 @@ def test_catalog_fields_flow_into_project():
 def test_coverage_sums_all_main_cabinets_with_manufacturer_spl():
     from audiodesign import rules
     f = [x for x in rules.analyze(_event()) if x.area == "cobertura main"][0]
-    assert f.level == rules.OK and "103.0" in f.message and "4 cajas" in f.message
+    assert f.level == rules.OK and "107.4" in f.message and "4 cajas" in f.message
     p = _event()
     p["recinto"]["distancia_max_audiencia_m"] = 45
     assert [x for x in rules.analyze(p) if x.area == "cobertura main"][0].level == rules.WARN
@@ -234,7 +234,7 @@ def test_coverage_sums_all_main_cabinets_with_manufacturer_spl():
 def test_geometry_rule_reports_far_corner():
     from audiodesign import rules
     f = [x for x in rules.analyze(_event()) if x.area == "geometria"][0]
-    assert f.level == rules.OK and "46 m" in f.message and "EXT-L" in f.message
+    assert f.level == rules.OK and "24 m" in f.message and "EXT-L" in f.message
     p = _event()
     p["altavoces"] = [s for s in p["altavoces"] if s["rol"] not in ("out_fill", "side_fill", "delay")]
     assert [x for x in rules.analyze(p) if x.area == "geometria"][0].level == rules.WARN
@@ -243,9 +243,9 @@ def test_geometry_rule_reports_far_corner():
 def test_chained_fill_needs_own_output_and_delay():
     from audiodesign import rules
     findings = [f for f in rules.analyze(_event()) if f.area == "retardo en cadena"]
-    assert len(findings) == 2 and all("112 ms" in f.message for f in findings)
+    assert len(findings) == 2 and all("57 ms" in f.message for f in findings)
     delays = {r["id"]: r["delay_ms"] for r in rules.compute_delays(_event())}
-    assert delays["EXT-L"] == pytest.approx(111.9, abs=0.1)
+    assert delays["EXT-L"] == pytest.approx(56.6, abs=0.1)
     p = _event()
     for s in p["altavoces"]:
         if s["id"].startswith("EXT-"):
@@ -278,4 +278,4 @@ def test_accessories_in_bom():
 
 def test_aes50_link_uses_estimated_length():
     link = [c for c in cabling.connections(_event()) if c["origen"] == "S32" and c["destino"].startswith("X32 (FOH)") and c["vista"] == "senal"][0]
-    assert link["longitud_m"] == 25
+    assert link["longitud_m"] == 20

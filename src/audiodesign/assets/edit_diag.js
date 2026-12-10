@@ -15,8 +15,8 @@
     }
     var k=el.closest("[data-k]");if(!k||!E.geo)return null;
     var key=k.getAttribute("data-k"),g=E.geo;
-    if((key==="pulpito"||key==="foh")&&g[key]){
-      var path=["recinto",key==="foh"?"foh_m":"pulpito_m"],v0=g[key];
+    if((key==="pulpito"||key==="foh"||key==="compact")&&g[key]){
+      var path=["recinto",key==="foh"?"foh_m":key==="compact"?"compact_m":"pulpito_m"],v0=g[key];
       return {node:k,key:key,group:key==="foh"?".foh":null,ops:function(d){return [{op:"set",path:path,value:[Math.max(0,r1(v0[0]+d[0])),Math.max(0,r1(v0[1]+d[1]))]}]}};
     }
     if(key==="escenario"&&g.escenario)return {node:k,key:key,ops:function(d){return [{op:"set",path:["recinto","escenario","x_m"],value:Math.max(0,r1(g.escenario.x_m+d[0]))}]},xOnly:true};

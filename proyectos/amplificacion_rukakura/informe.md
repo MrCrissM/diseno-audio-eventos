@@ -2,12 +2,13 @@
 Tipo: **concierto** | Fecha:  | Version: 0.1
 
 ## Resumen de validacion
-OK: 16 | AVISOS: 6 | ERRORES: 0
+OK: 19 | AVISOS: 7 | ERRORES: 0
 
 ## Hallazgos
 - [AVISO] energia: sin datos de distribucion electrica
-- [AVISO] retardo en cadena: EXT-L necesita ~112 ms de retardo (35 m de los main) pero recibe la senal sin retardo de MAIN-L por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo
-- [AVISO] retardo en cadena: EXT-R necesita ~112 ms de retardo (35 m de los main) pero recibe la senal sin retardo de MAIN-R por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo
+- [AVISO] retardo en cadena: EXT-L necesita ~57 ms de retardo (16 m de los main) pero recibe la senal sin retardo de MAIN-L por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo
+- [AVISO] retardo en cadena: EXT-R necesita ~57 ms de retardo (16 m de los main) pero recibe la senal sin retardo de MAIN-R por la cadena THRU; alimentarla desde una salida propia del stagebox con retardo
+- [AVISO] audiencia: 1000 personas en ~352 m2 de zona de publico: 2.8 personas por m2; confirmar el aforo permitido y las vias de evacuacion
 - [AVISO] audiencia cercana: a 2 m de MAIN-L: hasta 121 dB SPL pico (maximo del equipo, campo libre); limitar el nivel en el bus de salida y revisar la normativa local de niveles
 - [AVISO] subs: definir si arreglo es cardioide (recomendado si hay escenario con musicos cerca)
 - [AVISO] subs: faltan sub_a_main_horizontal_m / vertical_m para calcular alineacion
@@ -24,9 +25,25 @@ OK: 16 | AVISOS: 6 | ERRORES: 0
 - [OK] consola: 26/40 entradas usadas
 - [OK] AES50: 40 entradas de stagebox sobre un enlace AES50 en cascada (limite 48 canales por enlace a 48 kHz)
 - [OK] salidas stagebox: 14 de 16 salidas de S32 usadas, 2 libres (2 cadena(s) de cajas activas + 2 entrada(s) de ampli + 10 mezclas IEM); dar salida propia a 2 caja(s) con retardo dejaria 0 libres
-- [OK] cobertura main: a 30 m: SPL pico alcanzable 103.0 dB vs objetivo 90+12 dB headroom (suma incoherente de 4 cajas con el SPL maximo del fabricante, campo libre)
-- [OK] geometria: local 70 x 30 m: la esquina mas lejana esta a 46 m del centro del escenario (distancia_max_audiencia_m = 30 m); la cobertura lateral queda a cargo de LAT-L, EXT-L, LAT-R, EXT-R
+- [OK] techo: altura del techo 15 m en el centro y 5 m en los extremos (frente y fondo); volumen aproximado 5760 m3; 5.8 m3 por persona
+- [OK] posiciones: musicos separados del pulpito por 1.0 m
+- [OK] X32 Compact: a 2.0 m de la X32 FOH (por detras y a la derecha, junto a la entrada); el cable AES50 de la copia debe cubrir esa distancia con holgura
+- [OK] cobertura main: a 18 m: SPL pico alcanzable 107.4 dB vs objetivo 90+12 dB headroom (suma incoherente de 4 cajas con el SPL maximo del fabricante, campo libre)
+- [OK] geometria: local 32 x 18 m: la esquina mas lejana esta a 24 m del centro del escenario (distancia_max_audiencia_m = 18 m); la cobertura lateral queda a cargo de LAT-L, EXT-L, LAT-R, EXT-R
 - [OK] IEM cableado: 10 mezclas con capacidad 10 canales
+
+## Medidas y ubicaciones del local
+| Elemento | Medida y ubicacion |
+|---|---|
+| Local | 32 x 18 m (aproximado) |
+| Altura del techo | 15 m en el centro, bajando hasta 5 m en los extremos (frente y fondo) |
+| Volumen aproximado | 5760 m3 |
+| Escenario | 14 x 5 m, al centro (desde x = 9 m) |
+| Pulpito | x = 16 m, y = 1.5 m, 3 x 2 m |
+| Zona de musicos | 4.5 x 5 m desde x = 9 m, y = 0 m a la izquierda del pulpito |
+| X32 FOH | x = 16 m, y = 16.5 m, a 15 m del pulpito hacia el fondo |
+| X32 Compact (transmision) | x = 17.4 m, y = 17.9 m, a 2.0 m de la FOH (por detras y a la derecha, junto a la entrada central) |
+| Audiencia | 1000 personas, a 2 m o mas de musicos y altavoces |
 
 ## Diagrama de bloques
 ```mermaid
@@ -68,8 +85,8 @@ flowchart LR
 ## Retardos (alineacion de tiempo)
 | ID | Rol | Dist. m | Delay ms | Nota |
 |---|---|---|---|---|
-| EXT-L | out_fill | 35 | 111.9 | incluye +10 ms Haas |
-| EXT-R | out_fill | 35 | 111.9 | incluye +10 ms Haas |
+| EXT-L | out_fill | 16 | 56.6 | incluye +10 ms Haas |
+| EXT-R | out_fill | 16 | 56.6 | incluye +10 ms Haas |
 
 ## Input list
 | CH | Fuente | Mic/DI | Tipo | 48V | Soporte | Posicion | Notas |
@@ -167,16 +184,16 @@ flowchart LR
     CH24_Tom_de_piso["CH24 Tom de piso"] -->|"mic-xlr-balanceado, 10 m"| SD8_IN_6["SD8 IN 6"]
     CH25_Overhead_L["CH25 Overhead L"] -->|"mic-xlr-balanceado, 10 m"| SD8_IN_7["SD8 IN 7"]
     CH26_Overhead_R["CH26 Overhead R"] -->|"mic-xlr-balanceado, 10 m"| SD8_IN_8["SD8 IN 8"]
-    S32["S32"] -->|"cat5e-rj45, 25 m"| X32__FOH_["X32 (FOH)"]
+    S32["S32"] -->|"cat5e-rj45, 20 m"| X32__FOH_["X32 (FOH)"]
     S32__salidas_["S32 (salidas)"] -->|"mic-xlr-balanceado x2, 5 m"| AMP_SUB["AMP-SUB"]
     S32__salidas_["S32 (salidas)"] -->|"mic-xlr-balanceado, 10 m"| MAIN_L__JBL_EON615__autoamplificado__["MAIN-L (JBL EON615 (autoamplificado))"]
     MAIN_L__JBL_EON615__autoamplificado__["MAIN-L (JBL EON615 (autoamplificado))"] -->|"mic-xlr-balanceado, 10 m"| PEG_L__JBL_EON612__autoamplificado__["PEG-L (JBL EON612 (autoamplificado))"]
     PEG_L__JBL_EON612__autoamplificado__["PEG-L (JBL EON612 (autoamplificado))"] -->|"mic-xlr-balanceado, 10 m"| LAT_L__JBL_EON612__autoamplificado__["LAT-L (JBL EON612 (autoamplificado))"]
-    LAT_L__JBL_EON612__autoamplificado__["LAT-L (JBL EON612 (autoamplificado))"] -->|"mic-xlr-balanceado, 30 m"| EXT_L__JBL_EON510__autoamplificado__["EXT-L (JBL EON510 (autoamplificado))"]
+    LAT_L__JBL_EON612__autoamplificado__["LAT-L (JBL EON612 (autoamplificado))"] -->|"mic-xlr-balanceado, 10 m"| EXT_L__JBL_EON510__autoamplificado__["EXT-L (JBL EON510 (autoamplificado))"]
     S32__salidas_["S32 (salidas)"] -->|"mic-xlr-balanceado, 10 m"| MAIN_R__JBL_EON615__autoamplificado__["MAIN-R (JBL EON615 (autoamplificado))"]
     MAIN_R__JBL_EON615__autoamplificado__["MAIN-R (JBL EON615 (autoamplificado))"] -->|"mic-xlr-balanceado, 10 m"| PEG_R__JBL_EON612__autoamplificado__["PEG-R (JBL EON612 (autoamplificado))"]
     PEG_R__JBL_EON612__autoamplificado__["PEG-R (JBL EON612 (autoamplificado))"] -->|"mic-xlr-balanceado, 10 m"| LAT_R__JBL_EON612__autoamplificado__["LAT-R (JBL EON612 (autoamplificado))"]
-    LAT_R__JBL_EON612__autoamplificado__["LAT-R (JBL EON612 (autoamplificado))"] -->|"mic-xlr-balanceado, 30 m"| EXT_R__JBL_EON510__autoamplificado__["EXT-R (JBL EON510 (autoamplificado))"]
+    LAT_R__JBL_EON612__autoamplificado__["LAT-R (JBL EON612 (autoamplificado))"] -->|"mic-xlr-balanceado, 10 m"| EXT_R__JBL_EON510__autoamplificado__["EXT-R (JBL EON510 (autoamplificado))"]
     AMP_SUB["AMP-SUB"] -->|"altavoz-2x2.5-nl2, 15 m"| SUB_L__Wharfedale_Pro_Impact_X18B__sub_pasivo__["SUB-L (Wharfedale Pro Impact X18B (sub pasivo))"]
     AMP_SUB["AMP-SUB"] -->|"altavoz-2x2.5-nl2, 15 m"| SUB_R__Wharfedale_Pro_Impact_X18B__sub_pasivo__["SUB-R (Wharfedale Pro Impact X18B (sub pasivo))"]
     S32__salidas_["S32 (salidas)"] -->|"linea-trs-balanceado x8, 10 m"| Behringer_HA8000["Behringer HA8000"]
@@ -188,7 +205,7 @@ flowchart LR
 ## Red de audio
 ```mermaid
 flowchart LR
-    S32["S32"] -->|"cat5e-rj45, 25 m"| X32__FOH_["X32 (FOH)"]
+    S32["S32"] -->|"cat5e-rj45, 20 m"| X32__FOH_["X32 (FOH)"]
     X32__FOH_["X32 (FOH)"] -->|"cat5e-rj45, 5 m"| X32_Compact__transmision_en_vivo_["X32 Compact (transmision en vivo)"]
     S32["S32"] -->|"cat5e-rj45, 10 m"| SD8__bateria_["SD8 (bateria)"]
 ```
@@ -231,21 +248,21 @@ _Longitudes no indicadas en el proyecto usan valores por defecto: confirmar en s
 | senal | CH24 Tom de piso | SD8 IN 6 | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 |  |
 | senal | CH25 Overhead L | SD8 IN 7 | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | +48 V |
 | senal | CH26 Overhead R | SD8 IN 8 | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | +48 V |
-| senal | S32 | X32 (FOH) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 25 | 1 | aes50 |
+| senal | S32 | X32 (FOH) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 20 | 1 | aes50 |
 | senal | S32 (salidas) | AMP-SUB | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 5 | 2 | 2 canal(es) |
 | senal | S32 (salidas) | MAIN-L (JBL EON615 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado |
 | senal | MAIN-L (JBL EON615 (autoamplificado)) | PEG-L (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | PEG-L (JBL EON612 (autoamplificado)) | LAT-L (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
-| senal | LAT-L (JBL EON612 (autoamplificado)) | EXT-L (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 30 | 1 | autoamplificado; XLR THRU en serie |
+| senal | LAT-L (JBL EON612 (autoamplificado)) | EXT-L (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | S32 (salidas) | MAIN-R (JBL EON615 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado |
 | senal | MAIN-R (JBL EON615 (autoamplificado)) | PEG-R (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | PEG-R (JBL EON612 (autoamplificado)) | LAT-R (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
-| senal | LAT-R (JBL EON612 (autoamplificado)) | EXT-R (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 30 | 1 | autoamplificado; XLR THRU en serie |
+| senal | LAT-R (JBL EON612 (autoamplificado)) | EXT-R (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | AMP-SUB | SUB-L (Wharfedale Pro Impact X18B (sub pasivo)) | Altavoz 2x2,5 mm2 con Speakon NL2 | Speakon NL2 | Speakon NL2 | 15 | 1 | 1 canal(es) |
 | senal | AMP-SUB | SUB-R (Wharfedale Pro Impact X18B (sub pasivo)) | Altavoz 2x2,5 mm2 con Speakon NL2 | Speakon NL2 | Speakon NL2 | 15 | 1 | 1 canal(es) |
 | senal | S32 (salidas) | Behringer HA8000 | Cable linea TRS-XLR balanceado | Jack 6,3 mm TRS | XLR 3 polos | 10 | 8 | 8 mezcla(s) de retorno |
 | senal | S32 (salidas) | 2 amplificadores individuales | Cable linea TRS-XLR balanceado | Jack 6,3 mm TRS | XLR 3 polos | 10 | 2 | 1 mezcla por amplificador |
-| red | X32 (FOH) | X32 Compact (transmision en vivo) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 5 | 1 | AES50 B de la FOH a la Compact; longitud provisional |
+| red | X32 (FOH) | X32 Compact (transmision en vivo) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 5 | 1 | AES50 B de la FOH a la Compact (2 m en diagonal + holgura); longitud provisional |
 | red | S32 | SD8 (bateria) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 10 | 1 | AES50 B de la S32 a AES50 A de la SD8; longitud provisional |
 | potencia | Red electrica | UPS Forza (X32 FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
 | potencia | UPS Forza (X32 FOH) | X32 (FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |
@@ -255,11 +272,11 @@ _Longitudes no indicadas en el proyecto usan valores por defecto: confirmar en s
 ## Pendientes por confirmar
 - posiciones de cajas, escenario, pulpito y FOH en la planta son ESTIMADAS (origen: pared del escenario, x de izquierda a derecha vista desde FOH); reemplazar por medidas reales en recinto.* y altavoces[].pos_m
 - medidas exactas del local y del escenario, y posicion de cada caja y de cada fuente (hoy solo hay medidas aproximadas)
-- supuestos de geometria a confirmar: escenario al centro del lado de 70 m, EXT sobre la pared del escenario, musicos a la izquierda del pulpito vista desde FOH
+- supuestos de geometria a confirmar: escenario al centro del lado de 32 m, EXT sobre la pared del escenario, musicos a la izquierda del pulpito (separados) vista desde FOH, X32 Compact a 2 m en diagonal de la FOH, y techo de 15 m al centro y 5 m en los extremos (pendiente lineal)
 - retardo de las EON510 de los extremos: hoy comparten salida por THRU, ver aviso (se necesita salida propia del S32 con retardo y confirmar en la X32 que esa salida admite retardo)
 - cantidad real de microfonos de percusion, bronces y vientos (hoy hay un canal por grupo)
 - modelos exactos: PGA de bateria, diadema Shure, receptor Sennheiser, amplificador Crest, amplificadores individuales de auriculares, fuente de 18 V y UPS Forza
 - senal que entrega la salida XLR 'loop thru' de las EON615/612 (la hoja oficial solo dice loop thru) y orden de la cadena por lado; la EON510 va al final y no necesita THRU
-- alimentacion electrica: acometida, circuitos y reparto por UPS (incluye alimentar las cajas de los extremos a 35 m del escenario)
+- alimentacion electrica: acometida, circuitos y reparto por UPS (incluye alimentar las cajas de los extremos a 16 m del escenario)
 - longitudes reales de cable (S32 a FOH, subs, IEM, speakon, AES50, tramo hasta los extremos)
 - soporte de cada microfono y posicion en escenario

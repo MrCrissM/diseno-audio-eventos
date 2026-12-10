@@ -49,9 +49,9 @@ def test_story_uses_project_data(event):
     page = video.video_html(event)
     data = _data(page)
     text = " ".join(c[1] for s in data["scenes"] for c in s["captions"])
-    assert "1000 personas" in page and "70 x 30" in text and "26 canales de entrada" in text
+    assert "1000 personas" in page and "32 x 18" in text and "techo de 5 a 15 m" in text and "26 canales de entrada" in text
     assert "9 grupos y 24 canales" in text and "10 mezclas (8 por Behringer HA8000 y 2" in text
-    assert "izquierda del púlpito" in text and "20 m del púlpito" in text and "señal" in text and "diseño" in text
+    assert "izquierda del púlpito" in text and "15 m del púlpito" in text and "X32 Compact, a 2 m de ella" in text and "señal" in text and "diseño" in text
 
 
 def test_title_is_outside_the_card(event):
@@ -106,7 +106,7 @@ def test_stage_groups_exclude_speakers_and_count_channels(event):
 
 def test_detail_view_shows_off_stage_speakers_as_edge_labels(event):
     svg = diagrams.stage_detail_svg(event, uid="t")
-    assert "EXT-L a 0.8 m" in svg and "EXT-R a 69.2 m" in svg
+    assert "EXT-L a 0.8 m" in svg and "EXT-R a 31.2 m" in svg
     assert all(f'data-id="{i}"' in svg for i in ("MAIN-L", "SUB-R", "LAT-R"))
 
 
@@ -319,7 +319,7 @@ def test_render_without_narration_tools_degrades_with_a_warning(monkeypatch, tmp
 
 def test_script_text_lists_time_and_spoken_text(event):
     txt = video.script_text(video.build_story(event))
-    assert txt.startswith("Guion de la narración") and "[0:04] Planta del local: El local mide unos 70 por 30 metros" in txt
+    assert txt.startswith("Guion de la narración") and "[0:04] Planta del local: El local mide unos 32 por 18 metros" in txt
 
 
 @pytest.mark.skipif(not narration.powershell(), reason="requiere Windows PowerShell")

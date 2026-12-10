@@ -38,7 +38,9 @@ def _data(page):
 
 def test_geometry_has_every_positioned_speaker(geo, event):
     assert {s["id"] for s in geo["altavoces"]} == {s["id"] for s in event["altavoces"] if s.get("pos_m")}
-    assert geo["sala"]["ancho"] == 70 and geo["sala"]["fondo"] == 30 and geo["sala"]["alto_estimado"] is True
+    assert geo["sala"]["ancho"] == 32 and geo["sala"]["fondo"] == 18
+    assert geo["sala"]["alto"] == 15 and geo["sala"]["alto_extremos"] == 5 and geo["sala"]["alto_estimado"] is False
+    assert geo["pulpito"] == [16, 1.5] and geo["pulpito_tam"] == [3, 2] and geo["compact"] == [17.4, 17.9]
 
 
 def test_real_manufacturer_dimensions_are_used_and_flagged(geo):
@@ -94,7 +96,7 @@ def test_every_shot_is_well_formed_and_never_inside_the_crowd(geo):
 
 
 def test_highlight_keys_refer_to_real_objects(geo):
-    known = {s["id"] for s in geo["altavoces"]} | {"escenario", "musicos", "pulpito", "foh", "stagebox", "ups"}
+    known = {s["id"] for s in geo["altavoces"]} | {"escenario", "musicos", "pulpito", "foh", "compact", "stagebox", "ups"}
     for name, s in video3d.shot_plan(geo).items():
         assert set(s.get("res", [])) <= known, name
         assert set(s.get("etq", [])) <= known, name
@@ -136,7 +138,7 @@ def test_spoken_equipment_figures_come_from_the_data(event):
 
 def test_extremes_line_uses_the_far_speakers_and_the_computed_distance(event):
     line = next(c["text"] for c in video3d.build_story3d(event)["script"] if "extremos" in c["text"])
-    assert "EON510" in line and "280 W" in line and "34 m" in line and "112 ms" in line
+    assert "EON510" in line and "280 W" in line and "15 m" in line and "57 ms" in line
 
 
 def test_changing_the_project_changes_the_script(event):
@@ -186,7 +188,7 @@ def test_page_ids_are_unique_and_carry_the_cover(event):
     page = video3d.page3d(event, bundle="")
     ids = re.findall(r'\sid="([^"]+)"', page)
     assert len(ids) == len(set(ids))
-    assert "Recorrido 3D del sistema de sonido" in page and "1000 personas" in page and "70 x 30" in page
+    assert "Recorrido 3D del sistema de sonido" in page and "1000 personas" in page and "32 x 18" in page
 
 
 # ---- JavaScript ------------------------------------------------------------------------------------------------

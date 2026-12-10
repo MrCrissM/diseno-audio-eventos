@@ -13,7 +13,7 @@ import subprocess
 from pathlib import Path
 from typing import Any, Callable
 
-from . import cabling, catalog, diagrams, html_report, narration, reports, rules
+from . import cabling, catalog, diagrams, html_report, model, narration, reports, rules
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 TOOLS = Path(__file__).resolve().parents[2] / "tools" / "video"
@@ -97,7 +97,7 @@ def _speaker_split(p: dict[str, Any]) -> tuple[int, int]:
     if not st or not pts:
         return len(pts), 0
     cx = st["x_m"] + st["ancho_m"] / 2
-    near = sum(1 for x in pts if abs(x - cx) <= 20)
+    near = sum(1 for x in pts if abs(x - cx) <= diagrams.near_stage_m(p.get("recinto", {})))
     return near, len(pts) - near
 
 
@@ -135,7 +135,9 @@ def _captions(p: dict[str, Any], findings: list[Any], flow_svg: str = "") -> dic
     plan: list[list[Any]] = []
     if r.get("ancho_m") and r.get("fondo_m"):
         aud = f" y recibe a {r['audiencia']} personas" if r.get("audiencia") else ""
-        plan.append([0.4, f"El local mide unos {r['ancho_m']:g} x {r['fondo_m']:g} m (aproximado){aud}."])
+        ce = model.ceiling(r)
+        roof = f", con techo de {ce[1]:g} a {ce[0]:g} m de altura" if ce and ce[0] != ce[1] else (f", con techo de {ce[0]:g} m de altura" if ce else "")
+        plan.append([0.4, f"El local mide unos {r['ancho_m']:g} x {r['fondo_m']:g} m (aproximado){roof}{aud}."])
     if r.get("escenario"):
         plan.append([2.0, "El escenario está al centro del local."])
     z, pul = r.get("zona_musicos"), r.get("pulpito_m")
@@ -148,8 +150,10 @@ def _captions(p: dict[str, Any], findings: list[Any], flow_svg: str = "") -> dic
                      "Las cajas activas se conectan en serie por la salida de paso: cada una pasa la señal a la siguiente." if chain else None])
     if r.get("foh_m") and pul:
         dist = ((r["foh_m"][0] - pul[0]) ** 2 + (r["foh_m"][1] - pul[1]) ** 2) ** 0.5
-        plan.append([7.3, f"La consola de FOH queda a {dist:.0f} m del púlpito, hacia el fondo.",
-                     f"La consola principal queda a {dist:.0f} metros del púlpito, hacia el fondo."])
+        cmp_ = r.get("compact_m")
+        cd = ((r["foh_m"][0] - cmp_[0]) ** 2 + (r["foh_m"][1] - cmp_[1]) ** 2) ** 0.5 if cmp_ else None
+        plan.append([7.3, f"La consola de FOH queda a {dist:.0f} m del púlpito, hacia el fondo." + (f" La X32 Compact, a {cd:.0f} m de ella, junto a la entrada." if cd else ""),
+                     f"La consola principal queda a {dist:.0f} metros del púlpito, hacia el fondo." + (f" La X32 Compact, a {cd:.0f} metros de ella, junto a la entrada." if cd else "")])
     plan.append([8.9, "Posiciones estimadas: se confirman con medidas en el sitio."])
     caps["plan"] = plan
 

@@ -10,7 +10,7 @@ export const lerp3 = (a, b, t) => [lerp(a[0], b[0], t), lerp(a[1], b[1], t), ler
 
 const COLOR = { main: 0xdc2626, sub: 0x1e293b, out_fill: 0xea580c, side_fill: 0xea580c, front_fill: 0xca8a04, delay: 0xea580c, monitor: 0x7c3aed };
 const CHAIN_SHOTS = ["cadena", "cadena_izq", "cajas_escenario", "extremos"];
-const NODE_KEYS = ["escenario", "foh", "pulpito", "stagebox", "ups", "musicos"];
+const NODE_KEYS = ["escenario", "foh", "compact", "pulpito", "stagebox", "ups", "musicos"];
 
 const mat = (c, o = {}) => new THREE.MeshStandardMaterial({ color: c, roughness: 0.75, metalness: 0.05, ...o });
 
@@ -41,11 +41,27 @@ export function createWorld(G, opts = {}) {
   scene.add(grid);
   const wallMat = mat(0x16203a, { transparent: true, opacity: 0.55, side: THREE.DoubleSide });
   const wall = (w, h, x, y, z, ry) => { const m = new THREE.Mesh(new THREE.PlaneGeometry(w, h), wallMat); m.position.set(x, y, z); m.rotation.y = ry; scene.add(m); walls.push(m); };
-  wall(room.ancho, room.alto, room.ancho / 2, room.alto / 2, 0, 0);
-  wall(room.fondo, room.alto, 0, room.alto / 2, room.fondo / 2, Math.PI / 2);
-  wall(room.fondo, room.alto, room.ancho, room.alto / 2, room.fondo / 2, Math.PI / 2);
-  const edge = new THREE.LineSegments(new THREE.EdgesGeometry(new THREE.BoxGeometry(room.ancho, room.alto, room.fondo)), new THREE.LineBasicMaterial({ color: 0x475569 }));
-  edge.position.set(room.ancho / 2, room.alto / 2, room.fondo / 2); scene.add(edge); walls.push(edge);
+  // techo en pendiente: `alto` en el centro (a mitad del fondo) y `alto_extremos` en el frente y en la pared del fondo
+  const hC = room.alto, hE = room.alto_extremos == null ? room.alto : room.alto_extremos, W = room.ancho, D = room.fondo;
+  wall(W, hE, W / 2, hE / 2, 0, 0);
+  const gable = new THREE.Shape(); gable.moveTo(-D / 2, 0); gable.lineTo(D / 2, 0); gable.lineTo(D / 2, hE); gable.lineTo(0, hC); gable.lineTo(-D / 2, hE); gable.closePath();
+  [0, W].forEach((x) => { const m = new THREE.Mesh(new THREE.ShapeGeometry(gable), wallMat); m.position.set(x, 0, D / 2); m.rotation.y = Math.PI / 2; scene.add(m); walls.push(m); });
+  if (hC !== hE) {
+    const roofMat = mat(0x1e3a5f, { transparent: true, opacity: 0.2, side: THREE.DoubleSide, depthWrite: false });
+    [[0, 1], [D, -1]].forEach(([z0]) => {
+      const g = new THREE.BufferGeometry(), zr = D / 2;
+      g.setAttribute("position", new THREE.Float32BufferAttribute([0, hE, z0, W, hE, z0, W, hC, zr, 0, hC, zr], 3)); g.setIndex([0, 1, 2, 0, 2, 3]); g.computeVertexNormals();
+      const m = new THREE.Mesh(g, roofMat); scene.add(m); walls.push(m);
+    });
+  }
+  const pts = [];
+  const line = (a, b) => pts.push(...a, ...b);
+  [[0, 0], [W, 0], [W, D], [0, D]].forEach(([x, z], i, c) => { const [x2, z2] = c[(i + 1) % 4]; line([x, 0, z], [x2, 0, z2]); line([x, 0, z], [x, hE, z]); });
+  line([0, hE, 0], [W, hE, 0]); line([0, hE, D], [W, hE, D]);
+  [0, W].forEach((x) => { line([x, hE, 0], [x, hC, D / 2]); line([x, hC, D / 2], [x, hE, D]); });
+  if (hC !== hE) line([0, hC, D / 2], [W, hC, D / 2]);
+  const edgeGeo = new THREE.BufferGeometry(); edgeGeo.setAttribute("position", new THREE.Float32BufferAttribute(pts, 3));
+  const edge = new THREE.LineSegments(edgeGeo, new THREE.LineBasicMaterial({ color: 0x475569 })); scene.add(edge); walls.push(edge);
 
   // --- audiencia: puntos sobre el suelo, sin posiciones individuales ------------------------------------------------
   if (G.audiencia) {
@@ -89,8 +105,10 @@ export function createWorld(G, opts = {}) {
   if (G.pulpito) {
     const top = G.escenario ? G.escenario.alto : 0;
     nodes.pulpito = new THREE.Group(); scene.add(nodes.pulpito);
-    const base = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.2, 0.6), mat(0x7c2d12)); base.position.set(G.pulpito[0], top + 0.6, G.pulpito[1]); base.castShadow = true;
-    const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 6), mat(0x94a3b8)); mic.position.set(G.pulpito[0], top + 1.45, G.pulpito[1] - 0.05);
+    const tam = G.pulpito_tam, lift = tam ? 0.3 : 0;
+    if (tam) { const deck = new THREE.Mesh(new THREE.BoxGeometry(tam[0], lift, tam[1]), mat(0x9a3412)); deck.position.set(G.pulpito[0], top + lift / 2, G.pulpito[1]); deck.castShadow = deck.receiveShadow = true; nodes.pulpito.add(deck); }
+    const base = new THREE.Mesh(new THREE.BoxGeometry(0.9, 1.2, 0.6), mat(0x7c2d12)); base.position.set(G.pulpito[0], top + lift + 0.6, G.pulpito[1] + (tam ? tam[1] * 0.2 : 0)); base.castShadow = true;
+    const mic = new THREE.Mesh(new THREE.CylinderGeometry(0.02, 0.02, 0.5, 6), mat(0x94a3b8)); mic.position.set(G.pulpito[0], top + lift + 1.45, base.position.z - 0.05);
     nodes.pulpito.add(base, mic);
   }
 
@@ -101,6 +119,12 @@ export function createWorld(G, opts = {}) {
     const top = new THREE.Mesh(new THREE.BoxGeometry(2.2, 0.08, 0.8), mat(0x082f49)); top.position.set(G.foh[0], 0.95, G.foh[1]);
     const table = new THREE.Mesh(new THREE.BoxGeometry(3.4, 0.05, 1.4), mat(0x334155)); table.position.set(G.foh[0], 0.82, G.foh[1]);
     nodes.foh.add(desk, top, table);
+  }
+  if (G.compact) {
+    nodes.compact = new THREE.Group(); scene.add(nodes.compact);
+    const cd = new THREE.Mesh(new THREE.BoxGeometry(1.1, 0.9, 0.7), mat(0x38bdf8)); cd.position.set(G.compact[0], 0.45, G.compact[1]); cd.castShadow = true;
+    const ct = new THREE.Mesh(new THREE.BoxGeometry(1.0, 0.07, 0.6), mat(0x082f49)); ct.position.set(G.compact[0], 0.94, G.compact[1]);
+    nodes.compact.add(cd, ct);
   }
   if (G.escenario) {
     const s = G.escenario, top = s.alto;
@@ -157,6 +181,12 @@ export function createWorld(G, opts = {}) {
     const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 64, 0.06, 6, false), new THREE.MeshBasicMaterial({ color: 0x38bdf8 }));
     tube.geometry.setDrawRange(0, 0); scene.add(tube); links.push({ line: tube, n: tube.geometry.index.count });
   }
+  if (G.foh && G.compact) {
+    const a = new THREE.Vector3(G.foh[0], 0.9, G.foh[1]), b = new THREE.Vector3(G.compact[0], 0.9, G.compact[1]);
+    const mid = a.clone().lerp(b, 0.5); mid.y += 0.35;
+    const tube = new THREE.Mesh(new THREE.TubeGeometry(new THREE.QuadraticBezierCurve3(a, mid, b), 24, 0.05, 6, false), new THREE.MeshBasicMaterial({ color: 0x7dd3fc }));
+    tube.geometry.setDrawRange(0, 0); scene.add(tube); links.push({ line: tube, n: tube.geometry.index.count });
+  }
   return { scene, nodes, spk, chain, links, walls, pick, G };
 }
 
@@ -175,7 +205,8 @@ export function createTags(world, labelsEl) {
     const el = label(s.id, `${s.modelo.replace(/\s*\(.*?\)/, "").replace("Wharfedale Pro ", "")}${s.dim_real ? "" : " (tamano estimado)"}`);
     tags.push({ el, pos: new THREE.Vector3(s.x, s.elev + s.alto + (s.rol === "sub" ? 0.9 : 0.35), s.z), key: s.id, kind: "spk" });
   });
-  if (G.foh) tags.push({ el: label("FOH", "X32 + X32 Compact", "#0ea5e9"), pos: new THREE.Vector3(G.foh[0], 1.5, G.foh[1]), key: "foh", kind: "misc" });
+  if (G.foh) tags.push({ el: label("FOH", "X32", "#0ea5e9"), pos: new THREE.Vector3(G.foh[0] - 0.4, 1.5, G.foh[1]), key: "foh", kind: "misc" });
+  if (G.compact) tags.push({ el: label("X32 Compact", "transmision en vivo", "#38bdf8"), pos: new THREE.Vector3(G.compact[0] + 0.4, 1.5, G.compact[1]), key: "compact", kind: "misc" });
   if (G.pulpito) tags.push({ el: label("Pulpito", "2 micros inalambricos", "#c2410c"), pos: new THREE.Vector3(G.pulpito[0], (G.escenario ? G.escenario.alto : 0) + 2.1, G.pulpito[1]), key: "pulpito", kind: "misc" });
   if (G.zona_musicos) {
     const z = G.zona_musicos;

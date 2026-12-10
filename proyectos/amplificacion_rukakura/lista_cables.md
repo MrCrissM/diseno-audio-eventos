@@ -35,21 +35,21 @@ _Longitudes no indicadas en el proyecto usan valores por defecto: confirmar en s
 | senal | CH24 Tom de piso | SD8 IN 6 | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 |  |
 | senal | CH25 Overhead L | SD8 IN 7 | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | +48 V |
 | senal | CH26 Overhead R | SD8 IN 8 | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | +48 V |
-| senal | S32 | X32 (FOH) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 25 | 1 | aes50 |
+| senal | S32 | X32 (FOH) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 20 | 1 | aes50 |
 | senal | S32 (salidas) | AMP-SUB | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 5 | 2 | 2 canal(es) |
 | senal | S32 (salidas) | MAIN-L (JBL EON615 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado |
 | senal | MAIN-L (JBL EON615 (autoamplificado)) | PEG-L (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | PEG-L (JBL EON612 (autoamplificado)) | LAT-L (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
-| senal | LAT-L (JBL EON612 (autoamplificado)) | EXT-L (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 30 | 1 | autoamplificado; XLR THRU en serie |
+| senal | LAT-L (JBL EON612 (autoamplificado)) | EXT-L (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | S32 (salidas) | MAIN-R (JBL EON615 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado |
 | senal | MAIN-R (JBL EON615 (autoamplificado)) | PEG-R (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | PEG-R (JBL EON612 (autoamplificado)) | LAT-R (JBL EON612 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
-| senal | LAT-R (JBL EON612 (autoamplificado)) | EXT-R (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 30 | 1 | autoamplificado; XLR THRU en serie |
+| senal | LAT-R (JBL EON612 (autoamplificado)) | EXT-R (JBL EON510 (autoamplificado)) | Cable microfono XLR3-XLR3 balanceado | XLR 3 polos | XLR 3 polos | 10 | 1 | autoamplificado; XLR THRU en serie |
 | senal | AMP-SUB | SUB-L (Wharfedale Pro Impact X18B (sub pasivo)) | Altavoz 2x2,5 mm2 con Speakon NL2 | Speakon NL2 | Speakon NL2 | 15 | 1 | 1 canal(es) |
 | senal | AMP-SUB | SUB-R (Wharfedale Pro Impact X18B (sub pasivo)) | Altavoz 2x2,5 mm2 con Speakon NL2 | Speakon NL2 | Speakon NL2 | 15 | 1 | 1 canal(es) |
 | senal | S32 (salidas) | Behringer HA8000 | Cable linea TRS-XLR balanceado | Jack 6,3 mm TRS | XLR 3 polos | 10 | 8 | 8 mezcla(s) de retorno |
 | senal | S32 (salidas) | 2 amplificadores individuales | Cable linea TRS-XLR balanceado | Jack 6,3 mm TRS | XLR 3 polos | 10 | 2 | 1 mezcla por amplificador |
-| red | X32 (FOH) | X32 Compact (transmision en vivo) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 5 | 1 | AES50 B de la FOH a la Compact; longitud provisional |
+| red | X32 (FOH) | X32 Compact (transmision en vivo) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 5 | 1 | AES50 B de la FOH a la Compact (2 m en diagonal + holgura); longitud provisional |
 | red | S32 | SD8 (bateria) | CAT5e RJ45 | RJ45 (Ethernet) | RJ45 (Ethernet) | 10 | 1 | AES50 B de la S32 a AES50 A de la SD8; longitud provisional |
 | potencia | Red electrica | UPS Forza (X32 FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 10 | 1 |  |
 | potencia | UPS Forza (X32 FOH) | X32 (FOH) | Alimentacion 3x1,5 mm2 Schuko-IEC | Schuko CEE 7/4 | IEC C13/C14 | 2 | 1 |  |

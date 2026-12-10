@@ -4,7 +4,7 @@ from __future__ import annotations
 
 from typing import Any
 
-from . import narration, rules
+from . import diagrams, narration, rules
 from .video import _acc, _base, _cut
 
 # Cada escena tiene una duracion base (la que tendria sin voz) y una lista de pasos: (instante, plano, subtitulo, texto hablado).
@@ -42,12 +42,18 @@ def build_script(g: dict[str, Any], p: dict[str, Any]) -> list[dict[str, Any]]:
     groups = g["grupos"]
     music_ch = sum(x["canales"] for x in groups)
     aud = g.get("audiencia")
+    sala = g["sala"]
+    roof = "" if sala["alto_estimado"] or sala["alto"] == sala["alto_extremos"] else f", con un techo que sube de {_fmt(sala['alto_extremos'])} m en los bordes a {_fmt(sala['alto'])} m en el centro"
+    roof_say = roof.replace(" m ", " metros ").replace(" m", " metros")
+    pul, foh, cmp_ = g["pulpito"], g["foh"], g.get("compact")
+    foh_dist = ((foh[0] - pul[0]) ** 2 + (foh[1] - pul[1]) ** 2) ** 0.5 if foh and pul else None
+    cmp_dist = ((foh[0] - cmp_[0]) ** 2 + (foh[1] - cmp_[1]) ** 2) ** 0.5 if foh and cmp_ else None
     S: list[dict[str, Any]] = []
 
     S.append({"id": "portada", "title": "", "bdur": BASE["portada"], "steps": []})
 
-    steps = [{"t": 0.4, "shot": "aerea", "text": f"El local mide unos {_fmt(W)} x {_fmt(D)} m (aproximado)" + (f" y recibe a {aud} personas." if aud else "."),
-              "say": f"El local mide unos {_fmt(W)} por {_fmt(D)} metros, aproximado" + (f", y recibe a {aud} personas." if aud else ".")}]
+    steps = [{"t": 0.4, "shot": "aerea", "text": f"El local mide unos {_fmt(W)} x {_fmt(D)} m (aproximado){roof}" + (f" y recibe a {aud} personas." if aud else "."),
+              "say": f"El local mide unos {_fmt(W)} por {_fmt(D)} metros, aproximado{roof_say}" + (f", y recibe a {aud} personas." if aud else ".")}]
     if g["escenario"]:
         steps.append({"t": 4.2, "shot": "escenario", "text": "El escenario está al centro, y la audiencia queda a solo 2 o 3 metros de los equipos.",
                       "say": "El escenario está al centro, y la audiencia queda a solo dos o tres metros de los equipos."})
@@ -59,13 +65,15 @@ def build_script(g: dict[str, Any], p: dict[str, Any]) -> list[dict[str, Any]]:
         steps.append({"t": 0.4, "shot": "musicos", "text": f"Los músicos ocupan la izquierda del púlpito: {len(groups)} grupos y {music_ch} canales ({names}...).",
                       "say": f"Los músicos ocupan la izquierda del púlpito: {len(groups)} grupos y {music_ch} canales."})
     orad = [e for e in p.get("entradas", []) if str(e.get("grupo", "")).lower().startswith("orador")]
+    ps = f" ({_fmt(g['pulpito_tam'][0])} x {_fmt(g['pulpito_tam'][1])} m)" if g.get("pulpito_tam") else ""
+    ps_say = f", de {_fmt(g['pulpito_tam'][0])} por {_fmt(g['pulpito_tam'][1])} metros," if g.get("pulpito_tam") else ""
     if g["pulpito"] and orad:
-        steps.append({"t": 5.0, "shot": "pulpito", "text": f"En el púlpito hay {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica.",
-                      "say": f"En el púlpito hay {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica."})
+        steps.append({"t": 5.0, "shot": "pulpito", "text": f"En el púlpito{ps} hay {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica.",
+                      "say": f"En el púlpito{ps_say} hay {len(orad)} micrófonos inalámbricos: uno para quien coordina y otro de diadema para quien predica."})
     S.append({"id": "escenario", "title": "Escenario y púlpito", "bdur": BASE["escenario"], "steps": steps})
 
     steps = []
-    near = [s for s in sp if g["escenario"] and abs(s["x"] - (g["escenario"]["x"] + g["escenario"]["ancho"] / 2)) <= 20]
+    near = [s for s in sp if g["escenario"] and abs(s["x"] - (g["escenario"]["x"] + g["escenario"]["ancho"] / 2)) <= diagrams.near_stage_m({"ancho_m": W})]
     if mains:
         m = next((s for s in mains if "615" in s["modelo"]), mains[0])
         steps.append({"t": 0.4, "shot": "cajas_escenario",
@@ -96,11 +104,11 @@ def build_script(g: dict[str, Any], p: dict[str, Any]) -> list[dict[str, Any]]:
 
     steps = []
     if g["foh"]:
-        steps.append({"t": 0.4, "shot": "foh", "text": f"La consola de sonido {cons} está en el centro, a 20 m del púlpito, hacia el fondo.",
-                      "say": f"La consola de sonido {cons} está en el centro, a 20 metros del púlpito, hacia el fondo."})
+        steps.append({"t": 0.4, "shot": "foh", "text": (f"La consola de sonido {cons} está en el centro, a {_fmt(round(foh_dist))} m del púlpito, hacia el fondo." if foh_dist else f"La consola de sonido {cons} está en el centro, hacia el fondo."),
+                      "say": (f"La consola de sonido {cons} está en el centro, a {_fmt(round(foh_dist))} metros del púlpito, hacia el fondo." if foh_dist else f"La consola de sonido {cons} está en el centro, hacia el fondo.")})
         if extra_cons:
-            steps.append({"t": 4.6, "shot": "foh", "text": f"Junto a ella, {_acc(extra_cons[0])} recibe una copia para la transmisión en vivo.",
-                          "say": f"Junto a ella, la {_base(extra_cons[0])} recibe una copia para la transmisión en vivo."})
+            steps.append({"t": 4.6, "shot": "foh", "text": (f"A {_fmt(round(cmp_dist))} m de ella, en diagonal por detrás y a la derecha, junto a la entrada central, {_acc(extra_cons[0])} recibe una copia para la transmisión en vivo." if cmp_dist else f"Junto a ella, {_acc(extra_cons[0])} recibe una copia para la transmisión en vivo."),
+                          "say": (f"A {_fmt(round(cmp_dist))} metros de ella, en diagonal por detrás y a la derecha, junto a la entrada central, la {_base(extra_cons[0])} recibe una copia para la transmisión en vivo." if cmp_dist else f"Junto a ella, la {_base(extra_cons[0])} recibe una copia para la transmisión en vivo.")})
         steps.append({"t": 8.4, "shot": "foh_vista", "text": "Desde aquí se ve el escenario de frente, como lo oye el público.", "say": "Desde aquí se ve el escenario de frente, como lo oye el público."})
     S.append({"id": "foh", "title": "Consola y transmisión", "bdur": BASE["foh"], "steps": steps})
 

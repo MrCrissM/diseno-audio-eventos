@@ -69,14 +69,14 @@ try {
   const spk = (id) => p.locator("#t-spk tbody tr", { has: p.locator(`input.ce[data-c="0"][value="${id}"]`) });
   check("las cifras del catalogo no se pueden editar en la tabla", (await row("t-spk", 0).locator('input.ce[data-c="4"]').count()) === 0 && (await row("t-spk", 0).locator('[title*="catálogo"]').count()) >= 2);
   const x = row("t-spk", 0).locator('input.ce[data-c="8"]');
-  check("la posicion X del altavoz se ve y se edita", (await x.inputValue()) === "30.6");
-  await x.fill("31.5"); await x.press("Enter");
+  check("la posicion X del altavoz se ve y se edita", (await x.inputValue()) === "11.6");
+  await x.fill("12.5"); await x.press("Enter");
   await row("t-spk", 3).locator('select.ce[data-c="6"]').selectOption("");
   check("se acumulan cambios de posicion y de cadena THRU", (await p.textContent("#edbar")).includes("2 cambios"));
   await p.click("#ed-discard");
   await p.waitForSelector("#edt");
   await go("tablas"); await p.click('.tabs button[data-tab="t-spk"]');
-  check("descartar vuelve al estado guardado", (await row("t-spk", 0).locator('input.ce[data-c="8"]').inputValue()) === "30.6");
+  check("descartar vuelve al estado guardado", (await row("t-spk", 0).locator('input.ce[data-c="8"]').inputValue()) === "11.6");
 
   await row("t-spk", 0).locator('[data-more]').click();
   check("la ficha de datos del altavoz se abre", await p.locator("dialog#dlg[open]").isVisible() && (await p.textContent("dialog#dlg h3")).includes("MAIN-L"));
@@ -111,7 +111,7 @@ try {
   await shot("5-datos-proyecto");
   await p.locator('input[data-path=\'["recinto","audiencia"]\']').fill("1200");
   await p.locator('input[data-path=\'["recinto","audiencia"]\']').press("Tab");
-  await p.locator('[data-pt=\'["recinto","pulpito_m"]\'][data-i="0"]').fill("36");
+  await p.locator('[data-pt=\'["recinto","pulpito_m"]\'][data-i="0"]').fill("17");
   await p.locator('[data-pt=\'["recinto","pulpito_m"]\'][data-i="0"]').press("Tab");
   check("los campos del proyecto acumulan cambios", (await p.textContent("#edbar")).includes("2 cambios"));
   await p.keyboard.press("Control+s");

@@ -7,6 +7,8 @@ import re
 import textwrap
 from typing import Any
 
+from . import model
+
 _NODE = re.compile(r'\s*([A-Za-z0-9_]+)(?:\["((?:[^"\\]|\\.)*)"\])?')
 _EDGE = re.compile(r'\s*-->(?:\|"?([^|"]*)"?\|)?')
 _IN_PORT = re.compile(r"^(.+) IN (\d+)$")
@@ -283,6 +285,12 @@ def stage_groups(p: dict[str, Any]) -> list[dict[str, Any]]:
     return [{"nombre": g, "canales": count[g], "color": GROUP_COLORS[i % len(GROUP_COLORS)]} for i, g in enumerate(order)]
 
 
+def near_stage_m(r: dict[str, Any]) -> float:
+    """Distancia horizontal al centro del escenario hasta la que una caja se considera 'junto al escenario' (el resto son cajas de los extremos)."""
+    w = r.get("ancho_m")
+    return min(20.0, 0.35 * float(w)) if w else 20.0
+
+
 def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scale: float, uid: str, detail: bool) -> str:
     r = p.get("recinto", {})
     w_m, d_m = r.get("ancho_m"), r.get("fondo_m")
@@ -310,6 +318,7 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
     st = r.get("escenario")
     pul = r.get("pulpito_m")
     foh = r.get("foh_m")
+    cmp_ = r.get("compact_m")
     mz = r.get("zona_musicos")
     aud_top = (st["fondo_m"] if st else 0) + r.get("distancia_min_audiencia_m", 0)
     o.append(f'<rect class="aud" x="{X(0) + 1:.1f}" y="{Y(aud_top):.1f}" width="{w_m * scale - 2:.1f}" height="{(d_m - aud_top) * scale - 1:.1f}" fill="#e0f2fe" opacity="0.5"/>')
@@ -345,12 +354,15 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
                     break
                 o.append(f'<g class="chip" data-i="{i}"><circle cx="{zx + 14:.1f}" cy="{yy - 3.5:.1f}" r="4.6" fill="{g["color"]}"/>'
                          f'<text x="{zx + 24:.1f}" y="{yy:.1f}" font-size="11" fill="#0f172a">{_esc(g["nombre"])} - {g["canales"]} CH</text></g>')
+    pw, pd = r.get("pulpito_ancho_m"), r.get("pulpito_fondo_m")
     if pul:
-        o.append(f'<rect class="pulpit" data-k="pulpito" x="{X(pul[0]) - 7 * k:.1f}" y="{Y(pul[1]) - 7 * k:.1f}" width="{14 * k:.0f}" height="{14 * k:.0f}" fill="#7c2d12"/>')
-        boxes.append((X(pul[0]) - 8 * k, Y(pul[1]) - 8 * k, X(pul[0]) + 8 * k, Y(pul[1]) + 8 * k))
+        hw, hd = ((pw * scale) / 2, (pd * scale) / 2) if pw and pd else (7 * k, 7 * k)
+        o.append(f'<rect class="pulpit" data-k="pulpito" x="{X(pul[0]) - hw:.1f}" y="{Y(pul[1]) - hd:.1f}" width="{2 * hw:.1f}" height="{2 * hd:.1f}" fill="#7c2d12"/>')
+        boxes.append((X(pul[0]) - hw - 1, Y(pul[1]) - hd - 1, X(pul[0]) + hw + 1, Y(pul[1]) + hd + 1))
         if detail:
-            o.append(f'<text class="zlbl" x="{X(pul[0]) + 14 * k:.1f}" y="{Y(pul[1]) + 4:.1f}" font-size="12" fill="#7c2d12" font-weight="700">Pulpito</text>')
-            o.append(f'<text class="zlbl" x="{X(pul[0]) + 14 * k:.1f}" y="{Y(pul[1]) + 19:.1f}" font-size="10.5" fill="#7c2d12">oradores: 2 micros inalambricos</text>')
+            size = f" ({pw:g} x {pd:g} m)" if pw and pd else ""
+            o.append(f'<text class="zlbl" x="{X(pul[0]) + hw + 8:.1f}" y="{Y(pul[1]) + 4:.1f}" font-size="12" fill="#7c2d12" font-weight="700">Pulpito{size}</text>')
+            o.append(f'<text class="zlbl" x="{X(pul[0]) + hw + 8:.1f}" y="{Y(pul[1]) + 19:.1f}" font-size="10.5" fill="#7c2d12">oradores: 2 micros inalambricos</text>')
 
     pos = {s["id"]: (X(s["pos_m"][0]), Y(s["pos_m"][1])) for s in p.get("altavoces", []) if s.get("pos_m")}
     inside = {sid: (px0 - 1 <= x <= px1 + 1 and py0 - 1 <= y <= py1 + 1) for sid, (x, y) in pos.items()}
@@ -371,7 +383,9 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
         if inside[sid]:
             boxes.append((x - 10 * k, y_ - 10 * k, x + 10 * k, y_ + 10 * k))
     if foh:
-        boxes.append((X(foh[0]) - 16, Y(foh[1]) - 11, X(foh[0]) + 170, Y(foh[1]) + 11))
+        boxes.append((X(foh[0]) - 70, Y(foh[1]) - 11, X(foh[0]) + 16, Y(foh[1]) + 11))
+    if cmp_:
+        boxes.append((X(cmp_[0]) - 14, Y(cmp_[1]) - 9, X(cmp_[0]) + 150, Y(cmp_[1]) + 9))
 
     fs = 9.5 * (1.15 if detail else 1.0)
     labels: list[str] = []
@@ -416,22 +430,28 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
     if foh and not detail:
         o.append(f'<rect class="foh" data-k="foh" x="{X(foh[0]) - 14:.1f}" y="{Y(foh[1]) - 9:.1f}" width="28" height="18" rx="3" fill="#0ea5e9" stroke="#075985" stroke-width="1.5"/>')
         o.append(f'<text class="foh" data-k="foh" x="{X(foh[0]):.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#fff" text-anchor="middle" font-weight="700">FOH</text>')
-        o.append(f'<text class="foh" data-k="foh" x="{X(foh[0]) + 20:.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#075985">X32 + X32 Compact</text>')
+        o.append(f'<text class="foh" data-k="foh" x="{X(foh[0]) - 20:.1f}" y="{Y(foh[1]) + 4:.1f}" font-size="10" fill="#075985" text-anchor="end">X32 FOH</text>')
+    if cmp_ and not detail:
+        cx_, cy_ = X(cmp_[0]), Y(cmp_[1])
+        if foh:
+            o.append(f'<line class="cmpline" x1="{X(foh[0]) + 10:.1f}" y1="{Y(foh[1]) + 6:.1f}" x2="{cx_ - 6:.1f}" y2="{cy_ - 5:.1f}" stroke="#0369a1" stroke-width="1.2" stroke-dasharray="3 2"/>')
+        o.append(f'<rect class="foh" data-k="compact" x="{cx_ - 12:.1f}" y="{cy_ - 7:.1f}" width="24" height="14" rx="3" fill="#7dd3fc" stroke="#075985" stroke-width="1.5"/>')
+        o.append(f'<text class="foh" data-k="compact" x="{cx_ + 17:.1f}" y="{cy_ + 4:.1f}" font-size="10" fill="#075985">X32 Compact (transmision)</text>')
     if foh and pul:
         dist = ((foh[0] - pul[0]) ** 2 + (foh[1] - pul[1]) ** 2) ** 0.5
         if not detail:
-            o.append(f'<line class="fohline" x1="{X(pul[0]):.1f}" y1="{Y(pul[1]) + 8:.1f}" x2="{X(foh[0]):.1f}" y2="{Y(foh[1]) - 10:.1f}" stroke="#0369a1" stroke-width="1.2" marker-start="url(#a2)" marker-end="url(#a2)"/>')
+            o.append(f'<line class="fohline" x1="{X(pul[0]):.1f}" y1="{Y(pul[1]) + hd + 3:.1f}" x2="{X(foh[0]):.1f}" y2="{Y(foh[1]) - 10:.1f}" stroke="#0369a1" stroke-width="1.2" marker-start="url(#a2)" marker-end="url(#a2)"/>')
             o.append(f'<text class="fohline" x="{X(foh[0]) + 8:.1f}" y="{(Y(pul[1]) + Y(foh[1])) / 2:.1f}" font-size="11" fill="#0369a1" font-weight="700" {HALO.format(c="#eaf4fc")}>{dist:.0f} m</text>')
         else:
-            o.append(f'<line class="fohline" x1="{X(pul[0]):.1f}" y1="{Y(pul[1]) + 12 * k:.1f}" x2="{X(pul[0]):.1f}" y2="{py1 - 4:.1f}" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="2 3" marker-end="url(#a2)"/>')
-            o.append(f'<text class="fohline" x="{X(pul[0]) + 8:.1f}" y="{py1 - 8:.1f}" font-size="11" fill="#0369a1" font-weight="700">FOH a {dist:.0f} m (X32 + X32 Compact)</text>')
+            o.append(f'<line class="fohline" x1="{X(pul[0]):.1f}" y1="{Y(pul[1]) + hd + 4:.1f}" x2="{X(pul[0]):.1f}" y2="{py1 - 4:.1f}" stroke="#0369a1" stroke-width="1.4" stroke-dasharray="2 3" marker-end="url(#a2)"/>')
+            o.append(f'<text class="fohline" x="{X(pul[0]) + 8:.1f}" y="{py1 - 8:.1f}" font-size="11" fill="#0369a1" font-weight="700">FOH a {dist:.0f} m del pulpito (X32 FOH + Compact)</text>')
 
     if not detail:
         o.append(f'<line x1="{X(0):.1f}" y1="{Y(0) - 22:.1f}" x2="{X(w_m):.1f}" y2="{Y(0) - 22:.1f}" stroke="#475569" marker-start="url(#a2)" marker-end="url(#a2)"/>')
         o.append(f'<text x="{X(w_m / 2):.1f}" y="{Y(0) - 28:.1f}" font-size="11" text-anchor="middle" fill="#334155">{w_m:g} m (aprox.)</text>')
         o.append(f'<line x1="{X(0) - 22:.1f}" y1="{Y(0):.1f}" x2="{X(0) - 22:.1f}" y2="{Y(d_m):.1f}" stroke="#475569" marker-start="url(#a2)" marker-end="url(#a2)"/>')
         o.append(f'<text x="{X(0) - 28:.1f}" y="{Y(d_m / 2):.1f}" font-size="11" text-anchor="middle" fill="#334155" transform="rotate(-90 {X(0) - 28:.1f} {Y(d_m / 2):.1f})">{d_m:g} m (aprox.)</text>')
-        o.append(f'<text class="audlbl" x="{X(w_m * 0.82):.1f}" y="{Y(d_m) - 8:.1f}" font-size="13" fill="#0369a1" text-anchor="middle" font-weight="700">Audiencia ({r.get("audiencia", "?")} personas)</text>')
+        o.append(f'<text class="audlbl" x="{X(0) + 12:.1f}" y="{Y(aud_top) + 34:.1f}" font-size="13" fill="#0369a1" font-weight="700" {HALO.format(c="#e8f4fc")}>Audiencia ({r.get("audiencia", "?")} personas)</text>')
     else:
         bar = 5 * scale
         o.append(f'<line x1="{px0 + 12:.1f}" y1="{py1 - 14:.1f}" x2="{px0 + 12 + bar:.1f}" y2="{py1 - 14:.1f}" stroke="#334155" stroke-width="2"/>')
@@ -456,14 +476,24 @@ def _plan_svg(p: dict[str, Any], region: tuple[float, float, float, float], scal
     o.append(f'<line x1="{lx:.1f}" y1="{ly:.1f}" x2="{lx + 26:.1f}" y2="{ly:.1f}" stroke="#ea580c" stroke-width="1.5" stroke-dasharray="5 3" marker-end="url(#a2)"/>')
     o.append(f'<text x="{lx + 32:.1f}" y="{ly + 4:.1f}" font-size="10" fill="#334155">cadena THRU</text>')
     o.append(f'<text x="{(X(rx0) if not detail else ml):.1f}" y="{H - 24:.1f}" font-size="10" fill="#b45309">Vista desde FOH mirando al escenario. Posiciones ESTIMADAS a partir de lo descrito, no medidas: confirmar en sitio.</text>')
+    ce = model.ceiling(r)
+    if ce and not detail:
+        txt = f"{ce[0]:g} m" if ce[0] == ce[1] else f"{ce[0]:g} m al centro y {ce[1]:g} m en los extremos (frente y fondo)"
+        o.append(f'<text class="ceil" x="{X(rx0):.1f}" y="{H - 9:.1f}" font-size="10" fill="#334155">Altura del techo: {txt}</text>')
     o.append("</svg>")
     return _uniq("\n".join(o), uid, ("a2", "plot"))
 
 
-def floor_plan_svg(p: dict[str, Any], scale: float = 11.0, uid: str = "") -> str:
+def plan_scale(r: dict[str, Any]) -> float:
+    """Escala de la planta (px por metro): 11 para locales grandes; los chicos se dibujan mas grandes para que se lean las etiquetas."""
+    return min(24.0, max(11.0, 780.0 / float(r["ancho_m"]))) if r.get("ancho_m") else 11.0
+
+
+def floor_plan_svg(p: dict[str, Any], scale: float | None = None, uid: str = "") -> str:
     r = p.get("recinto", {})
     if not r.get("ancho_m") or not r.get("fondo_m"):
         return ""
+    scale = plan_scale(r) if scale is None else scale
     return _plan_svg(p, (0.0, float(r["ancho_m"]), 0.0, float(r["fondo_m"])), scale, uid, False)
 
 
@@ -473,7 +503,7 @@ def stage_detail_svg(p: dict[str, Any], scale: float = 34.0, uid: str = "") -> s
     st = r.get("escenario")
     if not r.get("ancho_m") or not r.get("fondo_m") or not st:
         return ""
-    near = [s["pos_m"][0] for s in p.get("altavoces", []) if s.get("pos_m") and abs(s["pos_m"][0] - (st["x_m"] + st["ancho_m"] / 2)) <= 20]
+    near = [s["pos_m"][0] for s in p.get("altavoces", []) if s.get("pos_m") and abs(s["pos_m"][0] - (st["x_m"] + st["ancho_m"] / 2)) <= near_stage_m(r)]
     lo = min([st["x_m"]] + near) - 2.5
     hi = max([st["x_m"] + st["ancho_m"]] + near) + 2.5
     y1 = min(float(r["fondo_m"]), st["fondo_m"] + max(3.5, r.get("distancia_min_audiencia_m", 2) + 2.5))

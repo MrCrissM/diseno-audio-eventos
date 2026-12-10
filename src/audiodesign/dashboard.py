@@ -9,7 +9,7 @@ import threading
 from pathlib import Path
 from typing import Any
 
-from . import cabling, catalog, diagrams, editcfg, html_report, reports, rules, video3d
+from . import cabling, catalog, diagrams, editcfg, html_report, model, reports, rules, video3d
 
 ASSETS = Path(__file__).resolve().parent / "assets"
 _TX = threading.local()
@@ -63,14 +63,18 @@ PROJECT_FIELDS: list[tuple[str, str, list[tuple[str, list[Any], str, Any]]]] = [
         ("Audiencia (personas)", ["recinto", "audiencia"], "int", None), ("Ancho del local (m)", ["recinto", "ancho_m"], "num", None),
         ("Fondo del local (m)", ["recinto", "fondo_m"], "num", None), ("Distancia minima del publico a los equipos (m)", ["recinto", "distancia_min_audiencia_m"], "num", None),
         ("Distancia maxima del publico (m)", ["recinto", "distancia_max_audiencia_m"], "num", None),
-        ("Distancia de la consola al pulpito (m)", ["recinto", "foh_a_pulpito_m"], "num", None)]),
+        ("Distancia de la consola al pulpito (m)", ["recinto", "foh_a_pulpito_m"], "num", None),
+        ("Altura del techo en el centro (m)", ["recinto", "altura_centro_m"], "num", None),
+        ("Altura del techo en los extremos, frente y fondo (m)", ["recinto", "altura_extremos_m"], "num", None)]),
     ("Posiciones en la planta", "Origen: la esquina de la pared del escenario; x de izquierda a derecha vista desde la consola, y hacia el fondo.", [
         ("Escenario: x (m)", ["recinto", "escenario", "x_m"], "num", None), ("Escenario: ancho (m)", ["recinto", "escenario", "ancho_m"], "num", None),
         ("Escenario: fondo (m)", ["recinto", "escenario", "fondo_m"], "num", None), ("Escenario: medidas estimadas", ["recinto", "escenario", "estimado"], "bool", None),
         ("Zona de musicos: x (m)", ["recinto", "zona_musicos", "x_m"], "num", None), ("Zona de musicos: y (m)", ["recinto", "zona_musicos", "y_m"], "num", None),
         ("Zona de musicos: ancho (m)", ["recinto", "zona_musicos", "ancho_m"], "num", None), ("Zona de musicos: fondo (m)", ["recinto", "zona_musicos", "fondo_m"], "num", None),
         ("Zona de musicos: medidas estimadas", ["recinto", "zona_musicos", "estimado"], "bool", None),
-        ("Pulpito (x, y en m)", ["recinto", "pulpito_m"], "point", None), ("Consola FOH (x, y en m)", ["recinto", "foh_m"], "point", None)]),
+        ("Pulpito (x, y en m)", ["recinto", "pulpito_m"], "point", None), ("Pulpito: ancho (m)", ["recinto", "pulpito_ancho_m"], "num", None),
+        ("Pulpito: fondo (m)", ["recinto", "pulpito_fondo_m"], "num", None),
+        ("Consola FOH (x, y en m)", ["recinto", "foh_m"], "point", None), ("X32 Compact de transmision (x, y en m)", ["recinto", "compact_m"], "point", None)]),
     ("Equipos y red", "Nombres que se ven en los diagramas y modelo del catalogo de cada equipo.", [
         ("Consola (nombre)", ["consola", "modelo"], "text", None), ("Consola: modelo del catalogo", ["consola", "ref"], "select", "cat:consolas"),
         ("Stagebox (nombre)", ["stagebox", "nombre"], "text", None), ("Stagebox: modelo del catalogo", ["stagebox", "ref"], "select", "cat:stageboxes"),
@@ -322,6 +326,9 @@ def _system_panel(p: dict[str, Any]) -> str:
     rows = []
     if r.get("ancho_m") and r.get("fondo_m"):
         rows.append(_stat("Local", f"{r['ancho_m']:g} x {r['fondo_m']:g} m"))
+    ce = model.ceiling(r)
+    if ce:
+        rows.append(_stat("Altura del techo", f"{ce[0]:g} m" if ce[0] == ce[1] else f"{ce[0]:g} m al centro, {ce[1]:g} m en los extremos"))
     if r.get("audiencia"):
         rows.append(_stat("Audiencia", f"{r['audiencia']} personas"))
     rows.append(_stat("Canales de entrada", len(p.get("entradas", []))))
@@ -388,6 +395,15 @@ def _tour_info(p: dict[str, Any], geo: dict[str, Any]) -> dict[str, dict[str, An
         if p.get("recinto", {}).get("foh_a_pulpito_m"):
             rows.append(["Distancia al púlpito", f"{num(p['recinto']['foh_a_pulpito_m'])} m"])
         info["foh"] = {"titulo": "Consola FOH", "corto": "Consola FOH", "subtitulo": cons.get("modelo", ""), "filas": rows, "estado": catalog.status(item) if item else ""}
+    extra = (p.get("consolas_extra") or [{}])[0]
+    if geo.get("compact"):
+        item = catalog.get("consolas", extra["ref"]) if extra.get("ref") else None
+        rows = [["Función", "copia de la mezcla para la transmisión en vivo"]]
+        if geo.get("foh"):
+            d = ((geo["foh"][0] - geo["compact"][0]) ** 2 + (geo["foh"][1] - geo["compact"][1]) ** 2) ** 0.5
+            rows.append(["Distancia a la X32 FOH", f"{num(round(d, 1))} m, por detrás y a la derecha"])
+        rows.append(["Posición", f"{num(geo['compact'][0])} m desde la izquierda y {num(geo['compact'][1])} m desde la pared del escenario (junto a la entrada central)"])
+        info["compact"] = {"titulo": "X32 Compact", "corto": "X32 Compact", "subtitulo": extra.get("modelo", ""), "filas": rows, "estado": catalog.status(item) if item else ""}
     sb = p.get("stagebox") or {}
     if geo.get("escenario"):
         item = catalog.get("stageboxes", sb["ref"]) if sb.get("ref") else None
@@ -408,15 +424,17 @@ def _tour_info(p: dict[str, Any], geo: dict[str, Any]) -> dict[str, dict[str, An
                            "filas": [[u.get("modelo", "UPS"), u.get("notas", "") or f"{u.get('cantidad', 1)} ud."] for u in ups], "estado": ""}
     if geo.get("pulpito"):
         mics = [e for e in p.get("entradas", []) if e.get("grupo") == "Oradores"]
+        tam = geo.get("pulpito_tam")
         info["pulpito"] = {"titulo": "Púlpito", "corto": "Púlpito", "subtitulo": f"{len(mics)} micrófonos" if mics else "", "estado": "",
-                           "filas": [[e.get("fuente", ""), e.get("microfono") or e.get("di") or "-"] for e in mics]}
+                           "filas": ([["Medidas", f"{num(tam[0])} x {num(tam[1])} m (ancho x fondo)"]] if tam else []) + [[e.get("fuente", ""), e.get("microfono") or e.get("di") or "-"] for e in mics]}
     if geo.get("zona_musicos"):
         total = sum(g["canales"] for g in geo["grupos"])
         info["musicos"] = {"titulo": "Zona de músicos", "corto": "Músicos", "subtitulo": f"{total} canales de entrada", "estado": "",
                            "filas": [[g["nombre"], f"{g['canales']} {'canal' if g['canales'] == 1 else 'canales'}"] for g in geo["grupos"]]}
     if geo.get("audiencia"):
         info["audiencia"] = {"titulo": "Audiencia", "corto": "Audiencia", "subtitulo": f"{geo['audiencia']} personas", "estado": "",
-                             "filas": [["Distancia mínima a los equipos", f"{num(geo['distancia_min_audiencia'])} m"]]}
+                             "filas": [["Distancia mínima a los equipos", f"{num(geo['distancia_min_audiencia'])} m"]]
+                             + ([["Altura del techo", f"{num(geo['sala']['alto'])} m en el centro, {num(geo['sala']['alto_extremos'])} m en los extremos"]] if not geo["sala"]["alto_estimado"] and geo["sala"]["alto"] != geo["sala"]["alto_extremos"] else [])}
     return info
 
 
@@ -712,7 +730,7 @@ def _dashboard_html(p: dict[str, Any], tour3d: bool, media: list[dict[str, str]]
         data["edit"] = {**edit, "tablas": EDIT_TABLES, "altIds": [s["id"] for s in p.get("altavoces", [])], "textos": dict(_TX.state["defaults"]),
                         "col": _coll_data(p)}
         r = p.get("recinto", {})
-        geo = {"pulpito": r.get("pulpito_m"), "foh": r.get("foh_m"), "escenario": r.get("escenario"), "zona_musicos": r.get("zona_musicos")}
+        geo = {"pulpito": r.get("pulpito_m"), "foh": r.get("foh_m"), "compact": r.get("compact_m"), "escenario": r.get("escenario"), "zona_musicos": r.get("zona_musicos")}
         data["edit"]["geo"] = {k: v for k, v in geo.items() if v}
         data["edOnly"] = edit_only
         data["diag"] = _diag_data(p)

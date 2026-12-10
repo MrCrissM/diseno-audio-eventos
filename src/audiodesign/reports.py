@@ -7,7 +7,7 @@ import re
 from pathlib import Path
 from typing import Any
 
-from . import cabling, rules
+from . import cabling, model, rules
 
 
 def _table(headers: list[str], rows: list[list[Any]]) -> str:
@@ -155,6 +155,43 @@ def stage_plot_svg(p: dict[str, Any], width: int = 800, height: int = 500) -> st
     return "\n".join(parts)
 
 
+def venue_rows(p: dict[str, Any]) -> list[list[str]]:
+    """Medidas y ubicaciones del local como filas [concepto, valor]. Origen: esquina de la pared del escenario; x de izquierda a derecha vista desde la consola."""
+    r = p.get("recinto", {})
+    g = lambda v: f"{v:g}"
+    rows: list[list[str]] = []
+    if r.get("ancho_m") and r.get("fondo_m"):
+        rows.append(["Local", f"{g(r['ancho_m'])} x {g(r['fondo_m'])} m (aproximado)"])
+    ce = model.ceiling(r)
+    if ce:
+        rows.append(["Altura del techo", f"{g(ce[0])} m" if ce[0] == ce[1] else f"{g(ce[0])} m en el centro, bajando hasta {g(ce[1])} m en los extremos (frente y fondo)"])
+        vol = model.room_volume(r)
+        if vol:
+            rows.append(["Volumen aproximado", f"{vol:.0f} m3"])
+    st = r.get("escenario")
+    if st:
+        rows.append(["Escenario", f"{g(st['ancho_m'])} x {g(st['fondo_m'])} m, al centro (desde x = {g(st['x_m'])} m)"])
+    pul = r.get("pulpito_m")
+    if pul:
+        size = f", {g(r['pulpito_ancho_m'])} x {g(r['pulpito_fondo_m'])} m" if r.get("pulpito_ancho_m") and r.get("pulpito_fondo_m") else ""
+        rows.append(["Pulpito", f"x = {g(pul[0])} m, y = {g(pul[1])} m{size}"])
+    z = r.get("zona_musicos")
+    if z:
+        side = "a la izquierda del pulpito" if pul and z["x_m"] + z["ancho_m"] / 2 < pul[0] else ("a la derecha del pulpito" if pul else "")
+        rows.append(["Zona de musicos", f"{g(z['ancho_m'])} x {g(z['fondo_m'])} m desde x = {g(z['x_m'])} m, y = {g(z['y_m'])} m {side}".strip()])
+    foh, cmp_ = r.get("foh_m"), r.get("compact_m")
+    if foh:
+        d = f", a {((foh[0] - pul[0]) ** 2 + (foh[1] - pul[1]) ** 2) ** 0.5:.0f} m del pulpito hacia el fondo" if pul else ""
+        rows.append(["X32 FOH", f"x = {g(foh[0])} m, y = {g(foh[1])} m{d}"])
+    if cmp_:
+        d = f", a {((foh[0] - cmp_[0]) ** 2 + (foh[1] - cmp_[1]) ** 2) ** 0.5:.1f} m de la FOH (por detras y a la derecha, junto a la entrada central)" if foh else ""
+        rows.append(["X32 Compact (transmision)", f"x = {g(cmp_[0])} m, y = {g(cmp_[1])} m{d}"])
+    if r.get("audiencia"):
+        near = f", a {g(r['distancia_min_audiencia_m'])} m o mas de musicos y altavoces" if r.get("distancia_min_audiencia_m") else ""
+        rows.append(["Audiencia", f"{r['audiencia']} personas{near}"])
+    return rows
+
+
 def report_md(p: dict[str, Any]) -> str:
     meta = p["meta"]
     findings = rules.analyze(p)
@@ -167,6 +204,9 @@ def report_md(p: dict[str, Any]) -> str:
            "## Hallazgos"]
     order = {rules.ERROR: 0, rules.WARN: 1, rules.OK: 2}
     out += [f"- {f}" for f in sorted(findings, key=lambda f: order[f.level])]
+    venue = venue_rows(p)
+    if venue:
+        out += ["", "## Medidas y ubicaciones del local", _table(["Elemento", "Medida y ubicacion"], venue)]
     out += ["", "## Diagrama de bloques", block_diagram_mermaid(p), "", "## Altavoces y amplificacion", speakers_md(p)]
     delays = rules.compute_delays(p)
     if delays:
